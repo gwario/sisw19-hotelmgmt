@@ -1,0 +1,366 @@
+package com.sisw19.hotelmgnt.web.rest;
+
+import com.sisw19.hotelmgnt.HotelManagementApp;
+import com.sisw19.hotelmgnt.domain.Defect;
+import com.sisw19.hotelmgnt.repository.DefectRepository;
+import com.sisw19.hotelmgnt.service.DefectService;
+import com.sisw19.hotelmgnt.service.dto.DefectDTO;
+import com.sisw19.hotelmgnt.service.mapper.DefectMapper;
+import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.MockitoAnnotations;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
+import org.springframework.http.MediaType;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.Validator;
+
+import javax.persistence.EntityManager;
+import java.util.List;
+
+import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
+/**
+ * Integration tests for the {@link DefectResource} REST controller.
+ */
+@SpringBootTest(classes = HotelManagementApp.class)
+public class DefectResourceIT {
+
+    private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
+    private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
+
+    private static final DefectState DEFAULT_DEFECT_STATE = DefectState.IN_PROGRESS;
+    private static final DefectState UPDATED_DEFECT_STATE = DefectState.RESOLVED;
+
+    private static final Double DEFAULT_DISCOUNT_PERCENT = 0D;
+    private static final Double UPDATED_DISCOUNT_PERCENT = 1D;
+
+    @Autowired
+    private DefectRepository defectRepository;
+
+    @Autowired
+    private DefectMapper defectMapper;
+
+    @Autowired
+    private DefectService defectService;
+
+    @Autowired
+    private MappingJackson2HttpMessageConverter jacksonMessageConverter;
+
+    @Autowired
+    private PageableHandlerMethodArgumentResolver pageableArgumentResolver;
+
+    @Autowired
+    private ExceptionTranslator exceptionTranslator;
+
+    @Autowired
+    private EntityManager em;
+
+    @Autowired
+    private Validator validator;
+
+    private MockMvc restDefectMockMvc;
+
+    private Defect defect;
+
+    @BeforeEach
+    public void setup() {
+        MockitoAnnotations.initMocks(this);
+        final DefectResource defectResource = new DefectResource(defectService);
+        this.restDefectMockMvc = MockMvcBuilders.standaloneSetup(defectResource)
+            .setCustomArgumentResolvers(pageableArgumentResolver)
+            .setControllerAdvice(exceptionTranslator)
+            .setConversionService(createFormattingConversionService())
+            .setMessageConverters(jacksonMessageConverter)
+            .setValidator(validator).build();
+    }
+
+    /**
+     * Create an entity for this test.
+     *
+     * This is a static method, as tests for other entities might also need it,
+     * if they test an entity which requires the current entity.
+     */
+    public static Defect createEntity(EntityManager em) {
+        Defect defect = new Defect()
+            .description(DEFAULT_DESCRIPTION)
+            .defectState(DEFAULT_DEFECT_STATE)
+            .discountPercent(DEFAULT_DISCOUNT_PERCENT);
+        return defect;
+    }
+    /**
+     * Create an updated entity for this test.
+     *
+     * This is a static method, as tests for other entities might also need it,
+     * if they test an entity which requires the current entity.
+     */
+    public static Defect createUpdatedEntity(EntityManager em) {
+        Defect defect = new Defect()
+            .description(UPDATED_DESCRIPTION)
+            .defectState(UPDATED_DEFECT_STATE)
+            .discountPercent(UPDATED_DISCOUNT_PERCENT);
+        return defect;
+    }
+
+    @BeforeEach
+    public void initTest() {
+        defect = createEntity(em);
+    }
+
+    @Test
+    @Transactional
+    public void createDefect() throws Exception {
+        int databaseSizeBeforeCreate = defectRepository.findAll().size();
+
+        // Create the Defect
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+        restDefectMockMvc.perform(post("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isCreated());
+
+        // Validate the Defect in the database
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeCreate + 1);
+        Defect testDefect = defectList.get(defectList.size() - 1);
+        assertThat(testDefect.getDescription()).isEqualTo(DEFAULT_DESCRIPTION);
+        assertThat(testDefect.getDefectState()).isEqualTo(DEFAULT_DEFECT_STATE);
+        assertThat(testDefect.getDiscountPercent()).isEqualTo(DEFAULT_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void createDefectWithExistingId() throws Exception {
+        int databaseSizeBeforeCreate = defectRepository.findAll().size();
+
+        // Create the Defect with an existing ID
+        defect.setId(1L);
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+
+        // An entity with an existing ID cannot be created, so this API call must fail
+        restDefectMockMvc.perform(post("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isBadRequest());
+
+        // Validate the Defect in the database
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeCreate);
+    }
+
+
+    @Test
+    @Transactional
+    public void checkDescriptionIsRequired() throws Exception {
+        int databaseSizeBeforeTest = defectRepository.findAll().size();
+        // set the field null
+        defect.setDescription(null);
+
+        // Create the Defect, which fails.
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+
+        restDefectMockMvc.perform(post("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isBadRequest());
+
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeTest);
+    }
+
+    @Test
+    @Transactional
+    public void checkDefectStateIsRequired() throws Exception {
+        int databaseSizeBeforeTest = defectRepository.findAll().size();
+        // set the field null
+        defect.setDefectState(null);
+
+        // Create the Defect, which fails.
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+
+        restDefectMockMvc.perform(post("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isBadRequest());
+
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeTest);
+    }
+
+    @Test
+    @Transactional
+    public void checkDiscountPercentIsRequired() throws Exception {
+        int databaseSizeBeforeTest = defectRepository.findAll().size();
+        // set the field null
+        defect.setDiscountPercent(null);
+
+        // Create the Defect, which fails.
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+
+        restDefectMockMvc.perform(post("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isBadRequest());
+
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeTest);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefects() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList
+        restDefectMockMvc.perform(get("/api/defects?sort=id,desc"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$.[*].id").value(hasItem(defect.getId().intValue())))
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].defectState").value(hasItem(DEFAULT_DEFECT_STATE.toString())))
+            .andExpect(jsonPath("$.[*].discountPercent").value(hasItem(DEFAULT_DISCOUNT_PERCENT.doubleValue())));
+    }
+    
+    @Test
+    @Transactional
+    public void getDefect() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get the defect
+        restDefectMockMvc.perform(get("/api/defects/{id}", defect.getId()))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$.id").value(defect.getId().intValue()))
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
+            .andExpect(jsonPath("$.defectState").value(DEFAULT_DEFECT_STATE.toString()))
+            .andExpect(jsonPath("$.discountPercent").value(DEFAULT_DISCOUNT_PERCENT.doubleValue()));
+    }
+
+    @Test
+    @Transactional
+    public void getNonExistingDefect() throws Exception {
+        // Get the defect
+        restDefectMockMvc.perform(get("/api/defects/{id}", Long.MAX_VALUE))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @Transactional
+    public void updateDefect() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        int databaseSizeBeforeUpdate = defectRepository.findAll().size();
+
+        // Update the defect
+        Defect updatedDefect = defectRepository.findById(defect.getId()).get();
+        // Disconnect from session so that the updates on updatedDefect are not directly saved in db
+        em.detach(updatedDefect);
+        updatedDefect
+            .description(UPDATED_DESCRIPTION)
+            .defectState(UPDATED_DEFECT_STATE)
+            .discountPercent(UPDATED_DISCOUNT_PERCENT);
+        DefectDTO defectDTO = defectMapper.toDto(updatedDefect);
+
+        restDefectMockMvc.perform(put("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isOk());
+
+        // Validate the Defect in the database
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeUpdate);
+        Defect testDefect = defectList.get(defectList.size() - 1);
+        assertThat(testDefect.getDescription()).isEqualTo(UPDATED_DESCRIPTION);
+        assertThat(testDefect.getDefectState()).isEqualTo(UPDATED_DEFECT_STATE);
+        assertThat(testDefect.getDiscountPercent()).isEqualTo(UPDATED_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void updateNonExistingDefect() throws Exception {
+        int databaseSizeBeforeUpdate = defectRepository.findAll().size();
+
+        // Create the Defect
+        DefectDTO defectDTO = defectMapper.toDto(defect);
+
+        // If the entity doesn't have an ID, it will throw BadRequestAlertException
+        restDefectMockMvc.perform(put("/api/defects")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(defectDTO)))
+            .andExpect(status().isBadRequest());
+
+        // Validate the Defect in the database
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeUpdate);
+    }
+
+    @Test
+    @Transactional
+    public void deleteDefect() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        int databaseSizeBeforeDelete = defectRepository.findAll().size();
+
+        // Delete the defect
+        restDefectMockMvc.perform(delete("/api/defects/{id}", defect.getId())
+            .accept(TestUtil.APPLICATION_JSON_UTF8))
+            .andExpect(status().isNoContent());
+
+        // Validate the database contains one less item
+        List<Defect> defectList = defectRepository.findAll();
+        assertThat(defectList).hasSize(databaseSizeBeforeDelete - 1);
+    }
+
+    @Test
+    @Transactional
+    public void equalsVerifier() throws Exception {
+        TestUtil.equalsVerifier(Defect.class);
+        Defect defect1 = new Defect();
+        defect1.setId(1L);
+        Defect defect2 = new Defect();
+        defect2.setId(defect1.getId());
+        assertThat(defect1).isEqualTo(defect2);
+        defect2.setId(2L);
+        assertThat(defect1).isNotEqualTo(defect2);
+        defect1.setId(null);
+        assertThat(defect1).isNotEqualTo(defect2);
+    }
+
+    @Test
+    @Transactional
+    public void dtoEqualsVerifier() throws Exception {
+        TestUtil.equalsVerifier(DefectDTO.class);
+        DefectDTO defectDTO1 = new DefectDTO();
+        defectDTO1.setId(1L);
+        DefectDTO defectDTO2 = new DefectDTO();
+        assertThat(defectDTO1).isNotEqualTo(defectDTO2);
+        defectDTO2.setId(defectDTO1.getId());
+        assertThat(defectDTO1).isEqualTo(defectDTO2);
+        defectDTO2.setId(2L);
+        assertThat(defectDTO1).isNotEqualTo(defectDTO2);
+        defectDTO1.setId(null);
+        assertThat(defectDTO1).isNotEqualTo(defectDTO2);
+    }
+
+    @Test
+    @Transactional
+    public void testEntityFromId() {
+        assertThat(defectMapper.fromId(42L).getId()).isEqualTo(42);
+        assertThat(defectMapper.fromId(null)).isNull();
+    }
+}

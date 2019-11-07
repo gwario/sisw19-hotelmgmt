@@ -1,0 +1,25 @@
+{
+  "hotelManagementApp": {
+    "invoice": {
+      "home": {
+        "title": "Invoices",
+        "createLabel": "Invoice erstellen",
+        "createOrEditLabel": "Invoice erstellen oder bearbeiten",
+        "notFound": "No Invoices found"
+      },
+      "created": "Invoice erstellt mit ID {{ param }}",
+      "updated": "Invoice aktualisiert mit ID {{ param }}",
+      "deleted": "Invoice gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Invoice {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Invoice"
+      },
+      "invoiceDate": "Invoice Date",
+      "invoiceState": "Invoice State",
+      "booking": "Booking",
+      "hotel": "Hotel"
+    }
+  }
+}

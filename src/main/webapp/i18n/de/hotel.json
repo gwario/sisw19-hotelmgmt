@@ -1,0 +1,24 @@
+{
+  "hotelManagementApp": {
+    "hotel": {
+      "home": {
+        "title": "Hotels",
+        "createLabel": "Hotel erstellen",
+        "createOrEditLabel": "Hotel erstellen oder bearbeiten",
+        "notFound": "No Hotels found"
+      },
+      "created": "Hotel erstellt mit ID {{ param }}",
+      "updated": "Hotel aktualisiert mit ID {{ param }}",
+      "deleted": "Hotel gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Hotel {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Hotel"
+      },
+      "hotelAddress": "Hotel Address",
+      "defaultCancellationNoticeNights": "Default Cancellation Notice Nights",
+      "invoice": "Invoice"
+    }
+  }
+}

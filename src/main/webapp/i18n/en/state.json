@@ -1,0 +1,9 @@
+{
+  "hotelManagementApp": {
+    "State": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

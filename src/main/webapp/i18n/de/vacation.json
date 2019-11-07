@@ -1,0 +1,25 @@
+{
+  "hotelManagementApp": {
+    "vacation": {
+      "home": {
+        "title": "Vacations",
+        "createLabel": "Vacation erstellen",
+        "createOrEditLabel": "Vacation erstellen oder bearbeiten",
+        "notFound": "No Vacations found"
+      },
+      "created": "Vacation erstellt mit ID {{ param }}",
+      "updated": "Vacation aktualisiert mit ID {{ param }}",
+      "deleted": "Vacation gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Vacation {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Vacation"
+      },
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+      "employee": "Employee"
+    }
+  }
+}

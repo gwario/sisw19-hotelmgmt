@@ -1,0 +1,25 @@
+{
+  "hotelManagementApp": {
+    "defect": {
+      "home": {
+        "title": "Defects",
+        "createLabel": "Defect erstellen",
+        "createOrEditLabel": "Defect erstellen oder bearbeiten",
+        "notFound": "No Defects found"
+      },
+      "created": "Defect erstellt mit ID {{ param }}",
+      "updated": "Defect aktualisiert mit ID {{ param }}",
+      "deleted": "Defect gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Defect {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Defect"
+      },
+      "description": "Description",
+      "defectState": "Defect State",
+      "discountPercent": "Discount Percent",
+      "room": "Room"
+    }
+  }
+}

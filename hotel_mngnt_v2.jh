@@ -1,0 +1,124 @@
+@dto(mapstruct)
+entity Customer {
+    companyName String,
+    notes String required,
+    discountPercent Double required min(0) max(100),
+    webpage String,
+    fax String,
+    name String required,
+    birthday LocalDate required,
+    gender Gender required,
+    tel String required,
+    email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
+	billingAddress String required
+}
+
+enum Gender {
+    MALE, FEMALE, OTHER
+}
+
+@dto(mapstruct)
+entity Room {
+	number String required pattern(/^[0-9]*$/),
+    maxCapacity Integer required min(1) max(3),
+    priceOneAdult BigDecimal required min(0),
+    priceTwoAdults BigDecimal min(0),
+    priceThreeAdults BigDecimal min(0),
+    priceOneAdultOneChild BigDecimal min(0),
+    priceTwoAdultsOneChild BigDecimal min(0),
+    priceOneAdultTwoChildren BigDecimal min(0)
+}
+
+@service(serviceClass)
+@dto(mapstruct)
+entity Booking {
+	discountPercent Double required  min(0) max(100),
+    price BigDecimal required min(0),
+    startDate ZonedDateTime required,
+    nights Integer required min(0),
+    cancellationNoticeNights Integer required min(0),
+    bookingState State required
+}
+
+@service(serviceClass)
+@dto(mapstruct)
+entity Invoice {
+   	invoiceDate ZonedDateTime required,
+    invoiceState State required
+}
+
+enum State {
+    ACTIVE, CANCELLED
+}
+
+@dto(mapstruct)
+@service(serviceClass)
+entity Hotel {
+	hotelAddress String required,
+   	defaultCancellationNoticeNights Integer required min(0)
+}
+
+@service(serviceClass)
+@dto(mapstruct)
+entity Defect {
+	description String required,
+    defectState DefectState required,
+    discountPercent Double required min(0) max(100)
+}
+
+enum DefectState {
+    IN_PROGRESS, RESOLVED, NEW
+}
+
+@service(serviceClass)
+@dto(mapstruct)
+entity Employee {
+	employeeType EmployeeType required,
+    shortId String required,
+    insuranceNumber String required,
+    accountData String required,
+    contractType String required,
+    tasks String required,
+    name String required,
+    birthday LocalDate required,
+    gender Gender required,
+    tel String required,
+    email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
+	address String required
+}
+
+enum EmployeeType {
+    RECEPTION, KITCHEN, SERVICE, CLEANING, OTHER
+}
+
+@service(serviceClass)
+@dto(mapstruct)
+entity Vacation {
+	startDate ZonedDateTime required,
+    endDate ZonedDateTime required,
+    status VacationStatus required
+}
+enum VacationStatus {
+    REQUESTED, ACCEPTED, DECLINED
+}
+
+relationship ManyToMany {
+	Customer to Booking{customer},
+    Room to Booking{room}
+}
+
+
+relationship OneToMany {
+	Hotel to Invoice{hotel},
+    Room{defects} to Defect,
+    Booking{invoices} to Invoice,
+    Employee to Employee{boss},
+    Employee{vacations} to Vacation
+}
+
+relationship OneToOne {
+	Customer{user} to User,
+    Employee{user} to User
+}
+
+paginate * with pagination

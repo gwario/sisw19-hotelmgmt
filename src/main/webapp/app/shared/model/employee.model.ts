@@ -1,0 +1,47 @@
+import { Moment } from 'moment';
+import { IEmployee } from 'app/shared/model/employee.model';
+import { IVacation } from 'app/shared/model/vacation.model';
+import { EmployeeType } from 'app/shared/model/enumerations/employee-type.model';
+import { Gender } from 'app/shared/model/enumerations/gender.model';
+
+export interface IEmployee {
+  id?: number;
+  employeeType?: EmployeeType;
+  shortId?: string;
+  insuranceNumber?: string;
+  accountData?: string;
+  contractType?: string;
+  tasks?: string;
+  name?: string;
+  birthday?: Moment;
+  gender?: Gender;
+  tel?: string;
+  email?: string;
+  address?: string;
+  userId?: number;
+  employees?: IEmployee[];
+  vacations?: IVacation[];
+  bossId?: number;
+}
+
+export class Employee implements IEmployee {
+  constructor(
+    public id?: number,
+    public employeeType?: EmployeeType,
+    public shortId?: string,
+    public insuranceNumber?: string,
+    public accountData?: string,
+    public contractType?: string,
+    public tasks?: string,
+    public name?: string,
+    public birthday?: Moment,
+    public gender?: Gender,
+    public tel?: string,
+    public email?: string,
+    public address?: string,
+    public userId?: number,
+    public employees?: IEmployee[],
+    public vacations?: IVacation[],
+    public bossId?: number
+  ) {}
+}

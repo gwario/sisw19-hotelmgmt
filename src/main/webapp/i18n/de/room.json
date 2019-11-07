@@ -1,0 +1,31 @@
+{
+  "hotelManagementApp": {
+    "room": {
+      "home": {
+        "title": "Rooms",
+        "createLabel": "Room erstellen",
+        "createOrEditLabel": "Room erstellen oder bearbeiten",
+        "notFound": "No Rooms found"
+      },
+      "created": "Room erstellt mit ID {{ param }}",
+      "updated": "Room aktualisiert mit ID {{ param }}",
+      "deleted": "Room gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Room {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Room"
+      },
+      "number": "Number",
+      "maxCapacity": "Max Capacity",
+      "priceOneAdult": "Price One Adult",
+      "priceTwoAdults": "Price Two Adults",
+      "priceThreeAdults": "Price Three Adults",
+      "priceOneAdultOneChild": "Price One Adult One Child",
+      "priceTwoAdultsOneChild": "Price Two Adults One Child",
+      "priceOneAdultTwoChildren": "Price One Adult Two Children",
+      "defects": "Defects",
+      "booking": "Booking"
+    }
+  }
+}

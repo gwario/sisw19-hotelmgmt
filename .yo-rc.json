@@ -1,0 +1,42 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "gitCompany": "",
+    "baseName": "HotelManagement",
+    "packageName": "com.sisw19.hotelmgnt",
+    "packageFolder": "com/sisw19/hotelmgnt",
+    "serverPort": 8080,
+    "serviceDiscoveryType": false,
+    "authenticationType": "jwt",
+    "uaaBaseName": "../uaa",
+    "cacheProvider": "no",
+    "enableHibernateCache": false,
+    "websocket": false,
+    "databaseType": "sql",
+    "devDatabaseType": "h2Disk",
+    "prodDatabaseType": "postgresql",
+    "searchEngine": false,
+    "enableSwaggerCodegen": false,
+    "messageBroker": false,
+    "buildTool": "maven",
+    "useSass": true,
+    "clientPackageManager": "npm",
+    "testFrameworks": [],
+    "enableTranslation": true,
+    "nativeLanguage": "de",
+    "languages": [
+      "en",
+      "de"
+    ],
+    "clientFramework": "angularX",
+    "jhiPrefix": "jhi",
+    "jhipsterVersion": "6.4.1",
+    "jwtSecretKey": "MGI5MjBkMDZjNWUzN2M0NjYwZDZhY2Q1NzFlNTY0NmYwNDQzNDYyZWY2OTgzMmI4NjFhMjZkNTc5NmEzZjExNTRlOWI1NWM5ZDEwZGI4MjY1Y2JkMzViOGRmNmNmY2E2ZmM3YjJlMWUxNWVjMmU5NjJmYjFhZWIzNzY1NDlmOGM=",
+    "embeddableLaunchScript": false,
+    "clientTheme": "none",
+    "entitySuffix": "",
+    "dtoSuffix": "DTO",
+    "otherModules": [],
+    "blueprints": []
+  }
+}

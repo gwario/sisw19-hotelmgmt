@@ -1,0 +1,43 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="invoice">
+            <h2><span jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span></dt>
+                <dd>
+                    <span>{{invoice.invoiceDate}}</span>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span></dt>
+                <dd>
+                    <span jhiTranslate="{{'hotelManagementApp.State.' + invoice.invoiceState}}">{{invoice.invoiceState}}</span>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.invoice.booking">Booking</span></dt>
+                <dd>
+                    <div *ngIf="invoice.bookingId">
+                        <a [routerLink]="['/booking', invoice.bookingId, 'view']">{{invoice.bookingId}}</a>
+                    </div>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
+                <dd>
+                    <div *ngIf="invoice.hotelId">
+                        <a [routerLink]="['/hotel', invoice.hotelId, 'view']">{{invoice.hotelId}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back"> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/invoice', invoice.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit"> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

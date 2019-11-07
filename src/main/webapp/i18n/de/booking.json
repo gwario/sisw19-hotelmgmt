@@ -1,0 +1,30 @@
+{
+  "hotelManagementApp": {
+    "booking": {
+      "home": {
+        "title": "Bookings",
+        "createLabel": "Booking erstellen",
+        "createOrEditLabel": "Booking erstellen oder bearbeiten",
+        "notFound": "No Bookings found"
+      },
+      "created": "Booking erstellt mit ID {{ param }}",
+      "updated": "Booking aktualisiert mit ID {{ param }}",
+      "deleted": "Booking gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Booking {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Booking"
+      },
+      "discountPercent": "Discount Percent",
+      "price": "Price",
+      "startDate": "Start Date",
+      "nights": "Nights",
+      "cancellationNoticeNights": "Cancellation Notice Nights",
+      "bookingState": "Booking State",
+      "invoices": "Invoices",
+      "customer": "Customer",
+      "room": "Room"
+    }
+  }
+}

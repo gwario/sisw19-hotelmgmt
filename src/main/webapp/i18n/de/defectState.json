@@ -1,0 +1,10 @@
+{
+  "hotelManagementApp": {
+    "DefectState": {
+      "null": "",
+      "IN_PROGRESS": "IN_PROGRESS",
+      "RESOLVED": "RESOLVED",
+      "NEW": "NEW"
+    }
+  }
+}
