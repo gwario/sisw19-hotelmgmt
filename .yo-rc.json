@@ -1,0 +1,38 @@
+{
+  "generator-jhipster": {
+    "promptValues": {
+      "packageName": "com.sisw19scrum3.hotelmanager"
+    },
+    "jhipsterVersion": "6.4.1",
+    "applicationType": "monolith",
+    "baseName": "hotelmanager",
+    "packageName": "com.sisw19scrum3.hotelmanager",
+    "packageFolder": "com/sisw19scrum3/hotelmanager",
+    "serverPort": "8080",
+    "authenticationType": "jwt",
+    "cacheProvider": "no",
+    "websocket": false,
+    "databaseType": "sql",
+    "devDatabaseType": "h2Disk",
+    "prodDatabaseType": "postgresql",
+    "searchEngine": false,
+    "messageBroker": false,
+    "serviceDiscoveryType": false,
+    "buildTool": "maven",
+    "enableSwaggerCodegen": false,
+    "jwtSecretKey": "YWM4YWU1NjM2MGJiN2UzOTVhOTgzMjJiYzZkOTcwZDQyMTEwM2IxMjAwMTU2NmE3YjI1N2ExM2Q2NjE2OGRmN2FhZmE0ZGI0MDU0NWRhM2IyZTBiYzc3YWZmNDU2MmIxYjY0N2JkMGZiZGM3MjU2NmJlN2Y2ZTMxZGJjMjk3ZTY=",
+    "embeddableLaunchScript": false,
+    "useSass": true,
+    "clientPackageManager": "npm",
+    "clientFramework": "angularX",
+    "clientTheme": "none",
+    "clientThemeVariant": "",
+    "testFrameworks": [],
+    "jhiPrefix": "jhi",
+    "entitySuffix": "",
+    "dtoSuffix": "DTO",
+    "otherModules": [],
+    "enableTranslation": false,
+    "blueprints": []
+  }
+}

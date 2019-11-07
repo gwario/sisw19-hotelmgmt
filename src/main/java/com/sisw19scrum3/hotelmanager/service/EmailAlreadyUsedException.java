@@ -1,0 +1,9 @@
+package com.sisw19scrum3.hotelmanager.service;
+
+public class EmailAlreadyUsedException extends RuntimeException {
+
+    public EmailAlreadyUsedException() {
+        super("Email is already in use!");
+    }
+
+}
