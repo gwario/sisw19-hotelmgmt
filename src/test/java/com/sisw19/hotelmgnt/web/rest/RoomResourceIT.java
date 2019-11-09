@@ -42,8 +42,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(classes = HotelManagementApp.class)
 public class RoomResourceIT {
 
-    private static final String DEFAULT_NUMBER = "";
-    private static final String UPDATED_NUMBER = "B";
+    private static final String DEFAULT_NUMBER = "01";
+    private static final String UPDATED_NUMBER = "02";
 
     private static final Integer DEFAULT_MAX_CAPACITY = 1;
     private static final Integer UPDATED_MAX_CAPACITY = 2;
