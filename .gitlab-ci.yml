@@ -7,7 +7,6 @@ cache:
 stages:
   - build
   - test
-  - analyze
   - package
   - release
   - deploy
@@ -72,3 +71,19 @@ docker-push:
     - maven-package
   script:
     - ./mvnw jib:build -Djib.to.image=$IMAGE_TAG -Djib.to.auth.username=gitlab-ci-token  -Djib.to.auth.password=$CI_BUILD_TOKEN
+
+deploy-staging:
+  image: 'registry.gitlab.com/gitlab-org/cluster-integration/auto-deploy-image:v0.4.0'
+  stage: deploy
+  script:
+    - auto-deploy check_kube_domain
+    - auto-deploy download_chart
+    - auto-deploy ensure_namespace
+    - auto-deploy initialize_tiller
+    - auto-deploy create_secret
+    - auto-deploy deploy
+  environment:
+    name: staging
+    url: http://$CI_PROJECT_PATH_SLUG-staging.$KUBE_INGRESS_BASE_DOMAIN
+  only:
+    kubernetes: active
