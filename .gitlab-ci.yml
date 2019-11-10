@@ -60,6 +60,8 @@ maven-package:
       - target/*.jar
       - target/classes
     expire_in: 1 day
+  only:
+    - master
 
 # Uncomment the following line to use gitlabs container registry. You need to adapt the REGISTRY_URL in case you are not using gitlab.com
 docker-push:
@@ -71,6 +73,8 @@ docker-push:
     - maven-package
   script:
     - ./mvnw jib:build -Djib.to.image=$IMAGE_TAG -Djib.to.auth.username=gitlab-ci-token  -Djib.to.auth.password=$CI_BUILD_TOKEN
+  only:
+    - master
 
 deploy-staging:
   image: google/cloud-sdk:latest
@@ -87,4 +91,6 @@ deploy-staging:
     - kubectl rollout restart deployment/hotel-app
   environment:
     name: staging
-    url: http://$CI_PROJECT_PATH_SLUG-staging.$KUBE_INGRESS_BASE_DOMAIN
+    url: http://34.77.149.121
+  only:
+    - master
