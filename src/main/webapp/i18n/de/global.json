@@ -106,7 +106,8 @@
       "edit": "Bearbeiten",
       "open": "Öffnen",
       "save": "Speichern",
-      "view": "Details"
+      "view": "Details",
+      "create": "Erstellen"
     },
     "detail": {
       "field": "Feld",

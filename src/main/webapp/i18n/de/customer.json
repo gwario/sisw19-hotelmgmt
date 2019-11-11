@@ -4,29 +4,30 @@
       "home": {
         "title": "Kunden",
         "createLabel": "Neuer Kunde",
-        "createOrEditLabel": "Customer erstellen oder bearbeiten",
+        "updateLabel": "Kunde bearbeiten",
+        "createOrEditLabel": "Kunde erstellen oder bearbeiten",
         "notFound": "Keine Kunden gefunden"
       },
-      "created": "Customer erstellt mit ID {{ param }}",
-      "updated": "Customer aktualisiert mit ID {{ param }}",
-      "deleted": "Customer gelöscht mit ID {{ param }}",
+      "created": "Kunde erstellt mit ID {{ param }}",
+      "updated": "Kunde aktualisiert mit ID {{ param }}",
+      "deleted": "Kunde gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Customer {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Kunde {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Customer"
+        "title": "Kunde"
       },
-      "companyName": "Company Name",
-      "notes": "Notes",
-      "discountPercent": "Discount Percent",
-      "webpage": "Webpage",
+      "companyName": "Firmenname",
+      "notes": "Notiz",
+      "discountPercent": "Rabatt in Prozent",
+      "webpage": "Webseite",
       "fax": "Fax",
       "name": "Name",
       "birthday": "Geburtstag",
       "gender": "Geschlecht",
       "tel": "Tel",
       "email": "E-Mail",
-      "billingAddress": "Billing Address",
+      "billingAddress": "Rechnungsadresse",
       "user": "User",
       "booking": "Booking"
     }
