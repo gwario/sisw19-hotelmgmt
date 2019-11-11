@@ -44,8 +44,6 @@ export class CustomerUpdateComponent implements OnInit {
     bookings: []
   });
 
-  isEdit = false;
-
   constructor(
     protected jhiAlertService: JhiAlertService,
     protected customerService: CustomerService,
@@ -93,11 +91,6 @@ export class CustomerUpdateComponent implements OnInit {
       userId: customer.userId,
       bookings: customer.bookings
     });
-
-    this.jhiAlertService.info(customer.id.toString());
-    if (customer.id) {
-      this.isEdit = false;
-    }
   }
 
   previousState() {
