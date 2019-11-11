@@ -12,7 +12,7 @@
         "booking": "Booking",
         "invoice": "Invoice",
         "hotel": "Hotel",
-        "defect": "Defect",
+        "defect": "Mängel",
         "employee": "Employee",
         "vacation": "Vacation",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
