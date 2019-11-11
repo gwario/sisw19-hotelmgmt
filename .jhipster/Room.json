@@ -6,6 +6,7 @@
             "fieldType": "String",
             "fieldValidateRules": [
                 "required",
+                "unique",
                 "pattern"
             ],
             "fieldValidateRulesPattern": "^[0-9]*$"

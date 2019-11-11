@@ -24,7 +24,7 @@ public class Room implements Serializable {
 
     @NotNull
     @Pattern(regexp = "^[0-9]*$")
-    @Column(name = "number", nullable = false)
+    @Column(name = "number", nullable = false, unique = true)
     private String number;
 
     @NotNull

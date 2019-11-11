@@ -19,7 +19,7 @@ enum Gender {
 
 @dto(mapstruct)
 entity Room {
-	number String required pattern(/^[0-9]*$/),
+	number String required unique pattern(/^[0-9]*$/),
     maxCapacity Integer required min(1) max(3),
     priceOneAdult BigDecimal required min(0),
     priceTwoAdults BigDecimal min(0),
