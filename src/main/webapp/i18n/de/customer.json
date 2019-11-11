@@ -2,10 +2,10 @@
   "hotelManagementApp": {
     "customer": {
       "home": {
-        "title": "Customers",
-        "createLabel": "Customer erstellen",
+        "title": "Kunden",
+        "createLabel": "Neuer Kunde",
         "createOrEditLabel": "Customer erstellen oder bearbeiten",
-        "notFound": "No Customers found"
+        "notFound": "Keine Kunden gefunden"
       },
       "created": "Customer erstellt mit ID {{ param }}",
       "updated": "Customer aktualisiert mit ID {{ param }}",
@@ -22,10 +22,10 @@
       "webpage": "Webpage",
       "fax": "Fax",
       "name": "Name",
-      "birthday": "Birthday",
-      "gender": "Gender",
+      "birthday": "Geburtstag",
+      "gender": "Geschlecht",
       "tel": "Tel",
-      "email": "Email",
+      "email": "E-Mail",
       "billingAddress": "Billing Address",
       "user": "User",
       "booking": "Booking"
