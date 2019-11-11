@@ -2,24 +2,24 @@
   "hotelManagementApp": {
     "defect": {
       "home": {
-        "title": "Defects",
-        "createLabel": "Defect erstellen",
-        "createOrEditLabel": "Defect erstellen oder bearbeiten",
-        "notFound": "No Defects found"
+        "title": "Mängel",
+        "createLabel": "Neuer Mangel",
+        "createOrEditLabel": "Mängel erstellen oder bearbeiten",
+        "notFound": "Kein Mängel gefunden"
       },
-      "created": "Defect erstellt mit ID {{ param }}",
-      "updated": "Defect aktualisiert mit ID {{ param }}",
-      "deleted": "Defect gelöscht mit ID {{ param }}",
+      "created": "Mangel erstellt mit ID {{ param }}",
+      "updated": "Mangel aktualisiert mit ID {{ param }}",
+      "deleted": "Mangel gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Defect {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Mangel {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Defect"
+        "title": "Mangel"
       },
-      "description": "Description",
-      "defectState": "Defect State",
-      "discountPercent": "Discount Percent",
-      "room": "Room"
+      "description": "Beschreibung",
+      "defectState": "Mangel Status",
+      "discountPercent": "Rabatt",
+      "room": "Zimmer"
     }
   }
 }
