@@ -38,7 +38,7 @@ export class CustomerUpdateComponent implements OnInit {
     birthday: [null, [Validators.required]],
     gender: [null, [Validators.required]],
     tel: [null, [Validators.required]],
-    email: [null, [Validators.required, Validators.pattern('^[^@s]+@[^@s]+.[^@s]+$')]],
+    email: [null, [Validators.required, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
     billingAddress: [null, [Validators.required]],
     userId: [],
     bookings: []
@@ -139,6 +139,7 @@ export class CustomerUpdateComponent implements OnInit {
   protected onSaveError() {
     this.isSaving = false;
   }
+
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
   }
