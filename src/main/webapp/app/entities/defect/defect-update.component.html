@@ -64,6 +64,12 @@
                         <option [ngValue]="null"></option>
                         <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">{{roomOption.id}}</option>
                     </select>
+                    <div *ngIf="editForm.get('roomId').invalid && (editForm.get('roomId').dirty || editForm.get('roomId').touched)">
+                        <small class="form-text text-danger"
+                               *ngIf="editForm.get('roomId').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                        </small>
+                    </div>
                 </div>
             </div>
             <div>
