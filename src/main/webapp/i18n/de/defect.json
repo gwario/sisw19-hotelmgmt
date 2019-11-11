@@ -17,8 +17,8 @@
         "title": "Mangel"
       },
       "description": "Beschreibung",
-      "defectState": "Mangel Status",
-      "discountPercent": "Rabatt",
+      "defectState": "Status",
+      "discountPercent": "Rabatt [%]",
       "room": "Zimmer"
     }
   }
