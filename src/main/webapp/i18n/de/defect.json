@@ -5,7 +5,7 @@
         "title": "Mängel",
         "createLabel": "Neuer Mangel",
         "createOrEditLabel": "Mängel erstellen oder bearbeiten",
-        "notFound": "Kein Mängel gefunden"
+        "notFound": "Kein Mangel gefunden"
       },
       "created": "Mangel erstellt mit ID {{ param }}",
       "updated": "Mangel aktualisiert mit ID {{ param }}",
