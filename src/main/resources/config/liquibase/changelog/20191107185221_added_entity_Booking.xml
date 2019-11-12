@@ -24,7 +24,7 @@
             <column name="start_date" type="datetime">
                 <constraints nullable="false" />
             </column>
-            <column name="nights" type="integer">
+            <column name="end_date" type="datetime">
                 <constraints nullable="false" />
             </column>
             <column name="cancellation_notice_nights" type="integer">
@@ -36,6 +36,7 @@
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here, do not remove-->
         </createTable>
         <dropDefaultValue tableName="booking" columnName="start_date" columnDataType="datetime"/>
+        <dropDefaultValue tableName="booking" columnName="end_date" columnDataType="datetime"/>
     </changeSet>
 
     <changeSet id="20191107185221-1-relations" author="jhipster">
@@ -60,7 +61,7 @@
             <column name="discount_percent" type="numeric"/>
             <column name="price" type="numeric"/>
             <column name="start_date" type="datetime"/>
-            <column name="nights" type="numeric"/>
+            <column name="end_date" type="datetime"/>
             <column name="cancellation_notice_nights" type="numeric"/>
             <column name="booking_state" type="string"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->

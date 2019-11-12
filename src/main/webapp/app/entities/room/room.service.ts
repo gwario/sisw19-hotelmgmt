@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { SERVER_API_URL } from 'app/app.constants';
 import { createRequestOption } from 'app/shared/util/request-util';
 import { IRoom } from 'app/shared/model/room.model';
+import { Moment } from 'moment';
 
 type EntityResponseType = HttpResponse<IRoom>;
 type EntityArrayResponseType = HttpResponse<IRoom[]>;
@@ -25,6 +26,10 @@ export class RoomService {
 
   find(id: number): Observable<EntityResponseType> {
     return this.http.get<IRoom>(`${this.resourceUrl}/${id}`, { observe: 'response' });
+  }
+
+  findByFromToAndMinCapacity(from: string, to: string, minCapacity: number): Observable<EntityArrayResponseType> {
+    return this.http.get<IRoom[]>(`${this.resourceUrl}/${from}/${to}/${minCapacity}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {

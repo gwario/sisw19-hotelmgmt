@@ -7,6 +7,6 @@ export const ROOM_UTILIZATION_ROUTE: Route = {
   component: RoomUtilizationComponent,
   data: {
     authorities: ['ROLE_USER'],
-    pageTitle: 'roomUtilization.title'
+    pageTitle: 'hotelManagementApp.roomUtilization.title'
   }
 };

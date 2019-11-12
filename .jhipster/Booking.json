@@ -29,13 +29,11 @@
             ]
         },
         {
-            "fieldName": "nights",
-            "fieldType": "Integer",
+            "fieldName": "endDate",
+            "fieldType": "ZonedDateTime",
             "fieldValidateRules": [
-                "required",
-                "min"
-            ],
-            "fieldValidateRulesMin": 0
+                "required"
+            ]
         },
         {
             "fieldName": "cancellationNoticeNights",

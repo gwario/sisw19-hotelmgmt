@@ -12,7 +12,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Date;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Room}.
@@ -66,7 +71,16 @@ public class RoomService {
     public Page<RoomDTO> findAllWithEagerRelationships(Pageable pageable) {
         return roomRepository.findAllWithEagerRelationships(pageable).map(roomMapper::toDto);
     }
-    
+
+    public List<RoomDTO> getAllRoomsBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
+        ZonedDateTime zonedFrom = ZonedDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault());
+        ZonedDateTime zonedTo = ZonedDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault());
+        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(minCapacity, zonedFrom, zonedTo)
+            .stream()
+            .map(roomMapper::toDto)
+            .collect(Collectors.toList());
+    }
+
 
     /**
      * Get one room by id.

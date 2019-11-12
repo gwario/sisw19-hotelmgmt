@@ -1,4 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { IBooking } from 'app/shared/model/booking.model';
+import { IRoom, Room } from 'app/shared/model/room.model';
+import { RoomService } from 'app/entities/room/room.service';
+import * as moment from 'moment';
+import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 
 @Component({
   selector: 'jhi-room-utilization',
@@ -6,9 +12,25 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./room-utilization.component.scss']
 })
 export class RoomUtilizationComponent implements OnInit {
-  constructor() {}
+  searchForm = this.fb.group({
+    fromDate: [null, Validators.required],
+    toDate: [null, Validators.required],
+    minCapacity: [null, [Validators.required, Validators.min(0), Validators.max(3)]]
+  });
+
+  rooms: IRoom[];
+
+  constructor(protected roomService: RoomService, private fb: FormBuilder) {}
 
   ngOnInit() {}
 
-  search() {}
+  search() {
+    const from = moment(this.searchForm.get('fromDate').value, DATE_TIME_FORMAT).format('YYYY-MM-DD');
+    const to = moment(this.searchForm.get('toDate').value, DATE_TIME_FORMAT).format('YYYY-MM-DD');
+    const minCapacity = this.searchForm.get('minCapacity').value;
+    this.roomService.findByFromToAndMinCapacity(from, to, minCapacity).subscribe(res => {
+      this.rooms = res.body;
+      alert(this.rooms.length);
+    });
+  }
 }
