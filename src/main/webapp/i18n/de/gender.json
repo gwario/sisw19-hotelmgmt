@@ -2,9 +2,9 @@
   "hotelManagementApp": {
     "Gender": {
       "null": "",
-      "MALE": "MALE",
-      "FEMALE": "FEMALE",
-      "OTHER": "OTHER"
+      "MALE": "Mann",
+      "FEMALE": "Frau",
+      "OTHER": "Sonstiges"
     }
   }
 }

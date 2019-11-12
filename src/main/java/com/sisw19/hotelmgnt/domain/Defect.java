@@ -1,12 +1,12 @@
 package com.sisw19.hotelmgnt.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 
 import javax.persistence.*;
-import javax.validation.constraints.*;
-
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
-
-import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 
 /**
  * A Defect.
@@ -37,6 +37,7 @@ public class Defect implements Serializable {
     @Column(name = "discount_percent", nullable = false)
     private Double discountPercent;
 
+    @NotNull
     @ManyToOne
     @JsonIgnoreProperties("defects")
     private Room room;

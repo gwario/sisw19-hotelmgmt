@@ -7,12 +7,12 @@
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entitäten",
-        "customer": "Customer",
+        "customer": "Kunden",
         "room": "Room",
         "booking": "Booking",
         "invoice": "Invoice",
         "hotel": "Hotel",
-        "defect": "Defect",
+        "defect": "Mängel",
         "employee": "Employee",
         "vacation": "Vacation",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
@@ -106,7 +106,8 @@
       "edit": "Bearbeiten",
       "open": "Öffnen",
       "save": "Speichern",
-      "view": "Details"
+      "view": "Details",
+      "create": "Erstellen"
     },
     "detail": {
       "field": "Feld",

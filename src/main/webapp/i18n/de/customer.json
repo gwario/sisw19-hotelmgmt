@@ -2,31 +2,32 @@
   "hotelManagementApp": {
     "customer": {
       "home": {
-        "title": "Customers",
-        "createLabel": "Customer erstellen",
-        "createOrEditLabel": "Customer erstellen oder bearbeiten",
-        "notFound": "No Customers found"
+        "title": "Kunden",
+        "createLabel": "Neuer Kunde",
+        "updateLabel": "Kunde bearbeiten",
+        "createOrEditLabel": "Kunde erstellen oder bearbeiten",
+        "notFound": "Keine Kunden gefunden"
       },
-      "created": "Customer erstellt mit ID {{ param }}",
-      "updated": "Customer aktualisiert mit ID {{ param }}",
-      "deleted": "Customer gelöscht mit ID {{ param }}",
+      "created": "Kunde erstellt mit ID {{ param }}",
+      "updated": "Kunde aktualisiert mit ID {{ param }}",
+      "deleted": "Kunde gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Customer {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Kunde {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Customer"
+        "title": "Kunde"
       },
-      "companyName": "Company Name",
-      "notes": "Notes",
-      "discountPercent": "Discount Percent",
-      "webpage": "Webpage",
+      "companyName": "Firmenname",
+      "notes": "Notiz",
+      "discountPercent": "Rabatt in Prozent",
+      "webpage": "Webseite",
       "fax": "Fax",
       "name": "Name",
-      "birthday": "Birthday",
-      "gender": "Gender",
+      "birthday": "Geburtstag",
+      "gender": "Geschlecht",
       "tel": "Tel",
-      "email": "Email",
-      "billingAddress": "Billing Address",
+      "email": "E-Mail",
+      "billingAddress": "Rechnungsadresse",
       "user": "User",
       "booking": "Booking"
     }

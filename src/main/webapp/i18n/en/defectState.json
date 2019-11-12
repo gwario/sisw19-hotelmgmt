@@ -2,9 +2,9 @@
   "hotelManagementApp": {
     "DefectState": {
       "null": "",
-      "IN_PROGRESS": "IN_PROGRESS",
-      "RESOLVED": "RESOLVED",
-      "NEW": "NEW"
+      "IN_PROGRESS": "under repair",
+      "RESOLVED": "resolved",
+      "NEW": "new"
     }
   }
 }

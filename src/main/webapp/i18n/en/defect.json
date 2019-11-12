@@ -17,8 +17,8 @@
         "title": "Defect"
       },
       "description": "Description",
-      "defectState": "Defect State",
-      "discountPercent": "Discount Percent",
+      "defectState": "State",
+      "discountPercent": "Discount [%]",
       "room": "Room"
     }
   }

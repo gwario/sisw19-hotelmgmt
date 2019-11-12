@@ -18,60 +18,32 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="companyName"><span jhiTranslate="hotelManagementApp.customer.companyName">Company Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="notes"><span jhiTranslate="hotelManagementApp.customer.notes">Notes</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="discountPercent"><span jhiTranslate="hotelManagementApp.customer.discountPercent">Discount Percent</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="webpage"><span jhiTranslate="hotelManagementApp.customer.webpage">Webpage</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="fax"><span jhiTranslate="hotelManagementApp.customer.fax">Fax</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="name"><span jhiTranslate="hotelManagementApp.customer.name">Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="birthday"><span jhiTranslate="hotelManagementApp.customer.birthday">Birthday</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.customer.gender">Gender</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="tel"><span jhiTranslate="hotelManagementApp.customer.tel">Tel</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="email"><span jhiTranslate="hotelManagementApp.customer.email">Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="billingAddress"><span jhiTranslate="hotelManagementApp.customer.billingAddress">Billing Address</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="userId"><span jhiTranslate="hotelManagementApp.customer.user">User</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"></th>
+                <th scope="col"  jhiSortBy="name"><span jhiTranslate="hotelManagementApp.customer.name">Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="birthday"><span jhiTranslate="hotelManagementApp.customer.birthday">Birthday</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.customer.gender">Gender</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="email"><span jhiTranslate="hotelManagementApp.customer.email">Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"><span >Actions</span></th>
             </tr>
             </thead>
             <tbody>
             <tr *ngFor="let customer of customers ;trackBy: trackId">
-                <td><a [routerLink]="['/customer', customer.id, 'view' ]">{{customer.id}}</a></td>
-                <td>{{customer.companyName}}</td>
-                <td>{{customer.notes}}</td>
-                <td>{{customer.discountPercent}}</td>
-                <td>{{customer.webpage}}</td>
-                <td>{{customer.fax}}</td>
                 <td>{{customer.name}}</td>
                 <td>{{customer.birthday | date:'mediumDate'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.Gender.' + customer.gender}}">{{customer.gender}}</td>
-                <td>{{customer.tel}}</td>
                 <td>{{customer.email}}</td>
-                <td>{{customer.billingAddress}}</td>
                 <td>
-                    {{customer.userId}}
-                </td>
-                <td class="text-right">
                     <div class="btn-group">
-                        <button type="submit"
-                                [routerLink]="['/customer', customer.id, 'view' ]"
-                                class="btn btn-info btn-sm">
-                            <fa-icon [icon]="'eye'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
-                        </button>
                         <button type="submit"
                                 [routerLink]="['/customer', customer.id, 'edit']"
                                 class="btn btn-primary btn-sm">
                             <fa-icon [icon]="'pencil-alt'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
                         </button>
                         <button type="submit"
                                 [routerLink]="['/customer', { outlets: { popup: customer.id + '/delete'} }]"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
-                            <fa-icon [icon]="'times'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                            <fa-icon [icon]="'trash'"></fa-icon>
                         </button>
                     </div>
                 </td>

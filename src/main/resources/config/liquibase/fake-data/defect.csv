@@ -1,11 +1,11 @@
-id;description;defect_state;discount_percent
-1;compress Fantastic Global;IN_PROGRESS;30
-2;Fantastic Small Frozen Salad bypassing;IN_PROGRESS;96
-3;Missouri deposit;NEW;55
-4;ivory Data neural;RESOLVED;49
-5;Tasty Rubber Car mindshare EXE;NEW;69
-6;generating SDD bypassing;RESOLVED;71
-7;Sleek;RESOLVED;58
-8;PCI SAS;IN_PROGRESS;99
-9;navigate repurpose;RESOLVED;38
-10;system Triple-buffered;RESOLVED;49
+id;description;defect_state;discount_percent;room_id
+1;compress Fantastic Global;IN_PROGRESS;30;1
+2;Fantastic Small Frozen Salad bypassing;IN_PROGRESS;96;1
+3;Missouri deposit;NEW;55;1
+4;ivory Data neural;RESOLVED;49;1
+5;Tasty Rubber Car mindshare EXE;NEW;69;1
+6;generating SDD bypassing;RESOLVED;71;1
+7;Sleek;RESOLVED;58;1
+8;PCI SAS;IN_PROGRESS;99;1
+9;navigate repurpose;RESOLVED;38;1
+10;system Triple-buffered;RESOLVED;49;1

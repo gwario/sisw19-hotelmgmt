@@ -26,7 +26,7 @@ export class DefectUpdateComponent implements OnInit {
     description: [null, [Validators.required]],
     defectState: [null, [Validators.required]],
     discountPercent: [null, [Validators.required, Validators.min(0), Validators.max(100)]],
-    roomId: []
+    roomId: [null, [Validators.required]]
   });
 
   constructor(
