@@ -31,9 +31,17 @@
             </div>
             <button id="search-utilization" class="btn btn-primary float-right" type="submit">
             <span jhiTranslate="hotelManagementApp.roomUtilization.home.search">
-            Create a new Customer
+            Search
             </span>
             </button>
         </div>
     </form>
+    <div class="content">
+        <div class="d-flex flex-row flex-wrap">
+            <jhi-room-status class="box" *ngFor="let room of roomsFree" [room]="room"></jhi-room-status>
+        </div>
+        <div class="d-flex flex-row flex-wrap">
+            <jhi-room-status class="box" *ngFor="let i of [0,1,2,3,4,5,6,7,8,9,1,1,1,1,1,1,1,1,1,1,1,9,1,1,1,1,1,1,1,1,1,1,1,9,1,1,1,1,1,1,1,1,1,1,1,9,1,1,1,1,1,1,1,1,1,1,1]" [room]="roomsBooked[0]"></jhi-room-status>
+        </div>
+    </div>
 </div>

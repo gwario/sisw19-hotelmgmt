@@ -19,7 +19,8 @@ export class RoomUtilizationComponent implements OnInit {
     minCapacity: [null, [Validators.required, Validators.min(0), Validators.max(3)]]
   });
 
-  rooms: IRoomBooked[];
+  roomsFree: IRoomBooked[] = [];
+  roomsBooked: IRoomBooked[] = [];
 
   constructor(protected roomService: RoomService, private fb: FormBuilder) {}
 
@@ -30,8 +31,7 @@ export class RoomUtilizationComponent implements OnInit {
     const to = moment(this.searchForm.get('toDate').value, DATE_TIME_FORMAT).format('YYYY-MM-DD');
     const minCapacity = this.searchForm.get('minCapacity').value;
     this.roomService.findByFromToAndMinCapacity(from, to, minCapacity).subscribe(res => {
-      this.rooms = res.body;
-      alert(this.rooms.length);
+      res.body.forEach(roombooked => (roombooked.booked ? this.roomsBooked.push(roombooked) : this.roomsFree.push(roombooked)));
     });
   }
 }
