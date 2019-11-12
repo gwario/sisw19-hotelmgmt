@@ -1,5 +1,16 @@
 {
-  "roomUtilization": {
-    "title": "Zimmerauslastung"
+  "hotelManagementApp": {
+    "roomUtilization": {
+      "title": "Zimmerauslastung",
+      "home": {
+        "title": "Raumverfügbarkeit",
+        "search": "Suche",
+        "input": {
+          "from": "Von...",
+          "to": "Bis...",
+          "minCapacity": "Min. Belegung"
+        }
+      }
+    }
   }
 }

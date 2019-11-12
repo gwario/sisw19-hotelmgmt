@@ -1,1 +1,34 @@
-<p>room-utilization works!</p>
+<div>
+    <h2 id="page-heading">
+        <span jhiTranslate="hotelManagementApp.roomUtilization.home.title">Room Utilization</span>
+    </h2>
+    <div class="d-flex flex-row">
+        <div class="input-group custom-width">
+            <input id="field_from" type="text" class="form-control custom-form-input" name="fromDate" ngbDatepicker
+                   #fromDp="ngbDatepicker" formControlName="fromDate" [placeholder]="'hotelManagementApp.roomUtilization.home.input.from' | translate"/>
+            <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="fromDp.toggle()"><fa-icon
+                                [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+            </span>
+        </div>
+        <div class="input-group custom-width">
+            <input id="field_to" type="text" class="form-control custom-form-input" name="toDate" ngbDatepicker
+                   #toDp="ngbDatepicker" formControlName="toDate" [placeholder]="'hotelManagementApp.roomUtilization.home.input.to' | translate"/>
+            <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="toDp.toggle()"><fa-icon
+                                [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+            </span>
+        </div>
+        <div class="input-group custom-width">
+            <input type="text" class="form-control custom-form-input" name="minCapacity" id="minCapacity"
+                   formControlName="minCapacity" [placeholder]="'hotelManagementApp.roomUtilization.home.input.minCapacity' | translate"/>
+        </div>
+        <button id="search-utilization" class="btn btn-primary float-right" (click)="search()">
+            <span  jhiTranslate="hotelManagementApp.roomUtilization.home.search">
+            Create a new Customer
+            </span>
+        </button>
+    </div>
+</div>

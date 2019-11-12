@@ -9,4 +9,6 @@ export class RoomUtilizationComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {}
+
+  search() {}
 }

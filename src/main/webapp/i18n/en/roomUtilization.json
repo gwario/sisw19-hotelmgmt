@@ -1,5 +1,16 @@
 {
-  "roomUtilization": {
-    "title": "Room Utilization"
+  "hotelManagementApp": {
+    "roomUtilization": {
+      "title": "Room Utilization",
+      "home": {
+        "title": "Raumverfügbarkeit",
+        "search": "Search",
+        "input": {
+          "from": "From...",
+          "to": "To...",
+          "minCapacity": "Min. Capacity"
+        }
+      }
+    }
   }
 }
