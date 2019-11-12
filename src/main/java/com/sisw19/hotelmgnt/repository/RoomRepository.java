@@ -1,4 +1,5 @@
 package com.sisw19.hotelmgnt.repository;
+
 import com.sisw19.hotelmgnt.domain.Room;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,4 +28,6 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     Optional<Room> findOneWithEagerRelationships(@Param("id") Long id);
 
     List<Room> findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(Integer minCapacity, ZonedDateTime from, ZonedDateTime to);
+
+    List<Room> findAllByMaxCapacityGreaterThanEqual(Integer minCapacity);
 }

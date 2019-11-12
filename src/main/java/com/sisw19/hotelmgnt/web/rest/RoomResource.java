@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.service.RoomService;
+import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 
@@ -117,9 +118,9 @@ public class RoomResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of rooms in body.
      */
     @GetMapping("/rooms/{from}/{to}/{minCapacity}")
-    public ResponseEntity<List<RoomDTO>> getAllRoomsBetweenFromToAndMinCapacity(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date from, @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date to, @PathVariable Integer minCapacity) {
+    public ResponseEntity<List<RoomBookedDto>> getAllRoomsBetweenFromToAndMinCapacity(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date from, @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date to, @PathVariable Integer minCapacity) {
         log.debug("REST request to get a page of Bookings");
-        List<RoomDTO> roomDTOS = roomService.getAllRoomsBetweenFromToAndMinCapacity(from, to, minCapacity);
+        List<RoomBookedDto> roomDTOS = roomService.getRoomOccupationBetweenFromToAndMinCapacity(from, to, minCapacity);
         return ResponseEntity.ok().body(roomDTOS);
     }
 

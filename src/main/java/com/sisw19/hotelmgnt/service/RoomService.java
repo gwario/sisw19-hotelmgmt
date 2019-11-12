@@ -2,7 +2,9 @@ package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
+import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
+import com.sisw19.hotelmgnt.service.mapper.RoomBookedMapper;
 import com.sisw19.hotelmgnt.service.mapper.RoomMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -31,10 +34,12 @@ public class RoomService {
     private final RoomRepository roomRepository;
 
     private final RoomMapper roomMapper;
+    private final RoomBookedMapper roomBookedMapper;
 
-    public RoomService(RoomRepository roomRepository, RoomMapper roomMapper) {
+    public RoomService(RoomRepository roomRepository, RoomMapper roomMapper, RoomBookedMapper roomBookedMapper) {
         this.roomRepository = roomRepository;
         this.roomMapper = roomMapper;
+        this.roomBookedMapper = roomBookedMapper;
     }
 
     /**
@@ -72,13 +77,31 @@ public class RoomService {
         return roomRepository.findAllWithEagerRelationships(pageable).map(roomMapper::toDto);
     }
 
-    public List<RoomDTO> getAllRoomsBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
+    public List<RoomBookedDto> getRoomOccupationBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
+        List<Room> allRooms = roomRepository.findAllByMaxCapacityGreaterThanEqual(minCapacity);
+        List<Room> occupiedRooms = getAllRoomsBetweenFromToAndMinCapacity(from, to, minCapacity);
+
+        List<RoomBookedDto> roomBooked = new ArrayList<>();
+        for (Room room : allRooms) {
+            boolean booked = false;
+            for (Room occupied : occupiedRooms) {
+                if (room.getId().equals(occupied.getId())) {
+                    roomBooked.add(roomBookedMapper.toDto(room, true));
+                    booked = true;
+                    break;
+                }
+            }
+            if (!booked) {
+                roomBooked.add(roomBookedMapper.toDto(room, false));
+            }
+        }
+        return roomBooked;
+    }
+
+    private List<Room> getAllRoomsBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
         ZonedDateTime zonedFrom = ZonedDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault());
         ZonedDateTime zonedTo = ZonedDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault());
-        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(minCapacity, zonedFrom, zonedTo)
-            .stream()
-            .map(roomMapper::toDto)
-            .collect(Collectors.toList());
+        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(minCapacity, zonedFrom, zonedTo);
     }
 
 

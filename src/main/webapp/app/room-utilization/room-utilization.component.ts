@@ -5,6 +5,7 @@ import { IRoom, Room } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
 import * as moment from 'moment';
 import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
+import { IRoomBooked } from 'app/shared/model/room-booked.model';
 
 @Component({
   selector: 'jhi-room-utilization',
@@ -18,7 +19,7 @@ export class RoomUtilizationComponent implements OnInit {
     minCapacity: [null, [Validators.required, Validators.min(0), Validators.max(3)]]
   });
 
-  rooms: IRoom[];
+  rooms: IRoomBooked[];
 
   constructor(protected roomService: RoomService, private fb: FormBuilder) {}
 
