@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { IBooking } from 'app/shared/model/booking.model';
-import { IRoom, Room } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
 import * as moment from 'moment';
 import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
