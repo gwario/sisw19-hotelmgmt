@@ -26,8 +26,7 @@ public class BookingDTO implements Serializable {
     private ZonedDateTime startDate;
 
     @NotNull
-    @Min(value = 0)
-    private Integer nights;
+    private ZonedDateTime endDate;
 
     @NotNull
     @Min(value = 0)
@@ -69,12 +68,12 @@ public class BookingDTO implements Serializable {
         this.startDate = startDate;
     }
 
-    public Integer getNights() {
-        return nights;
+    public ZonedDateTime getEndDate() {
+        return endDate;
     }
 
-    public void setNights(Integer nights) {
-        this.nights = nights;
+    public void setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
     }
 
     public Integer getCancellationNoticeNights() {
@@ -121,7 +120,7 @@ public class BookingDTO implements Serializable {
             ", discountPercent=" + getDiscountPercent() +
             ", price=" + getPrice() +
             ", startDate='" + getStartDate() + "'" +
-            ", nights=" + getNights() +
+            ", endDate='" + getEndDate() + "'" +
             ", cancellationNoticeNights=" + getCancellationNoticeNights() +
             ", bookingState='" + getBookingState() + "'" +
             "}";

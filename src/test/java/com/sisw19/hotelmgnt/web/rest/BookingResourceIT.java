@@ -52,8 +52,8 @@ public class BookingResourceIT {
     private static final ZonedDateTime DEFAULT_START_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
     private static final ZonedDateTime UPDATED_START_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
 
-    private static final Integer DEFAULT_NIGHTS = 0;
-    private static final Integer UPDATED_NIGHTS = 1;
+    private static final ZonedDateTime DEFAULT_END_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
+    private static final ZonedDateTime UPDATED_END_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
 
     private static final Integer DEFAULT_CANCELLATION_NOTICE_NIGHTS = 0;
     private static final Integer UPDATED_CANCELLATION_NOTICE_NIGHTS = 1;
@@ -112,7 +112,7 @@ public class BookingResourceIT {
             .discountPercent(DEFAULT_DISCOUNT_PERCENT)
             .price(DEFAULT_PRICE)
             .startDate(DEFAULT_START_DATE)
-            .nights(DEFAULT_NIGHTS)
+            .endDate(DEFAULT_END_DATE)
             .cancellationNoticeNights(DEFAULT_CANCELLATION_NOTICE_NIGHTS)
             .bookingState(DEFAULT_BOOKING_STATE);
         return booking;
@@ -128,7 +128,7 @@ public class BookingResourceIT {
             .discountPercent(UPDATED_DISCOUNT_PERCENT)
             .price(UPDATED_PRICE)
             .startDate(UPDATED_START_DATE)
-            .nights(UPDATED_NIGHTS)
+            .endDate(UPDATED_END_DATE)
             .cancellationNoticeNights(UPDATED_CANCELLATION_NOTICE_NIGHTS)
             .bookingState(UPDATED_BOOKING_STATE);
         return booking;
@@ -158,7 +158,7 @@ public class BookingResourceIT {
         assertThat(testBooking.getDiscountPercent()).isEqualTo(DEFAULT_DISCOUNT_PERCENT);
         assertThat(testBooking.getPrice()).isEqualTo(DEFAULT_PRICE);
         assertThat(testBooking.getStartDate()).isEqualTo(DEFAULT_START_DATE);
-        assertThat(testBooking.getNights()).isEqualTo(DEFAULT_NIGHTS);
+        assertThat(testBooking.getEndDate()).isEqualTo(DEFAULT_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(DEFAULT_CANCELLATION_NOTICE_NIGHTS);
         assertThat(testBooking.getBookingState()).isEqualTo(DEFAULT_BOOKING_STATE);
     }
@@ -243,10 +243,10 @@ public class BookingResourceIT {
 
     @Test
     @Transactional
-    public void checkNightsIsRequired() throws Exception {
+    public void checkEndDateIsRequired() throws Exception {
         int databaseSizeBeforeTest = bookingRepository.findAll().size();
         // set the field null
-        booking.setNights(null);
+        booking.setEndDate(null);
 
         // Create the Booking, which fails.
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
@@ -312,7 +312,7 @@ public class BookingResourceIT {
             .andExpect(jsonPath("$.[*].discountPercent").value(hasItem(DEFAULT_DISCOUNT_PERCENT.doubleValue())))
             .andExpect(jsonPath("$.[*].price").value(hasItem(DEFAULT_PRICE.intValue())))
             .andExpect(jsonPath("$.[*].startDate").value(hasItem(sameInstant(DEFAULT_START_DATE))))
-            .andExpect(jsonPath("$.[*].nights").value(hasItem(DEFAULT_NIGHTS)))
+            .andExpect(jsonPath("$.[*].endDate").value(hasItem(sameInstant(DEFAULT_END_DATE))))
             .andExpect(jsonPath("$.[*].cancellationNoticeNights").value(hasItem(DEFAULT_CANCELLATION_NOTICE_NIGHTS)))
             .andExpect(jsonPath("$.[*].bookingState").value(hasItem(DEFAULT_BOOKING_STATE.toString())));
     }
@@ -331,7 +331,7 @@ public class BookingResourceIT {
             .andExpect(jsonPath("$.discountPercent").value(DEFAULT_DISCOUNT_PERCENT.doubleValue()))
             .andExpect(jsonPath("$.price").value(DEFAULT_PRICE.intValue()))
             .andExpect(jsonPath("$.startDate").value(sameInstant(DEFAULT_START_DATE)))
-            .andExpect(jsonPath("$.nights").value(DEFAULT_NIGHTS))
+            .andExpect(jsonPath("$.endDate").value(sameInstant(DEFAULT_END_DATE)))
             .andExpect(jsonPath("$.cancellationNoticeNights").value(DEFAULT_CANCELLATION_NOTICE_NIGHTS))
             .andExpect(jsonPath("$.bookingState").value(DEFAULT_BOOKING_STATE.toString()));
     }
@@ -360,7 +360,7 @@ public class BookingResourceIT {
             .discountPercent(UPDATED_DISCOUNT_PERCENT)
             .price(UPDATED_PRICE)
             .startDate(UPDATED_START_DATE)
-            .nights(UPDATED_NIGHTS)
+            .endDate(UPDATED_END_DATE)
             .cancellationNoticeNights(UPDATED_CANCELLATION_NOTICE_NIGHTS)
             .bookingState(UPDATED_BOOKING_STATE);
         BookingDTO bookingDTO = bookingMapper.toDto(updatedBooking);
@@ -377,7 +377,7 @@ public class BookingResourceIT {
         assertThat(testBooking.getDiscountPercent()).isEqualTo(UPDATED_DISCOUNT_PERCENT);
         assertThat(testBooking.getPrice()).isEqualTo(UPDATED_PRICE);
         assertThat(testBooking.getStartDate()).isEqualTo(UPDATED_START_DATE);
-        assertThat(testBooking.getNights()).isEqualTo(UPDATED_NIGHTS);
+        assertThat(testBooking.getEndDate()).isEqualTo(UPDATED_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(UPDATED_CANCELLATION_NOTICE_NIGHTS);
         assertThat(testBooking.getBookingState()).isEqualTo(UPDATED_BOOKING_STATE);
     }
