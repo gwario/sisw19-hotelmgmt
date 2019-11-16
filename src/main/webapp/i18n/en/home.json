@@ -5,6 +5,61 @@
     "logged": {
       "message": "You are logged in as user \"{{username}}\"."
     },
+    "header": {
+      "main": "Hotel Zum Goldenen Löwen",
+      "sub": "Here You Are The Star",
+      "action": "Find Out More"
+    },
+    "about": {
+      "title": "Live Like A Star!",
+      "text": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.",
+      "action": "What We Offer"
+    },
+    "services": {
+      "title": "Whate We Offer",
+      "slug": "Services",
+      "service_1": {
+        "title": "Private Cinema",
+        "text": "Huge Screen!"
+      },
+      "service_2": {
+        "title": "Service #2",
+        "text": "Lorem ipsum dolor sit amet."
+      },
+      "service_3": {
+        "title": "Service #3",
+        "text": "Lorem ipsum dolor sit amet."
+      },
+      "service_4": {
+        "title": "Service #4",
+        "text": "Lorem ipsum dolor sit amet."
+      }
+    },
+    "portfolio": {
+      "slug": "Images",
+      "title": "Our Star Suite",
+      "item_1": {
+        "title": "Stationary",
+        "text": "A yellow pencil with envelopes on a clean, blue backdrop!"
+      },
+      "item_2": {
+        "title": "Ice Cream",
+        "text": "A dark blue background with a colored pencil, a clip, and a tiny ice cream cone!"
+      },
+      "item_3": {
+        "title": "Strawberries",
+        "text": "Strawberries are such a tasty snack, especially with a little sugar on top!"
+      },
+      "item_4": {
+        "title": "Workspace",
+        "text": "A yellow workspace with some scissors, pencils, and other objects."
+      }
+    },
+    "contact": {
+      "title": "Book Now!",
+      "email": "Write Us!",
+      "phone": "Call Us!"
+    },
     "question": "If you have any question on JHipster:",
     "link": {
       "homepage": "JHipster homepage",

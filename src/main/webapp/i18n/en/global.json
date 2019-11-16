@@ -22,7 +22,7 @@
         "settings": "Settings",
         "password": "Password",
         "sessions": "Sessions",
-        "login": "Sign in",
+        "login": "Employee sign in",
         "logout": "Sign out",
         "register": "Register"
       },

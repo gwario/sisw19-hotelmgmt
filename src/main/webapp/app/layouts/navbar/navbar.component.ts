@@ -19,6 +19,7 @@ import { ProfileService } from 'app/layouts/profiles/profile.service';
 export class NavbarComponent implements OnInit {
   inProduction: boolean;
   isNavbarCollapsed: boolean;
+  isStyleNavOpen = false;
   languages: any[];
   swaggerEnabled: boolean;
   modalRef: NgbModalRef;
