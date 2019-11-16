@@ -1,0 +1,39 @@
+<!-- Navigation -->
+<a class="menu-toggle rounded" href="#" (click)="isMenuOpen = !isMenuOpen" [ngClass]="isMenuOpen ? 'active' : ''">
+    <fa-icon icon="{{isMenuOpen ? 'times' : 'bars'}}"></fa-icon>
+</a>
+<nav id="sidebar-wrapper" [ngClass]="isMenuOpen ? 'active' : ''">
+    <ul class="sidebar-nav">
+        <li class="sidebar-brand">
+            <a class="js-scroll-trigger" href="#page-top">Hotel Zum Goldenen Löwen</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#page-top">Home</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#about">Intro</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#services">Services</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#portfolio">Bilder</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#contact">Kontakt</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" href="#getting-there">Anreise</a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="js-scroll-trigger" (click)="login()" id="login" jhiTranslate="global.menu.account.login">Sign in</a>
+        </li>
+        <li class="sidebar-nav-item" *ngIf="languages && languages.length > 1">
+            <ul class="list-inline language-options">
+                <li *ngFor="let language of languages" class="sidebar-nav-item list-inline-item">
+                    <a class="js-scroll-trigger" [jhiActiveMenu]="language" href="javascript:void(0);" (click)="changeLanguage(language);isMenuOpen = false;">{{language | findLanguageFromKey}}</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>

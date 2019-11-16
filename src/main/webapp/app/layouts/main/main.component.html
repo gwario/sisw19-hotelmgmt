@@ -1,6 +1,7 @@
 <jhi-page-ribbon></jhi-page-ribbon>
-<div>
-    <router-outlet name="navbar"></router-outlet>
+<div [ngSwitch]="isAuthenticated()">
+    <router-outlet *ngSwitchCase="true" name="navbar"></router-outlet>
+    <router-outlet *ngSwitchCase="false" name="navmenu"></router-outlet>
 </div>
 <div [ngClass]="isAuthenticated() ? 'container-fluid' : ''">
     <div [ngClass]="isAuthenticated() ? 'card jh-card' : ''">

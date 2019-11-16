@@ -31,27 +31,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
     this.registerAuthenticationSuccess();
 
-    // Smooth scrolling using jQuery easing
-    jQuery('a.js-scroll-trigger[href*="#"]:not([href="#"])').on('click', e => {
-      if (
-        location.pathname.replace(/^\//, '') === e.currentTarget.pathname.replace(/^\//, '') &&
-        location.hostname === e.currentTarget.hostname
-      ) {
-        let target = jQuery(e.currentTarget.hash);
-        target = target.length ? target : jQuery('[name=' + e.currentTarget.hash.slice(1) + ']');
-        if (target.length) {
-          jQuery('html, body').animate(
-            {
-              scrollTop: target.offset().top
-            },
-            1000,
-            'easeInOutExpo'
-          );
-          return false;
-        }
-      }
-    });
-
     // Scroll to top button appear
     jQuery(document).on('scroll', e => {
       const scrollDistance = jQuery(e.currentTarget).scrollTop();
@@ -69,10 +48,6 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.account = account;
       });
     });
-  }
-
-  isAuthenticated() {
-    return this.accountService.isAuthenticated();
   }
 
   login() {
