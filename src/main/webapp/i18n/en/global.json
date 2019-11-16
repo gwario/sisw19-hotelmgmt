@@ -41,6 +41,15 @@
       },
       "language": "Language"
     },
+    "navmenu": {
+      "title": "Hotel Zum Goldenen Löwen",
+      "home": "Home",
+      "about": "About Us",
+      "services": "Services",
+      "portfolio": "Pictures",
+      "contact": "Contact",
+      "getting-there": "Getting There"
+    },
     "form": {
       "username.label": "Username",
       "username.placeholder": "Your username",
