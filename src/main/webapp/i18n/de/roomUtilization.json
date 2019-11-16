@@ -9,7 +9,8 @@
           "from": "Von...",
           "to": "Bis...",
           "minCapacity": "Min. Belegung"
-        }
+        },
+        "maxPersons": "Max: {{number}} Personen"
       }
     }
   }
