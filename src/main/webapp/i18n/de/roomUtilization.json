@@ -1,0 +1,18 @@
+{
+  "hotelManagementApp": {
+    "roomUtilization": {
+      "title": "Zimmerauslastung",
+      "home": {
+        "title": "Raumverfügbarkeit",
+        "search": "Suche",
+        "input": {
+          "from": "Von...",
+          "to": "Bis...",
+          "minCapacity": "Min. Belegung"
+        },
+        "maxPersons": "Max: {{number}} Personen",
+        "noMatchingRooms": "Es gibt keine Räume, welche die angegebenen Kriterien erfüllen!"
+      }
+    }
+  }
+}

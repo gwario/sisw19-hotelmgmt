@@ -52,7 +52,8 @@ export class BookingService {
 
   protected convertDateFromClient(booking: IBooking): IBooking {
     const copy: IBooking = Object.assign({}, booking, {
-      startDate: booking.startDate != null && booking.startDate.isValid() ? booking.startDate.toJSON() : null
+      startDate: booking.startDate != null && booking.startDate.isValid() ? booking.startDate.toJSON() : null,
+      endDate: booking.endDate != null && booking.endDate.isValid() ? booking.endDate.toJSON() : null
     });
     return copy;
   }
@@ -60,6 +61,7 @@ export class BookingService {
   protected convertDateFromServer(res: EntityResponseType): EntityResponseType {
     if (res.body) {
       res.body.startDate = res.body.startDate != null ? moment(res.body.startDate) : null;
+      res.body.endDate = res.body.endDate != null ? moment(res.body.endDate) : null;
     }
     return res;
   }
@@ -68,6 +70,7 @@ export class BookingService {
     if (res.body) {
       res.body.forEach((booking: IBooking) => {
         booking.startDate = booking.startDate != null ? moment(booking.startDate) : null;
+        booking.endDate = booking.endDate != null ? moment(booking.endDate) : null;
       });
     }
     return res;

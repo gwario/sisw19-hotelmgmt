@@ -22,7 +22,7 @@
             <th scope="col"  jhiSortBy="discountPercent"><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount Percent</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="nights"><span jhiTranslate="hotelManagementApp.booking.nights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="cancellationNoticeNights"><span jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights">Cancellation Notice Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="bookingState"><span jhiTranslate="hotelManagementApp.booking.bookingState">Booking State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"></th>
@@ -34,7 +34,7 @@
                 <td>{{booking.discountPercent}}</td>
                 <td>{{booking.price}}</td>
                 <td>{{booking.startDate | date:'medium'}}</td>
-                <td>{{booking.nights}}</td>
+                <td>{{booking.endDate | date:'medium'}}</td>
                 <td>{{booking.cancellationNoticeNights}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.State.' + booking.bookingState}}">{{booking.bookingState}}</td>
                 <td class="text-right">

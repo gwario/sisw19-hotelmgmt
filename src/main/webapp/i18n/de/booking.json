@@ -19,7 +19,7 @@
       "discountPercent": "Discount Percent",
       "price": "Price",
       "startDate": "Start Date",
-      "nights": "Nights",
+      "endDate": "End Date",
       "cancellationNoticeNights": "Cancellation Notice Nights",
       "bookingState": "Booking State",
       "invoices": "Invoices",

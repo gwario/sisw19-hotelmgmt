@@ -42,9 +42,8 @@ public class Booking implements Serializable {
     private ZonedDateTime startDate;
 
     @NotNull
-    @Min(value = 0)
-    @Column(name = "nights", nullable = false)
-    private Integer nights;
+    @Column(name = "end_date", nullable = false)
+    private ZonedDateTime endDate;
 
     @NotNull
     @Min(value = 0)
@@ -115,17 +114,17 @@ public class Booking implements Serializable {
         this.startDate = startDate;
     }
 
-    public Integer getNights() {
-        return nights;
+    public ZonedDateTime getEndDate() {
+        return endDate;
     }
 
-    public Booking nights(Integer nights) {
-        this.nights = nights;
+    public Booking endDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
         return this;
     }
 
-    public void setNights(Integer nights) {
-        this.nights = nights;
+    public void setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
     }
 
     public Integer getCancellationNoticeNights() {
@@ -253,7 +252,7 @@ public class Booking implements Serializable {
             ", discountPercent=" + getDiscountPercent() +
             ", price=" + getPrice() +
             ", startDate='" + getStartDate() + "'" +
-            ", nights=" + getNights() +
+            ", endDate='" + getEndDate() + "'" +
             ", cancellationNoticeNights=" + getCancellationNoticeNights() +
             ", bookingState='" + getBookingState() + "'" +
             "}";

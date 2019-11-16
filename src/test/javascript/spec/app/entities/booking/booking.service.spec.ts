@@ -25,14 +25,15 @@ describe('Service Tests', () => {
       httpMock = injector.get(HttpTestingController);
       currentDate = moment();
 
-      elemDefault = new Booking(0, 0, 0, currentDate, 0, 0, State.ACTIVE);
+      elemDefault = new Booking(0, 0, 0, currentDate, currentDate, 0, State.ACTIVE);
     });
 
     describe('Service methods', () => {
       it('should find an element', () => {
         const returnedFromService = Object.assign(
           {
-            startDate: currentDate.format(DATE_TIME_FORMAT)
+            startDate: currentDate.format(DATE_TIME_FORMAT),
+            endDate: currentDate.format(DATE_TIME_FORMAT)
           },
           elemDefault
         );
@@ -50,13 +51,15 @@ describe('Service Tests', () => {
         const returnedFromService = Object.assign(
           {
             id: 0,
-            startDate: currentDate.format(DATE_TIME_FORMAT)
+            startDate: currentDate.format(DATE_TIME_FORMAT),
+            endDate: currentDate.format(DATE_TIME_FORMAT)
           },
           elemDefault
         );
         const expected = Object.assign(
           {
-            startDate: currentDate
+            startDate: currentDate,
+            endDate: currentDate
           },
           returnedFromService
         );
@@ -75,7 +78,7 @@ describe('Service Tests', () => {
             discountPercent: 1,
             price: 1,
             startDate: currentDate.format(DATE_TIME_FORMAT),
-            nights: 1,
+            endDate: currentDate.format(DATE_TIME_FORMAT),
             cancellationNoticeNights: 1,
             bookingState: 'BBBBBB'
           },
@@ -84,7 +87,8 @@ describe('Service Tests', () => {
 
         const expected = Object.assign(
           {
-            startDate: currentDate
+            startDate: currentDate,
+            endDate: currentDate
           },
           returnedFromService
         );
@@ -103,7 +107,7 @@ describe('Service Tests', () => {
             discountPercent: 1,
             price: 1,
             startDate: currentDate.format(DATE_TIME_FORMAT),
-            nights: 1,
+            endDate: currentDate.format(DATE_TIME_FORMAT),
             cancellationNoticeNights: 1,
             bookingState: 'BBBBBB'
           },
@@ -111,7 +115,8 @@ describe('Service Tests', () => {
         );
         const expected = Object.assign(
           {
-            startDate: currentDate
+            startDate: currentDate,
+            endDate: currentDate
           },
           returnedFromService
         );

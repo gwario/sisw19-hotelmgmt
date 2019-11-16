@@ -22,6 +22,11 @@
                 </a>
             </li>
             <li *ngSwitchCase="true" class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                <a class="nav-link" routerLink="room-utilization">
+                    <span jhiTranslate="global.menu.roomUtilization">Room Utilization</span>
+                </a>
+            </li>
+            <li *ngSwitchCase="true" class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                 <a class="nav-link" routerLink="defect">
                     <span jhiTranslate="global.menu.entities.defect">Defect</span>
                 </a>
