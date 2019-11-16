@@ -20,7 +20,7 @@ export class RoomUtilizationComponent implements OnInit {
   roomsFree: IRoomBooked[] = [];
   roomsBooked: IRoomBooked[] = [];
 
-  searchSuccess: boolean = false;
+  searchSuccess = false;
 
   constructor(protected roomService: RoomService, private fb: FormBuilder) {}
 
