@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.repository;
 
 import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -27,7 +28,7 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     @Query("select room from Room room left join fetch room.bookings where room.id =:id")
     Optional<Room> findOneWithEagerRelationships(@Param("id") Long id);
 
-    List<Room> findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(Integer minCapacity, ZonedDateTime from, ZonedDateTime to);
+    List<Room> findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqualAndBookings_BookingStateEquals(Integer minCapacity, ZonedDateTime from, ZonedDateTime to, State bookingState);
 
     List<Room> findAllByMaxCapacityGreaterThanEqual(Integer minCapacity);
 }

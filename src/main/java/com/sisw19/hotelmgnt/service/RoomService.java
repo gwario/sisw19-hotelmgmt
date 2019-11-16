@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
@@ -20,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Room}.
@@ -79,7 +79,7 @@ public class RoomService {
 
     public List<RoomBookedDto> getRoomOccupationBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
         List<Room> allRooms = roomRepository.findAllByMaxCapacityGreaterThanEqual(minCapacity);
-        List<Room> occupiedRooms = getAllRoomsBetweenFromToAndMinCapacity(from, to, minCapacity);
+        List<Room> occupiedRooms = getAllRoomsBetweenFromToAndMinCapacityAndBookingStateActive(from, to, minCapacity);
 
         List<RoomBookedDto> roomBooked = new ArrayList<>();
         for (Room room : allRooms) {
@@ -98,10 +98,10 @@ public class RoomService {
         return roomBooked;
     }
 
-    private List<Room> getAllRoomsBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
+    private List<Room> getAllRoomsBetweenFromToAndMinCapacityAndBookingStateActive(Date from, Date to, Integer minCapacity) {
         ZonedDateTime zonedFrom = ZonedDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault());
         ZonedDateTime zonedTo = ZonedDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault());
-        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqual(minCapacity, zonedFrom, zonedTo);
+        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqualAndBookings_BookingStateEquals(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
     }
 
 
