@@ -10,7 +10,8 @@
           "to": "Bis...",
           "minCapacity": "Min. Belegung"
         },
-        "maxPersons": "Max: {{number}} Personen"
+        "maxPersons": "Max: {{number}} Personen",
+        "noMatchingRooms": "Es gibt keine Räume, welche die angegebenen Kriterien erfüllen!"
       }
     }
   }

@@ -10,7 +10,8 @@
           "to": "To...",
           "minCapacity": "Min. Capacity"
         },
-        "maxPersons": "Max: {{number}} Persons"
+        "maxPersons": "Max: {{number}} Persons",
+        "noMatchingRooms": "There are no rooms matching these criteria!"
       }
     }
   }

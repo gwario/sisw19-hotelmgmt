@@ -22,16 +22,23 @@ export class RoomUtilizationComponent implements OnInit {
   roomsFree: IRoomBooked[] = [];
   roomsBooked: IRoomBooked[] = [];
 
+  searchSuccess: boolean = false;
+
   constructor(protected roomService: RoomService, private fb: FormBuilder) {}
 
   ngOnInit() {}
 
   search() {
+    this.roomsFree = [];
+    this.roomsBooked = [];
+    this.searchSuccess = false;
+
     const from = moment(this.searchForm.get('fromDate').value, DATE_TIME_FORMAT).format('YYYY-MM-DD');
     const to = moment(this.searchForm.get('toDate').value, DATE_TIME_FORMAT).format('YYYY-MM-DD');
     const minCapacity = this.searchForm.get('minCapacity').value;
     this.roomService.findByFromToAndMinCapacity(from, to, minCapacity).subscribe(res => {
       res.body.forEach(roombooked => (roombooked.booked ? this.roomsBooked.push(roombooked) : this.roomsFree.push(roombooked)));
+      this.searchSuccess = true;
     });
   }
 }
