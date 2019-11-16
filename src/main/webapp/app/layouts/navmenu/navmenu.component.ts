@@ -30,11 +30,11 @@ export class NavmenuComponent implements OnInit {
     // Smooth scrolling using jQuery easing
     jQuery('a.js-scroll-trigger[href*="#"]:not([href="#"])').on('click', e => {
       if (
-        location.pathname.replace(/^\//, '') === e.currentTarget.pathname.replace(/^\//, '') &&
-        location.hostname === e.currentTarget.hostname
+        location.pathname.replace(/^\//, '') === (e.currentTarget as HTMLAnchorElement).pathname.replace(/^\//, '') &&
+        location.hostname === (e.currentTarget as HTMLAnchorElement).hostname
       ) {
-        let target = jQuery(e.currentTarget.hash);
-        target = target.length ? target : jQuery('[name=' + e.currentTarget.hash.slice(1) + ']');
+        let target = jQuery((e.currentTarget as HTMLAnchorElement).hash);
+        target = target.length ? target : jQuery('[name=' + (e.currentTarget as HTMLAnchorElement).hash.slice(1) + ']');
         if (target.length) {
           jQuery('html, body').animate(
             {
