@@ -18,12 +18,13 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="discountPercent"><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount Percent</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="cancellationNoticeNights"><span jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights">Cancellation Notice Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.id">No.</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">From</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">To</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="durationNights"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="customers"><span jhiTranslate="hotelManagementApp.booking.customers">Customers</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="rooms"><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="bookingState"><span jhiTranslate="hotelManagementApp.booking.bookingState">Booking State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"></th>
             </tr>
@@ -31,11 +32,24 @@
             <tbody>
             <tr *ngFor="let booking of bookings ;trackBy: trackId">
                 <td><a [routerLink]="['/booking', booking.id, 'view' ]">{{booking.id}}</a></td>
-                <td>{{booking.discountPercent}}</td>
-                <td>{{booking.price}}</td>
-                <td>{{booking.startDate | date:'medium'}}</td>
-                <td>{{booking.endDate | date:'medium'}}</td>
-                <td>{{booking.cancellationNoticeNights}}</td>
+                <td>{{booking.startDate | date:'short'}}</td>
+                <td>{{booking.endDate | date:'short'}}</td>
+                <td>{{booking.durationNights}}</td>
+                <td>
+                    <span *ngFor="let customer of booking.customers;">
+                        {{customer.id}} - {{customer.name}}
+                        <span *ngIf="!!customer.companyName">({{customer.companyName}})</span>
+                        <br/>
+                    </span>
+                </td>
+                <td>
+                    <span *ngFor="let room of booking.rooms;">
+                        {{room.number}}
+                    </span>
+                </td>
+                <td>{{booking.price | currency:'EUR'}}
+                <span *ngIf="booking.discountPercent !== 0"><br/>({{booking.discountPercent}}% <span jhiTranslate="hotelManagementApp.booking.discount">Discount</span>)</span>
+                </td>
                 <td jhiTranslate="{{'hotelManagementApp.State.' + booking.bookingState}}">{{booking.bookingState}}</td>
                 <td class="text-right">
                     <div class="btn-group">

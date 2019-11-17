@@ -1,5 +1,8 @@
 package com.sisw19.hotelmgnt.service.dto;
+import java.time.Period;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -29,11 +32,18 @@ public class BookingDTO implements Serializable {
     private ZonedDateTime endDate;
 
     @NotNull
-    @Min(value = 0)
-    private Integer cancellationNoticeNights;
+    private State bookingState;
+
+    private Integer cancellationNoticeNights; // optional, default set by business logic
+
 
     @NotNull
-    private State bookingState;
+    @Size(min = 1)
+    private List<RoomDTO> rooms = new ArrayList<>();
+
+    @NotNull
+    @Size(min = 1)
+    private List<CustomerDTO> customers = new ArrayList<>();
 
 
     public Long getId() {
@@ -92,6 +102,27 @@ public class BookingDTO implements Serializable {
         this.bookingState = bookingState;
     }
 
+    public Integer getDurationNights() {
+        Period period = Period.between(this.startDate.toLocalDate(), this.endDate.toLocalDate());
+        return period.getDays();
+    }
+
+    public List<RoomDTO> getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(List<RoomDTO> rooms) {
+        this.rooms = rooms;
+    }
+
+    public List<CustomerDTO> getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<CustomerDTO> customers) {
+        this.customers = customers;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -125,4 +156,5 @@ public class BookingDTO implements Serializable {
             ", bookingState='" + getBookingState() + "'" +
             "}";
     }
+
 }

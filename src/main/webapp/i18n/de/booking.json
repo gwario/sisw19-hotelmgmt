@@ -2,29 +2,28 @@
   "hotelManagementApp": {
     "booking": {
       "home": {
-        "title": "Bookings",
-        "createLabel": "Booking erstellen",
-        "createOrEditLabel": "Booking erstellen oder bearbeiten",
-        "notFound": "No Bookings found"
+        "title": "Reservierungen",
+        "createLabel": "Reservierung erstellen",
+        "editLabel": "Reservierung bearbeiten",
+        "notFound": "Keine Reservierungen vorhanden"
       },
-      "created": "Booking erstellt mit ID {{ param }}",
-      "updated": "Booking aktualisiert mit ID {{ param }}",
-      "deleted": "Booking gelöscht mit ID {{ param }}",
-      "delete": {
-        "question": "Soll Booking {{ id }} wirklich dauerhaft gelöscht werden?"
-      },
+      "created": "Reservierung {{ param }} angelegt",
+      "updated": "Reservierung {{ param }} aktualisiert",
       "detail": {
-        "title": "Booking"
+        "title": "Reservierung"
       },
-      "discountPercent": "Discount Percent",
-      "price": "Price",
-      "startDate": "Start Date",
-      "endDate": "End Date",
-      "cancellationNoticeNights": "Cancellation Notice Nights",
-      "bookingState": "Booking State",
-      "invoices": "Invoices",
-      "customer": "Customer",
-      "room": "Room"
+      "id": "Res.-Nr.",
+      "discount": "Rabatt",
+      "discountPercent": "Rabatt [%]",
+      "price": "Preis",
+      "startDate": "Anreise",
+      "endDate": "Abreise",
+      "durationNights": "Nächte",
+      "cancellationNoticeNights": "Stornierungsfrist",
+      "bookingState": "Status",
+      "invoices": "Rechnungen",
+      "customers": "Gäste",
+      "rooms": "Zimmer"
     }
   }
 }

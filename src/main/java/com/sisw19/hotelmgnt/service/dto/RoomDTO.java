@@ -42,8 +42,6 @@ public class RoomDTO implements Serializable {
     private BigDecimal priceOneAdultTwoChildren;
 
 
-    private Set<BookingDTO> bookings = new HashSet<>();
-
     public Long getId() {
         return id;
     }
@@ -114,14 +112,6 @@ public class RoomDTO implements Serializable {
 
     public void setPriceOneAdultTwoChildren(BigDecimal priceOneAdultTwoChildren) {
         this.priceOneAdultTwoChildren = priceOneAdultTwoChildren;
-    }
-
-    public Set<BookingDTO> getBookings() {
-        return bookings;
-    }
-
-    public void setBookings(Set<BookingDTO> bookings) {
-        this.bookings = bookings;
     }
 
     @Override

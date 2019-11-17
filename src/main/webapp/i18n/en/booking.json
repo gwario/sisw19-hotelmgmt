@@ -4,27 +4,26 @@
       "home": {
         "title": "Bookings",
         "createLabel": "Create a new Booking",
-        "createOrEditLabel": "Create or edit a Booking",
+        "editLabel": "Edit Booking",
         "notFound": "No Bookings found"
       },
       "created": "A new Booking is created with identifier {{ param }}",
       "updated": "A Booking is updated with identifier {{ param }}",
-      "deleted": "A Booking is deleted with identifier {{ param }}",
-      "delete": {
-        "question": "Are you sure you want to delete Booking {{ id }}?"
-      },
       "detail": {
         "title": "Booking"
       },
-      "discountPercent": "Discount Percent",
+      "id": "Booking No.",
+      "discount": "Discount",
+      "discountPercent": "Discount [%]",
       "price": "Price",
-      "startDate": "Start Date",
-      "endDate": "End Date",
+      "startDate": "From",
+      "endDate": "To",
+      "durationNights": "Nights",
       "cancellationNoticeNights": "Cancellation Notice Nights",
-      "bookingState": "Booking State",
+      "bookingState": "State",
       "invoices": "Invoices",
-      "customer": "Customer",
-      "room": "Room"
+      "customers": "Guest(s)",
+      "rooms": "Room"
     }
   }
 }
