@@ -403,20 +403,18 @@ public class BookingResourceIT {
 
     @Test
     @Transactional
-    public void deleteBooking() throws Exception {
+    public void cancelBooking() throws Exception {
         // Initialize the database
+        booking.setBookingState(State.ACTIVE);
         bookingRepository.saveAndFlush(booking);
 
-        int databaseSizeBeforeDelete = bookingRepository.findAll().size();
+        assertThat(bookingRepository.getOne(booking.getId()).getBookingState()).isEqualTo(State.ACTIVE);
 
-        // Delete the booking
         restBookingMockMvc.perform(delete("/api/bookings/{id}", booking.getId())
             .accept(TestUtil.APPLICATION_JSON_UTF8))
             .andExpect(status().isNoContent());
 
-        // Validate the database contains one less item
-        List<Booking> bookingList = bookingRepository.findAll();
-        assertThat(bookingList).hasSize(databaseSizeBeforeDelete - 1);
+        assertThat(bookingRepository.getOne(booking.getId()).getBookingState()).isEqualTo(State.CANCELLED);
     }
 
     @Test

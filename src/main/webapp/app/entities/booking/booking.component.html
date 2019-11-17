@@ -18,19 +18,20 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.id">No.</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.id">No.</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">From</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">To</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="durationNights"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="customers"><span jhiTranslate="hotelManagementApp.booking.customers">Customers</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="rooms"><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="bookingState"><span jhiTranslate="hotelManagementApp.booking.bookingState">Booking State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"></th>
+                <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings ;trackBy: trackId">
+            <tr *ngFor="let booking of bookings; trackBy: trackId"
+                [style.color]="booking.bookingState === 'CANCELLED' ? 'red' : 'black'"
+                [style.text-decoration]="booking.bookingState === 'CANCELLED' ? 'line-through' : 'none'">
                 <td><a [routerLink]="['/booking', booking.id, 'view' ]">{{booking.id}}</a></td>
                 <td>{{booking.startDate | date:'short'}}</td>
                 <td>{{booking.endDate | date:'short'}}</td>
@@ -50,28 +51,29 @@
                 <td>{{booking.price | currency:'EUR'}}
                 <span *ngIf="booking.discountPercent !== 0"><br/>({{booking.discountPercent}}% <span jhiTranslate="hotelManagementApp.booking.discount">Discount</span>)</span>
                 </td>
-                <td jhiTranslate="{{'hotelManagementApp.State.' + booking.bookingState}}">{{booking.bookingState}}</td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"
                                 [routerLink]="['/booking', booking.id, 'view' ]"
                                 class="btn btn-info btn-sm">
                             <fa-icon [icon]="'eye'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                            <span class="d-none d-md-inline" jhiTranslate="entity.action.view" style="text-decoration: none!important;">View</span>
                         </button>
-                        <button type="submit"
+                        <button *ngIf="booking.bookingState !== 'CANCELLED'"
+                                type="submit"
                                 [routerLink]="['/booking', booking.id, 'edit']"
                                 class="btn btn-primary btn-sm">
                             <fa-icon [icon]="'pencil-alt'"></fa-icon>
                             <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
                         </button>
-                        <button type="submit"
+                        <button *ngIf="booking.bookingState !== 'CANCELLED'"
+                                type="submit"
                                 [routerLink]="['/booking', { outlets: { popup: booking.id + '/delete'} }]"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
                             <fa-icon [icon]="'times'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                            <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.booking.cancel.action">Cancel</span>
                         </button>
                     </div>
                 </td>

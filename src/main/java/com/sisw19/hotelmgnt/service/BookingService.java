@@ -1,9 +1,11 @@
 package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Booking;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import java.util.NoSuchElementException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -73,12 +75,15 @@ public class BookingService {
     }
 
     /**
-     * Delete the booking by id.
+     * Cancel the booking by id.
      *
      * @param id the id of the entity.
      */
-    public void delete(Long id) {
-        log.debug("Request to delete Booking : {}", id);
-        bookingRepository.deleteById(id);
+    public void cancel(Long id) {
+        log.debug("Request to cancel Booking : {}", id);
+        Booking booking = bookingRepository.findById(id)
+            .orElseThrow(() -> new NoSuchElementException("Booking " + id));
+        booking.setBookingState(State.CANCELLED);
+        bookingRepository.save(booking);
     }
 }

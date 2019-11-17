@@ -9,6 +9,12 @@
       },
       "created": "A new Booking is created with identifier {{ param }}",
       "updated": "A Booking is updated with identifier {{ param }}",
+      "deleted": "Booking {{ param }} cancelled",
+      "cancel": {
+        "action": "Cancel",
+        "title": "Cancel Booking",
+        "question": "Are you sure you want to cancel Booking {{ id }}?"
+      },
       "detail": {
         "title": "Booking"
       },

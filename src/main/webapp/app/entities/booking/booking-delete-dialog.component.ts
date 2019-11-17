@@ -21,10 +21,10 @@ export class BookingDeleteDialogComponent {
   }
 
   confirmDelete(id: number) {
-    this.bookingService.delete(id).subscribe(response => {
+    this.bookingService.cancel(id).subscribe(response => {
       this.eventManager.broadcast({
         name: 'bookingListModification',
-        content: 'Deleted an booking'
+        content: 'Cancelled booking'
       });
       this.activeModal.dismiss(true);
     });

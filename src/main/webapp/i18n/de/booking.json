@@ -9,6 +9,12 @@
       },
       "created": "Reservierung {{ param }} angelegt",
       "updated": "Reservierung {{ param }} aktualisiert",
+      "deleted": "Reservierung {{ param }} storniert",
+      "cancel": {
+        "action": "Stornieren",
+        "title": "Reservierung stornieren",
+        "question": "Soll Reservierung {{ id }} wirklich storniert werden?"
+      },
       "detail": {
         "title": "Reservierung"
       },

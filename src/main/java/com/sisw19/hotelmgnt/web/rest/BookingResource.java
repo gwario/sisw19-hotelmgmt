@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -115,15 +114,15 @@ public class BookingResource {
     }
 
     /**
-     * {@code DELETE  /bookings/:id} : delete the "id" booking.
+     * {@code DELETE  /bookings/:id} : cancel the "id" booking.
      *
-     * @param id the id of the bookingDTO to delete.
+     * @param id the id of the bookingDTO to cancel.
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/bookings/{id}")
-    public ResponseEntity<Void> deleteBooking(@PathVariable Long id) {
-        log.debug("REST request to delete Booking : {}", id);
-        bookingService.delete(id);
+    public ResponseEntity<Void> cancelBooking(@PathVariable Long id) {
+        log.debug("REST request to cancel Booking : {}", id);
+        bookingService.cancel(id);
         return ResponseEntity.noContent().headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString())).build();
     }
 }
