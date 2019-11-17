@@ -88,6 +88,9 @@ public class Employee implements Serializable {
     @OneToMany(mappedBy = "employee")
     private Set<Vacation> vacations = new HashSet<>();
 
+    @OneToMany(mappedBy = "employee")
+    private Set<Workload> workloads = new HashSet<>();
+
     @ManyToOne
     @JsonIgnoreProperties("employees")
     private Employee boss;
@@ -318,6 +321,31 @@ public class Employee implements Serializable {
 
     public void setVacations(Set<Vacation> vacations) {
         this.vacations = vacations;
+    }
+
+    public Set<Workload> getWorkloads() {
+        return workloads;
+    }
+
+    public Employee workloads(Set<Workload> workloads) {
+        this.workloads = workloads;
+        return this;
+    }
+
+    public Employee addWorkload(Workload workload) {
+        this.workloads.add(workload);
+        workload.setEmployee(this);
+        return this;
+    }
+
+    public Employee removeWorkload(Workload workload) {
+        this.workloads.remove(workload);
+        workload.setEmployee(null);
+        return this;
+    }
+
+    public void setWorkloads(Set<Workload> workloads) {
+        this.workloads = workloads;
     }
 
     public Employee getBoss() {

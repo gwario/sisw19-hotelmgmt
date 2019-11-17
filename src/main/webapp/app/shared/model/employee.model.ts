@@ -3,6 +3,7 @@ import { IEmployee } from 'app/shared/model/employee.model';
 import { IVacation } from 'app/shared/model/vacation.model';
 import { EmployeeType } from 'app/shared/model/enumerations/employee-type.model';
 import { Gender } from 'app/shared/model/enumerations/gender.model';
+import { IWorkload } from 'app/shared/model/workload.model';
 
 export interface IEmployee {
   id?: number;
@@ -21,6 +22,7 @@ export interface IEmployee {
   userId?: number;
   employees?: IEmployee[];
   vacations?: IVacation[];
+  workloads?: IWorkload[];
   bossId?: number;
 }
 
@@ -42,6 +44,7 @@ export class Employee implements IEmployee {
     public userId?: number,
     public employees?: IEmployee[],
     public vacations?: IVacation[],
+    public workloads?: IWorkload[],
     public bossId?: number
   ) {}
 }

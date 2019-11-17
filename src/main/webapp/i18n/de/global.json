@@ -15,6 +15,7 @@
         "defect": "Mängel",
         "employee": "Employee",
         "vacation": "Vacation",
+        "workload": "Workload",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {

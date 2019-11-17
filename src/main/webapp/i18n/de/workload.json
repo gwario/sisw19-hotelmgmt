@@ -1,0 +1,27 @@
+{
+  "hotelManagementApp": {
+    "workload": {
+      "breakIncluded": "Pause inbegriffen",
+      "home": {
+        "title": "Workloads",
+        "createLabel": "Workload erstellen",
+        "createOrEditLabel": "Workload erstellen oder bearbeiten",
+        "requestLabel": "Urlaub beantragen",
+        "notFound": "No Workloads found"
+      },
+      "created": "Workload erstellt mit ID {{ param }}",
+      "updated": "Workload aktualisiert mit ID {{ param }}",
+      "deleted": "Workload gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Workload {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Workload"
+      },
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+      "employee": "Employee"
+    }
+  }
+}

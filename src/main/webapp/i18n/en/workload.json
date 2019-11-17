@@ -1,0 +1,27 @@
+{
+  "hotelManagementApp": {
+    "workload": {
+      "breakIncluded": "Break Included",
+      "home": {
+        "title": "Workloads",
+        "createLabel": "Create a new Workload",
+        "createOrEditLabel": "Create or edit a Workload",
+        "requestLabel": "Request workload",
+        "notFound": "No Workloads found"
+      },
+      "created": "A new Workload is created with identifier {{ param }}",
+      "updated": "A Workload is updated with identifier {{ param }}",
+      "deleted": "A Workload is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Workload {{ id }}?"
+      },
+      "detail": {
+        "title": "Workload"
+      },
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+      "employee": "Employee"
+    }
+  }
+}
