@@ -7,6 +7,7 @@ import { VacationDetailComponent } from './vacation-detail.component';
 import { VacationUpdateComponent } from './vacation-update.component';
 import { VacationDeletePopupComponent, VacationDeleteDialogComponent } from './vacation-delete-dialog.component';
 import { vacationRoute, vacationPopupRoute } from './vacation.route';
+import { VacationRequestComponent } from 'app/entities/vacation/vacation-request.component';
 
 const ENTITY_STATES = [...vacationRoute, ...vacationPopupRoute];
 
@@ -17,7 +18,8 @@ const ENTITY_STATES = [...vacationRoute, ...vacationPopupRoute];
     VacationDetailComponent,
     VacationUpdateComponent,
     VacationDeleteDialogComponent,
-    VacationDeletePopupComponent
+    VacationDeletePopupComponent,
+    VacationRequestComponent
   ],
   entryComponents: [VacationDeleteDialogComponent]
 })

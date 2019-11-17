@@ -5,6 +5,7 @@
         "title": "Vacations",
         "createLabel": "Create a new Vacation",
         "createOrEditLabel": "Create or edit a Vacation",
+        "requestLabel": "Request vacation",
         "notFound": "No Vacations found"
       },
       "created": "A new Vacation is created with identifier {{ param }}",

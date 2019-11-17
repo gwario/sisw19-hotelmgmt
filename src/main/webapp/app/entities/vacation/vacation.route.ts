@@ -12,6 +12,7 @@ import { VacationDetailComponent } from './vacation-detail.component';
 import { VacationUpdateComponent } from './vacation-update.component';
 import { VacationDeletePopupComponent } from './vacation-delete-dialog.component';
 import { IVacation } from 'app/shared/model/vacation.model';
+import { VacationRequestComponent } from 'app/entities/vacation/vacation-request.component';
 
 @Injectable({ providedIn: 'root' })
 export class VacationResolve implements Resolve<IVacation> {
@@ -58,6 +59,18 @@ export const vacationRoute: Routes = [
   {
     path: 'new',
     component: VacationUpdateComponent,
+    resolve: {
+      vacation: VacationResolve
+    },
+    data: {
+      authorities: ['ROLE_USER'],
+      pageTitle: 'hotelManagementApp.vacation.home.title'
+    },
+    canActivate: [UserRouteAccessService]
+  },
+  {
+    path: 'request',
+    component: VacationRequestComponent,
     resolve: {
       vacation: VacationResolve
     },

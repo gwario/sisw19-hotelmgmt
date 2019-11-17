@@ -1,17 +1,28 @@
 package com.sisw19.hotelmgnt.service;
 
+import com.sisw19.hotelmgnt.domain.Employee;
+import com.sisw19.hotelmgnt.domain.User;
 import com.sisw19.hotelmgnt.domain.Vacation;
+import com.sisw19.hotelmgnt.domain.enumeration.VacationStatus;
+import com.sisw19.hotelmgnt.repository.EmployeeRepository;
+import com.sisw19.hotelmgnt.repository.UserRepository;
 import com.sisw19.hotelmgnt.repository.VacationRepository;
 import com.sisw19.hotelmgnt.service.dto.VacationDTO;
 import com.sisw19.hotelmgnt.service.mapper.VacationMapper;
+import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.ZonedDateTime;
+import java.time.chrono.ChronoZonedDateTime;
+import java.util.Date;
 import java.util.Optional;
 
 /**
@@ -25,11 +36,55 @@ public class VacationService {
 
     private final VacationRepository vacationRepository;
 
+    private final EmployeeRepository employeeRepository;
+
     private final VacationMapper vacationMapper;
 
-    public VacationService(VacationRepository vacationRepository, VacationMapper vacationMapper) {
+    private final UserRepository userRepository;
+
+    public VacationService(VacationRepository vacationRepository, VacationMapper vacationMapper, EmployeeRepository employeeRepository, UserRepository userRepository) {
         this.vacationRepository = vacationRepository;
         this.vacationMapper = vacationMapper;
+        this.employeeRepository = employeeRepository;
+        this.userRepository = userRepository;
+    }
+
+    /**
+     * An employee is sending a vacation request, which will be validated by his/her boss
+     *
+     * @param vacationDTO the entity to save.
+     * @return the persisted entity.
+     */
+    public VacationDTO requestVacation(VacationDTO vacationDTO) {
+        log.debug("Employee Vacation Request: {}", vacationDTO);
+        Vacation vacation = vacationMapper.toEntity(vacationDTO);
+
+        User user = null;
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
+
+        if (user == null) {
+            throw new ValidationException("Cannot find the user for current request", "vacation", "no_user");
+        }
+
+
+        if (vacation.getStartDate().isBefore(ZonedDateTime.now())) {
+            throw new ValidationException("The start date of the vacation must be in the future.", "vacation", "bad_date");
+        }
+
+        if (vacation.getEndDate().isBefore(vacation.getStartDate())) {
+            throw new ValidationException("The end date of your vacation must be after the begin of your vacation.", "vacation", "bad_date");
+        }
+
+        vacation.setStatus(VacationStatus.REQUESTED);
+        Employee employee = employeeRepository.findOneByUserId(user.getId()).orElse(null);
+        if (employee == null) {
+            throw new ValidationException("Cannot find employee for current user.", "vacation", "no_such_employee");
+        }
+        vacation.setEmployee(employee);
+
+        vacation = vacationRepository.save(vacation);
+        return vacationMapper.toDto(vacation);
     }
 
     /**

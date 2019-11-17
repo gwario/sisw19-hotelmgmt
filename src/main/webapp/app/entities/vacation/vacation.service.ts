@@ -26,6 +26,13 @@ export class VacationService {
       .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
   }
 
+  request(vacation: IVacation): Observable<EntityResponseType> {
+    const copy = this.convertDateFromClient(vacation);
+    return this.http
+      .post<IVacation>(this.resourceUrl + '/request', copy, { observe: 'response' })
+      .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
+  }
+
   update(vacation: IVacation): Observable<EntityResponseType> {
     const copy = this.convertDateFromClient(vacation);
     return this.http

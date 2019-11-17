@@ -65,6 +65,25 @@ public class VacationResource {
     }
 
     /**
+     * {@code POST  /vacations} : Request vacation as an employee.
+     *
+     * @param vacationDTO the vacationDTO to create.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new vacationDTO, or with status {@code 400 (Bad Request)} if the vacation has already an ID.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PostMapping("/vacations/request")
+    public ResponseEntity<VacationDTO> requestVacation(@RequestBody VacationDTO vacationDTO) throws URISyntaxException {
+        log.debug("REST request to save Vacation : {}", vacationDTO);
+        if (vacationDTO.getId() != null) {
+            throw new BadRequestAlertException("A new vacation cannot already have an ID", ENTITY_NAME, "idexists");
+        }
+        VacationDTO result = vacationService.requestVacation(vacationDTO);
+        return ResponseEntity.created(new URI("/api/vacations/" + result.getId()))
+            .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, result.getId().toString()))
+            .body(result);
+    }
+
+    /**
      * {@code PUT  /vacations} : Updates an existing vacation.
      *
      * @param vacationDTO the vacationDTO to update.
