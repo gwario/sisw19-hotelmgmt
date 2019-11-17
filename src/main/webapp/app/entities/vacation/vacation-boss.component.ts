@@ -16,7 +16,7 @@ import { VacationService } from './vacation.service';
   selector: 'jhi-vacation',
   templateUrl: './vacation.component.html'
 })
-export class VacationComponent implements OnInit, OnDestroy {
+export class VacationBossComponent implements OnInit, OnDestroy {
   currentAccount: any;
   vacations: IVacation[];
   error: any;
@@ -50,7 +50,7 @@ export class VacationComponent implements OnInit, OnDestroy {
 
   loadAll() {
     this.vacationService
-      .query({
+      .queryBoss({
         page: this.page - 1,
         size: this.itemsPerPage,
         sort: this.sort()
@@ -66,7 +66,7 @@ export class VacationComponent implements OnInit, OnDestroy {
   }
 
   transition() {
-    this.router.navigate(['/vacation'], {
+    this.router.navigate(['/vacation/boss'], {
       queryParams: {
         page: this.page,
         size: this.itemsPerPage,
@@ -79,7 +79,7 @@ export class VacationComponent implements OnInit, OnDestroy {
   clear() {
     this.page = 0;
     this.router.navigate([
-      '/vacation',
+      '/vacation/boss',
       {
         page: this.page,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
@@ -120,5 +120,12 @@ export class VacationComponent implements OnInit, OnDestroy {
     this.links = this.parseLinks.parse(headers.get('link'));
     this.totalItems = parseInt(headers.get('X-Total-Count'), 10);
     this.vacations = data;
+  }
+
+  acceptVacation(id: number) {
+    this.vacationService.acceptVacation(id);
+  }
+  rejectVacation(id: number) {
+    this.vacationService.rejectVacation(id);
   }
 }

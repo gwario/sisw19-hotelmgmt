@@ -112,6 +112,22 @@ public class VacationResource {
 
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of vacations in body.
      */
+    @GetMapping("/vacations/boss")
+    public ResponseEntity<List<VacationDTO>> getAllVacationsAsBoss(Pageable pageable) {
+        log.debug("REST request to get a page of Vacations");
+        Page<VacationDTO> page = vacationService.findAllByBoss(pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /vacations} : get all the vacations.
+     *
+
+     * @param pageable the pagination information.
+
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of vacations in body.
+     */
     @GetMapping("/vacations")
     public ResponseEntity<List<VacationDTO>> getAllVacations(Pageable pageable) {
         log.debug("REST request to get a page of Vacations");

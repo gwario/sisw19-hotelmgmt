@@ -59,14 +59,7 @@ public class VacationService {
         log.debug("Employee Vacation Request: {}", vacationDTO);
         Vacation vacation = vacationMapper.toEntity(vacationDTO);
 
-        User user = null;
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
-
-        if (user == null) {
-            throw new ValidationException("Cannot find the user for current request", "vacation", "no_user");
-        }
-
+        User user = this.getCurrentUser();
 
         if (vacation.getStartDate().isBefore(ZonedDateTime.now())) {
             throw new ValidationException("The start date of the vacation must be in the future.", "vacation", "bad_date");
@@ -113,6 +106,21 @@ public class VacationService {
             .map(vacationMapper::toDto);
     }
 
+    /**
+     * Get all by Boss.
+     *
+     * @param pageable the pagination information.
+     * @return the list of entities.
+     */
+    @Transactional(readOnly = true)
+    public Page<VacationDTO> findAllByBoss(Pageable pageable) {
+        log.debug("Request to get all Vacations");
+        User user = this.getCurrentUser();
+
+        return vacationRepository.findAllByBoss(user.getId(), VacationStatus.REQUESTED,  pageable)
+            .map(vacationMapper::toDto);
+    }
+
 
     /**
      * Get one vacation by id.
@@ -135,5 +143,15 @@ public class VacationService {
     public void delete(Long id) {
         log.debug("Request to delete Vacation : {}", id);
         vacationRepository.deleteById(id);
+    }
+
+    private User getCurrentUser(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
+
+        if (user == null) {
+            throw new ValidationException("Cannot find the user for current request", "vacation", "no_user");
+        }
+        return user;
     }
 }
