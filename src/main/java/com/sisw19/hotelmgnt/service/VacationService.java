@@ -81,6 +81,66 @@ public class VacationService {
     }
 
     /**
+     * Accept vacation request as a boss.
+     * @param id
+     * @return
+     */
+    public VacationDTO acceptVacation(Long id){
+        log.debug("Request to accept Vacation : {}", id);
+        Vacation vacation = vacationRepository.getOne(id);
+        if(vacation == null){
+          throw new ValidationException("Cannot find the vacation to accept.", "vacation", "no_such_vacation");
+        }
+        if (vacation.getStatus() != VacationStatus.REQUESTED){
+            throw new ValidationException("This vacation was already reviewed.", "vacation", "bad_status");
+        }
+        User user = this.getCurrentUser();
+        //check if the user is the boss with permissions to accept
+        this.isValidBoss(user, vacation);
+        vacation.setStatus(VacationStatus.ACCEPTED);
+        vacationRepository.save(vacation);
+
+        return vacationMapper.toDto(vacation);
+    }
+
+    /**
+     * Reject vacation request as a boss.
+     * @param id
+     * @return
+     */
+    public VacationDTO rejectVacation(Long id){
+        log.debug("Request to reject Vacation : {}", id);
+        Vacation vacation = vacationRepository.getOne(id);
+        if(vacation == null){
+            throw new ValidationException("Cannot find the vacation to reject.", "vacation", "no_such_vacation");
+        }
+        if (vacation.getStatus() != VacationStatus.REQUESTED){
+            throw new ValidationException("This vacation was already reviewed.", "vacation", "bad_status");
+        }
+        User user = this.getCurrentUser();
+        //check if the user is the boss with permissions to accept
+        this.isValidBoss(user, vacation);
+        vacation.setStatus(VacationStatus.DECLINED);
+        vacationRepository.save(vacation);
+
+        return vacationMapper.toDto(vacation);
+    }
+
+    /**
+     * Check if a user has permissions to accept or reject a vacation request.
+     * @param user
+     * @param vacation
+     * @return
+     */
+    private boolean isValidBoss(User user, Vacation vacation){
+        if(vacation.getEmployee().getBoss().getUser().getId() == user.getId()) {
+            return true;
+        }else{
+            throw new ValidationException("You are not allowed to manage this vacation.", "vacation", "unauthorized");
+        }
+    }
+
+    /**
      * Save a vacation.
      *
      * @param vacationDTO the entity to save.
@@ -114,8 +174,9 @@ public class VacationService {
      */
     @Transactional(readOnly = true)
     public Page<VacationDTO> findAllByBoss(Pageable pageable) {
-        log.debug("Request to get all Vacations");
+        log.debug("Request to get all Vacations by Boss");
         User user = this.getCurrentUser();
+        log.debug("user id {}", user.getId());
 
         return vacationRepository.findAllByBoss(user.getId(), VacationStatus.REQUESTED,  pageable)
             .map(vacationMapper::toDto);

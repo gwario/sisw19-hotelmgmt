@@ -106,7 +106,9 @@
       "edit": "Edit",
       "open": "Open",
       "save": "Save",
-      "view": "View"
+      "view": "View",
+      "accept": "Accept",
+      "reject": "Reject"
     },
     "detail": {
       "field": "Field",

@@ -84,6 +84,34 @@ public class VacationResource {
     }
 
     /**
+     * {@code POST  /vacations} : Request vacation as an employee.
+     *
+     * @param id the vacationDTO to accept.
+     * @return the {@link ResponseEntity} with status {@code 200 (ok)} and with body the new vacationDTO, or with status {@code 400 (Bad Request)} if the vacation has already an ID.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PostMapping("/vacations/accept")
+    public ResponseEntity<VacationDTO> acceptVacation(@RequestBody Long id) throws URISyntaxException {
+        log.debug("REST request to accept Vacation : {}", id);
+        VacationDTO result = vacationService.acceptVacation(id);
+        return ResponseEntity.accepted().body(result);
+    }
+
+    /**
+     * {@code POST  /vacations} : Request vacation as an employee.
+     *
+     * @param id the vacationDTO to reject.
+     * @return the {@link ResponseEntity} with status {@code 200 (ok)} and with body the new vacationDTO, or with status {@code 400 (Bad Request)} if the vacation has already an ID.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PostMapping("/vacations/reject")
+    public ResponseEntity<VacationDTO> rejectVacation(@RequestBody Long id) throws URISyntaxException {
+        log.debug("REST request to accept Vacation : {}", id);
+        VacationDTO result = vacationService.rejectVacation(id);
+        return ResponseEntity.accepted().body(result);
+    }
+
+    /**
      * {@code PUT  /vacations} : Updates an existing vacation.
      *
      * @param vacationDTO the vacationDTO to update.

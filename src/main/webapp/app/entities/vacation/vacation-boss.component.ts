@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { filter, map } from 'rxjs/operators';
-import { JhiEventManager, JhiParseLinks } from 'ng-jhipster';
+import { JhiAlertService, JhiEventManager, JhiParseLinks } from 'ng-jhipster';
 
 import { IVacation } from 'app/shared/model/vacation.model';
 import { AccountService } from 'app/core/auth/account.service';
@@ -14,7 +14,7 @@ import { VacationService } from './vacation.service';
 
 @Component({
   selector: 'jhi-vacation',
-  templateUrl: './vacation.component.html'
+  templateUrl: './vacation-boss.component.html'
 })
 export class VacationBossComponent implements OnInit, OnDestroy {
   currentAccount: any;
@@ -36,6 +36,7 @@ export class VacationBossComponent implements OnInit, OnDestroy {
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
+    protected alertService: JhiAlertService,
     protected router: Router,
     protected eventManager: JhiEventManager
   ) {
@@ -123,9 +124,15 @@ export class VacationBossComponent implements OnInit, OnDestroy {
   }
 
   acceptVacation(id: number) {
-    this.vacationService.acceptVacation(id);
+    this.vacationService.acceptVacation(id).subscribe(response => {
+      this.alertService.success('Successfully saved the data');
+      this.loadAll();
+    });
   }
   rejectVacation(id: number) {
-    this.vacationService.rejectVacation(id);
+    this.vacationService.rejectVacation(id).subscribe(response => {
+      this.alertService.success('Successfully saved the data');
+      this.loadAll();
+    });
   }
 }

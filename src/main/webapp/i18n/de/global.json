@@ -107,7 +107,9 @@
       "open": "Öffnen",
       "save": "Speichern",
       "view": "Details",
-      "create": "Erstellen"
+      "create": "Erstellen",
+      "accept": "Akzeptieren",
+      "reject": "Ablehnen"
     },
     "detail": {
       "field": "Feld",

@@ -20,7 +20,7 @@ import java.util.List;
 public interface VacationRepository extends JpaRepository<Vacation, Long> {
 
 
-    @Query("select vacation from Vacation vacation where vacation.employee.boss.user.id =:user_id and vacation.startDate =:status")
+    @Query("select vacation from Vacation vacation where vacation.employee.boss.user.id =:user_id and vacation.status =:status")
     Page<Vacation> findAllByBoss(@Param("user_id") Long user_id, @Param("status") VacationStatus state, Pageable pageRequest);
 
 }
