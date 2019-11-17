@@ -11,7 +11,9 @@
     <meta name="theme-color" content="#000000">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: ws: ;
     frame-src 'self' https://www.google.com data:;
-    style-src 'self' 'unsafe-inline' https://*.googleapis.com;">
+    script-src 'self' 'unsafe-inline' https://*.googleapis.com https://*.gstatic.com 'unsafe-eval';
+    font-src 'self' https://*.gstatic.com;
+    style-src 'self' https://*.googleapis.com;">
     <link rel="shortcut icon" href="favicon.ico" />
     <link rel="manifest" href="manifest.webapp" />
     <link rel="stylesheet" href="content/css/loading.css">
