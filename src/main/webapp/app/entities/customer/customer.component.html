@@ -1,9 +1,10 @@
 <div>
     <h2 id="page-heading">
         <span jhiTranslate="hotelManagementApp.customer.home.title">Customers</span>
-        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-customer" [routerLink]="['/customer/new']">
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-customer"
+                [routerLink]="['/customer/new']">
             <fa-icon [icon]="'plus'"></fa-icon>
-            <span  jhiTranslate="hotelManagementApp.customer.home.createLabel">
+            <span jhiTranslate="hotelManagementApp.customer.home.createLabel">
             Create a new Customer
             </span>
         </button>
@@ -18,11 +19,20 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-                <th scope="col"  jhiSortBy="name"><span jhiTranslate="hotelManagementApp.customer.name">Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="birthday"><span jhiTranslate="hotelManagementApp.customer.birthday">Birthday</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.customer.gender">Gender</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="email"><span jhiTranslate="hotelManagementApp.customer.email">Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"><span >Actions</span></th>
+                <th scope="col" jhiSortBy="name"><span jhiTranslate="hotelManagementApp.customer.name">Name</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="birthday"><span
+                    jhiTranslate="hotelManagementApp.customer.birthday">Birthday</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.customer.gender">Gender</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="email"><span jhiTranslate="hotelManagementApp.customer.email">Email</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
@@ -31,19 +41,27 @@
                 <td>{{customer.birthday | date:'mediumDate'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.Gender.' + customer.gender}}">{{customer.gender}}</td>
                 <td>{{customer.email}}</td>
-                <td>
+                <td class="text-right">
                     <div class="btn-group">
+                        <button type="submit"
+                                [routerLink]="['/customer', customer.id, 'view']"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                        </button>
                         <button type="submit"
                                 [routerLink]="['/customer', customer.id, 'edit']"
                                 class="btn btn-primary btn-sm">
                             <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
                         </button>
                         <button type="submit"
                                 [routerLink]="['/customer', { outlets: { popup: customer.id + '/delete'} }]"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
-                            <fa-icon [icon]="'trash'"></fa-icon>
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
                         </button>
                     </div>
                 </td>
@@ -56,7 +74,8 @@
             <jhi-item-count [page]="page" [total]="totalItems" [itemsPerPage]="itemsPerPage"></jhi-item-count>
         </div>
         <div class="row justify-content-center">
-            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5"
+                            [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
         </div>
     </div>
 </div>
