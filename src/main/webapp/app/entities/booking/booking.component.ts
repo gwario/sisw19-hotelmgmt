@@ -14,7 +14,8 @@ import { BookingService } from './booking.service';
 
 @Component({
   selector: 'jhi-booking',
-  templateUrl: './booking.component.html'
+  templateUrl: './booking.component.html',
+  styleUrls: ['./booking.component.scss']
 })
 export class BookingComponent implements OnInit, OnDestroy {
   currentAccount: any;

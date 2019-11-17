@@ -3,7 +3,7 @@
     "booking": {
       "home": {
         "title": "Reservierungen",
-        "createLabel": "Reservierung erstellen",
+        "createLabel": "Neue Reservierung",
         "editLabel": "Reservierung bearbeiten: {{ id }}",
         "notFound": "Keine Reservierungen vorhanden"
       },

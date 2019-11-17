@@ -29,13 +29,19 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings; trackBy: trackId"
-                [style.color]="booking.bookingState === 'CANCELLED' ? 'red' : 'black'"
-                [style.text-decoration]="booking.bookingState === 'CANCELLED' ? 'line-through' : 'none'">
-                <td><a [routerLink]="['/booking', booking.id, 'view' ]">{{booking.id}}</a></td>
-                <td>{{booking.startDate | date:'short'}}</td>
-                <td>{{booking.endDate | date:'short'}}</td>
-                <td>{{booking.durationNights}}</td>
+            <tr *ngFor="let booking of bookings; trackBy: trackId" [class.cancelled]="booking.bookingState === 'CANCELLED'">
+                <td>
+                    <span><a [routerLink]="['/booking', booking.id, 'view' ]">{{booking.id}}</a></span>
+                </td>
+                <td>
+                    <span>{{booking.startDate | date:'short'}}</span>
+                </td>
+                <td>
+                    <span>{{booking.endDate | date:'short'}}</span>
+                </td>
+                <td>
+                    <span>{{booking.durationNights}}</span>
+                </td>
                 <td>
                     <span *ngFor="let customer of booking.customers;">
                         {{customer.id}} - {{customer.name}}
@@ -48,10 +54,14 @@
                         {{room.number}}
                     </span>
                 </td>
-                <td>{{booking.price | currency:'EUR'}}
-                <span *ngIf="booking.discountPercent !== 0"><br/>({{booking.discountPercent}}% <span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span>)</span>
+                <td>
+                    <span>{{booking.price | currency:'EUR'}}</span>
+                    <span *ngIf="booking.discountPercent !== 0"><br/>({{booking.discountPercent}}% <span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span>)</span>
                 </td>
                 <td class="text-right">
+                    <span *ngIf="booking.bookingState === 'CANCELLED'" class="mr-3" style="text-decoration: none; text-transform: uppercase;">
+                        {{booking.bookingState}}
+                    </span>
                     <div class="btn-group">
                         <button type="submit"
                                 [routerLink]="['/booking', booking.id, 'view' ]"
