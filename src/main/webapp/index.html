@@ -9,11 +9,12 @@
     <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="theme-color" content="#000000">
+    <!-- wildcards don't work for csp -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: ws: ;
     frame-src 'self' https://www.google.com data:;
-    script-src 'self' 'unsafe-inline' https://*.googleapis.com https://*.gstatic.com 'unsafe-eval';
-    font-src 'self' https://*.gstatic.com;
-    style-src 'self' https://*.googleapis.com;">
+    script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://maps.gstatic.com 'unsafe-eval';
+    font-src 'self' https://fonts.gstatic.com;
+    style-src 'self' https://fonts.googleapis.com;">
     <link rel="shortcut icon" href="favicon.ico" />
     <link rel="manifest" href="manifest.webapp" />
     <link rel="stylesheet" href="content/css/loading.css">
