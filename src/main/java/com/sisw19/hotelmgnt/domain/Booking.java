@@ -60,13 +60,19 @@ public class Booking implements Serializable {
     @OneToMany(mappedBy = "booking")
     private Set<Invoice> invoices = new HashSet<>();
 
-    @ManyToMany(mappedBy = "bookings")
-    @JsonIgnore
+
+    @ManyToMany
+    @JoinTable(name = "booking_customer",
+        joinColumns = @JoinColumn(name = "booking_id", referencedColumnName = "id"),
+        inverseJoinColumns = @JoinColumn(name = "customer_id", referencedColumnName = "id"))
     private List<Customer> customers = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "bookings")
-    @JsonIgnore
+    @ManyToMany
+    @JoinTable(name = "booking_room",
+        joinColumns = @JoinColumn(name = "booking_id", referencedColumnName = "id"),
+        inverseJoinColumns = @JoinColumn(name = "room_id", referencedColumnName = "id"))
     private List<Room> rooms = new ArrayList<>();
+
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -189,18 +195,6 @@ public class Booking implements Serializable {
         return this;
     }
 
-    public Booking addCustomer(Customer customer) {
-        this.customers.add(customer);
-        customer.getBookings().add(this);
-        return this;
-    }
-
-    public Booking removeCustomer(Customer customer) {
-        this.customers.remove(customer);
-        customer.getBookings().remove(this);
-        return this;
-    }
-
     public void setCustomers(List<Customer> customers) {
         this.customers = customers;
     }
@@ -211,18 +205,6 @@ public class Booking implements Serializable {
 
     public Booking rooms(List<Room> rooms) {
         this.rooms = rooms;
-        return this;
-    }
-
-    public Booking addRoom(Room room) {
-        this.rooms.add(room);
-        room.getBookings().add(this);
-        return this;
-    }
-
-    public Booking removeRoom(Room room) {
-        this.rooms.remove(room);
-        room.getBookings().remove(this);
         return this;
     }
 

@@ -1,11 +1,20 @@
 package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Booking;
+import com.sisw19.hotelmgnt.domain.Customer;
+import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
+import com.sisw19.hotelmgnt.repository.CustomerRepository;
+import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
+import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
+import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,11 +35,18 @@ public class BookingService {
     private final Logger log = LoggerFactory.getLogger(BookingService.class);
 
     private final BookingRepository bookingRepository;
+    private final CustomerRepository customerRepository;
+    private final RoomRepository roomRepository;
 
     private final BookingMapper bookingMapper;
 
-    public BookingService(BookingRepository bookingRepository, BookingMapper bookingMapper) {
+    public BookingService(BookingRepository bookingRepository,
+                          CustomerRepository customerRepository,
+                          RoomRepository roomRepository,
+                          BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
+        this.customerRepository = customerRepository;
+        this.roomRepository = roomRepository;
         this.bookingMapper = bookingMapper;
     }
 
@@ -40,9 +56,16 @@ public class BookingService {
      * @param bookingDTO the entity to save.
      * @return the persisted entity.
      */
-    public BookingDTO save(BookingDTO bookingDTO) {
+    public BookingDTO save(@Valid BookingDTO bookingDTO) {
         log.debug("Request to save Booking : {}", bookingDTO);
         Booking booking = bookingMapper.toEntity(bookingDTO);
+
+        List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
+        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+
+        booking.setCustomers(customers);
+        booking.setRooms(rooms);
+
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);
     }

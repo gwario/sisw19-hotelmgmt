@@ -9,21 +9,21 @@
 
     <changeSet id="20191117160000-1-data" author="awais" context="faker">
         <loadData
-            file="config/liquibase/fake-data/customer-booking.csv"
+            file="config/liquibase/fake-data/booking-customer.csv"
             separator=";"
-            tableName="customer_booking">
-            <column name="customer_id" type="numeric"/>
+            tableName="booking_customer">
             <column name="booking_id" type="numeric"/>
+            <column name="customer_id" type="numeric"/>
         </loadData>
     </changeSet>
 
     <changeSet id="20191117160000-2-data" author="awais" context="faker">
         <loadData
-            file="config/liquibase/fake-data/room-booking.csv"
+            file="config/liquibase/fake-data/booking-room.csv"
             separator=";"
-            tableName="room_booking">
-            <column name="room_id" type="numeric"/>
+            tableName="booking_room">
             <column name="booking_id" type="numeric"/>
+            <column name="room_id" type="numeric"/>
         </loadData>
     </changeSet>
 

@@ -8,17 +8,5 @@
     -->
     <changeSet id="20191107185220-2" author="jhipster">
         
-        <addForeignKeyConstraint baseColumnNames="room_id"
-                                 baseTableName="room_booking"
-                                 constraintName="fk_room_booking_room_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="room"/>
-
-        <addForeignKeyConstraint baseColumnNames="booking_id"
-                                 baseTableName="room_booking"
-                                 constraintName="fk_room_booking_booking_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="booking"/>
-        
     </changeSet>
 </databaseChangeLog>

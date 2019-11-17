@@ -15,7 +15,6 @@ public interface CustomerMapper extends EntityMapper<CustomerDTO, Customer> {
     CustomerDTO toDto(Customer customer);
 
     @Mapping(source = "userId", target = "user")
-    @Mapping(target = "removeBooking", ignore = true)
     Customer toEntity(CustomerDTO customerDTO);
 
     default Customer fromId(Long id) {

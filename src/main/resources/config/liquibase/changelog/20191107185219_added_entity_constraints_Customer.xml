@@ -13,18 +13,6 @@
                                  constraintName="fk_customer_user_id"
                                  referencedColumnNames="id"
                                  referencedTableName="jhi_user"/>
-
-        <addForeignKeyConstraint baseColumnNames="customer_id"
-                                 baseTableName="customer_booking"
-                                 constraintName="fk_customer_booking_customer_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="customer"/>
-
-        <addForeignKeyConstraint baseColumnNames="booking_id"
-                                 baseTableName="customer_booking"
-                                 constraintName="fk_customer_booking_booking_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="booking"/>
         
     </changeSet>
 </databaseChangeLog>
