@@ -50,7 +50,6 @@ public class CustomerDTO implements Serializable {
 
     private Long userId;
 
-    private Set<BookingDTO> bookings = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -154,14 +153,6 @@ public class CustomerDTO implements Serializable {
 
     public void setUserId(Long userId) {
         this.userId = userId;
-    }
-
-    public Set<BookingDTO> getBookings() {
-        return bookings;
-    }
-
-    public void setBookings(Set<BookingDTO> bookings) {
-        this.bookings = bookings;
     }
 
     @Override

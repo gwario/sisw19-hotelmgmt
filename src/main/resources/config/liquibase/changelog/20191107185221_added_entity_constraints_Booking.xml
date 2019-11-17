@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+    <!--
+        Added the constraints for entity Booking.
+    -->
+    <changeSet id="20191107185221-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="booking_id"
+                                 baseTableName="booking_customer"
+                                 constraintName="fk_booking_customer_booking_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="booking"/>
+        <addForeignKeyConstraint baseColumnNames="customer_id"
+                                 baseTableName="booking_customer"
+                                 constraintName="fk_booking_customer_customer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="customer"/>
+
+        <addForeignKeyConstraint baseColumnNames="booking_id"
+                                 baseTableName="booking_room"
+                                 constraintName="fk_booking_room_booking_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="booking"/>
+        <addForeignKeyConstraint baseColumnNames="room_id"
+                                 baseTableName="booking_room"
+                                 constraintName="fk_booking_room_room_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="room"/>
+        
+    </changeSet>
+</databaseChangeLog>

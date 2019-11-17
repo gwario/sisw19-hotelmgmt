@@ -10,6 +10,7 @@ export interface IBooking {
   price?: number;
   startDate?: Moment;
   endDate?: Moment;
+  durationNights?: number;
   cancellationNoticeNights?: number;
   bookingState?: State;
   invoices?: IInvoice[];
@@ -24,6 +25,7 @@ export class Booking implements IBooking {
     public price?: number,
     public startDate?: Moment,
     public endDate?: Moment,
+    public durationNights?: number,
     public cancellationNoticeNights?: number,
     public bookingState?: State,
     public invoices?: IInvoice[],

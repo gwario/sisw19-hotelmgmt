@@ -40,8 +40,27 @@
     </changeSet>
 
     <changeSet id="20191107185221-1-relations" author="jhipster">
+        <createTable tableName="booking_customer">
+            <column name="booking_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="booking_id, customer_id" tableName="booking_customer"/>
 
+        <createTable tableName="booking_room">
+            <column name="booking_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="room_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="booking_id, room_id" tableName="booking_room"/>
     </changeSet>
+
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here, do not remove-->
 
     <!--
