@@ -4,7 +4,7 @@
       "home": {
         "title": "Bookings",
         "createLabel": "Create a new Booking",
-        "editLabel": "Edit Booking",
+        "editLabel": "Edit Booking: {{ id }}",
         "notFound": "No Bookings found"
       },
       "created": "A new Booking is created with identifier {{ param }}",
@@ -19,13 +19,14 @@
         "title": "Booking"
       },
       "id": "Booking No.",
-      "discount": "Discount",
-      "discountPercent": "Discount [%]",
+      "discountPercent": "Discount",
       "price": "Price",
       "startDate": "From",
       "endDate": "To",
+      "stayDuration": "Stay",
       "durationNights": "Nights",
-      "cancellationNoticeNights": "Cancellation Notice Nights",
+      "cancellationNoticeNights": "Cancellation Notice",
+      "cancellationDays": "Days",
       "bookingState": "State",
       "invoices": "Invoices",
       "customers": "Guest(s)",

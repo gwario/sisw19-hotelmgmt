@@ -4,7 +4,7 @@
       "home": {
         "title": "Reservierungen",
         "createLabel": "Reservierung erstellen",
-        "editLabel": "Reservierung bearbeiten",
+        "editLabel": "Reservierung bearbeiten: {{ id }}",
         "notFound": "Keine Reservierungen vorhanden"
       },
       "created": "Reservierung {{ param }} angelegt",
@@ -19,13 +19,14 @@
         "title": "Reservierung"
       },
       "id": "Res.-Nr.",
-      "discount": "Rabatt",
-      "discountPercent": "Rabatt [%]",
+      "discountPercent": "Rabatt",
       "price": "Preis",
       "startDate": "Anreise",
       "endDate": "Abreise",
+      "stayDuration": "Aufenthalt",
       "durationNights": "Nächte",
-      "cancellationNoticeNights": "Stornierungsfrist",
+      "cancellationNoticeNights": "Stornofrist",
+      "cancellationDays": "Tage",
       "bookingState": "Status",
       "invoices": "Rechnungen",
       "customers": "Gäste",

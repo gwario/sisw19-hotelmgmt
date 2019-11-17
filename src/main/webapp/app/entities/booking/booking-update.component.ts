@@ -33,8 +33,12 @@ export class BookingUpdateComponent implements OnInit {
     price: [null, [Validators.required, Validators.min(0)]],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
+    durationNights: [null],
     cancellationNoticeNights: [null, [Validators.required, Validators.min(0)]],
-    bookingState: [null, [Validators.required]]
+    bookingState: [null, [Validators.required]],
+    customers: [],
+    rooms: [],
+    roomId: []
   });
 
   constructor(
@@ -75,7 +79,11 @@ export class BookingUpdateComponent implements OnInit {
       startDate: booking.startDate != null ? booking.startDate.format(DATE_TIME_FORMAT) : null,
       endDate: booking.endDate != null ? booking.endDate.format(DATE_TIME_FORMAT) : null,
       cancellationNoticeNights: booking.cancellationNoticeNights,
-      bookingState: booking.bookingState
+      durationNights: booking.durationNights,
+      bookingState: booking.bookingState,
+      customers: booking.customers,
+      rooms: booking.rooms,
+      roomId: booking.rooms[0].id
     });
   }
 
@@ -103,7 +111,9 @@ export class BookingUpdateComponent implements OnInit {
         this.editForm.get(['startDate']).value != null ? moment(this.editForm.get(['startDate']).value, DATE_TIME_FORMAT) : undefined,
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       cancellationNoticeNights: this.editForm.get(['cancellationNoticeNights']).value,
-      bookingState: this.editForm.get(['bookingState']).value
+      bookingState: this.editForm.get(['bookingState']).value,
+      customers: this.editForm.get(['customers']).value,
+      rooms: [{ id: this.editForm.get(['roomId']).value }]
     };
   }
 

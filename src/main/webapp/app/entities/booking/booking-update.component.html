@@ -1,129 +1,172 @@
 <div class="row justify-content-center">
     <div class="col-8">
         <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
-            <h2 id="jhi-booking-heading" jhiTranslate="hotelManagementApp.booking.home.editLabel">Create or edit a Booking</h2>
-            <div>
+            <h2 id="jhi-booking-heading" jhiTranslate="hotelManagementApp.booking.home.editLabel" [translateValues]="{id: editForm.get('id').value}">Create or edit a Booking</h2>
+            <div class="mt-3">
                 <jhi-alert-error></jhi-alert-error>
-                <div class="form-group" [hidden]="!editForm.get('id').value">
-                    <label for="id" jhiTranslate="global.field.id">ID</label>
-                    <input type="text" class="form-control" id="id" name="id" formControlName="id"
-                        readonly />
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.discountPercent" for="field_discountPercent">Discount Percent</label>
-                    <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
-                           formControlName="discountPercent"/>
-                    <div *ngIf="editForm.get('discountPercent').invalid && (editForm.get('discountPercent').dirty || editForm.get('discountPercent').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('discountPercent').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('discountPercent').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
-                            This field should be at least 0.
-                        </small>
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('discountPercent').errors.max" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }">
-                            This field cannot be more than 100.
-                        </small>
-                        <small class="form-text text-danger"
-                            [hidden]="!editForm.get('discountPercent')?.errors?.number" jhiTranslate="entity.validation.number">
-                            This field should be a number.
-                        </small>
+
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
+                        <div class="d-flex">
+                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"/>
+                        </div>
+                        <div *ngIf="editForm.get('startDate').invalid && (editForm.get('startDate').dirty || editForm.get('startDate').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('startDate').errors.required" jhiTranslate="entity.validation.required">
+                                This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   [hidden]="!editForm.get('startDate').errors?.ZonedDateTimelocal" jhiTranslate="entity.validation.ZonedDateTimelocal">
+                                This field should be a date and time.
+                            </small>
+                        </div>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.price" for="field_price">Price</label>
-                    <input type="number" class="form-control" name="price" id="field_price"
-                           formControlName="price"/>
-                    <div *ngIf="editForm.get('price').invalid && (editForm.get('price').dirty || editForm.get('price').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('price').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('price').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
-                            This field should be at least 0.
-                        </small>
-                        <small class="form-text text-danger"
-                            [hidden]="!editForm.get('price')?.errors?.number" jhiTranslate="entity.validation.number">
-                            This field should be a number.
-                        </small>
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
+                        <div class="d-flex">
+                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"/>
+                        </div>
+                        <div *ngIf="editForm.get('endDate').invalid && (editForm.get('endDate').dirty || editForm.get('endDate').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('endDate').errors.required" jhiTranslate="entity.validation.required">
+                                This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   [hidden]="!editForm.get('endDate').errors?.ZonedDateTimelocal" jhiTranslate="entity.validation.ZonedDateTimelocal">
+                                This field should be a date and time.
+                            </small>
+                        </div>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
-                    <div class="d-flex">
-                        <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"/>
-                    </div>
-                    <div *ngIf="editForm.get('startDate').invalid && (editForm.get('startDate').dirty || editForm.get('startDate').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('startDate').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                            [hidden]="!editForm.get('startDate').errors?.ZonedDateTimelocal" jhiTranslate="entity.validation.ZonedDateTimelocal">
-                            This field should be a date and time.
-                        </small>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
-                    <div class="d-flex">
-                        <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"/>
-                    </div>
-                    <div *ngIf="editForm.get('endDate').invalid && (editForm.get('endDate').dirty || editForm.get('endDate').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('endDate').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                            [hidden]="!editForm.get('endDate').errors?.ZonedDateTimelocal" jhiTranslate="entity.validation.ZonedDateTimelocal">
-                            This field should be a date and time.
-                        </small>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights" for="field_cancellationNoticeNights">Cancellation Notice Nights</label>
-                    <input type="number" class="form-control" name="cancellationNoticeNights" id="field_cancellationNoticeNights"
-                           formControlName="cancellationNoticeNights"/>
-                    <div *ngIf="editForm.get('cancellationNoticeNights').invalid && (editForm.get('cancellationNoticeNights').dirty || editForm.get('cancellationNoticeNights').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('cancellationNoticeNights').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('cancellationNoticeNights').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
-                            This field should be at least 0.
-                        </small>
-                        <small class="form-text text-danger"
-                            [hidden]="!editForm.get('cancellationNoticeNights')?.errors?.number" jhiTranslate="entity.validation.number">
-                            This field should be a number.
-                        </small>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.bookingState" for="field_bookingState">Booking State</label>
-                    <select class="form-control" name="bookingState" formControlName="bookingState" id="field_bookingState">
-                        <option value="ACTIVE">{{'hotelManagementApp.State.ACTIVE' | translate}}</option>
-                        <option value="CANCELLED">{{'hotelManagementApp.State.CANCELLED' | translate}}</option>
-                    </select>
-                    <div *ngIf="editForm.get('bookingState').invalid && (editForm.get('bookingState').dirty || editForm.get('bookingState').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('bookingState').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.stayDuration" for="field_durationNights">Aufenthalt</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" name="durationNights" id="field_durationNights"
+                                   formControlName="durationNights"
+                                   readonly />
+                            <div class="input-group-append">
+                                <span class="input-group-text" jhiTranslate="hotelManagementApp.booking.durationNights">Nächte</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-            </div>
-            <div>
-                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
-                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
-                </button>
-                <button type="submit" id="save-entity" [disabled]="editForm.invalid || isSaving" class="btn btn-primary">
-                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
-                </button>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.discountPercent" for="field_discountPercent">Discount</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
+                                   formControlName="discountPercent"/>
+                            <div class="input-group-append">
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                        <div *ngIf="editForm.get('discountPercent').invalid && (editForm.get('discountPercent').dirty || editForm.get('discountPercent').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('discountPercent').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('discountPercent').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
+                                This field should be at least 0.
+                            </small>
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('discountPercent').errors.max" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }">
+                                This field cannot be more than 100.
+                            </small>
+                            <small class="form-text text-danger"
+                                [hidden]="!editForm.get('discountPercent')?.errors?.number" jhiTranslate="entity.validation.number">
+                                This field should be a number.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.price" for="field_price">Price</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" name="price" id="field_price"
+                                   formControlName="price"
+                                   readonly />
+                            <div class="input-group-append">
+                                <span class="input-group-text">€</span>
+                            </div>
+                        </div>
+                        <div *ngIf="editForm.get('price').invalid && (editForm.get('price').dirty || editForm.get('price').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('price').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('price').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
+                                This field should be at least 0.
+                            </small>
+                            <small class="form-text text-danger"
+                                [hidden]="!editForm.get('price')?.errors?.number" jhiTranslate="entity.validation.number">
+                                This field should be a number.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights" for="field_cancellationNoticeNights">Cancellation Notice Nights</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" name="cancellationNoticeNights" id="field_cancellationNoticeNights"
+                                   formControlName="cancellationNoticeNights"/>
+                            <div class="input-group-append">
+                                <span class="input-group-text" jhiTranslate="hotelManagementApp.booking.cancellationDays">Days</span>
+                            </div>
+                        </div>
+                        <div *ngIf="editForm.get('cancellationNoticeNights').invalid && (editForm.get('cancellationNoticeNights').dirty || editForm.get('cancellationNoticeNights').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('cancellationNoticeNights').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('cancellationNoticeNights').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
+                                This field should be at least 0.
+                            </small>
+                            <small class="form-text text-danger"
+                                [hidden]="!editForm.get('cancellationNoticeNights')?.errors?.number" jhiTranslate="entity.validation.number">
+                                This field should be a number.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
+                        <select class="form-control" id="field_rooms" name="rooms" formControlName="roomId">
+                            <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
+                                {{roomOption.number}}
+                            </option>
+                        </select>
+                    </div>
+                    <!-- multiple rooms: -->
+                    <!--div class="form-group col-md-6">
+                        <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
+                        <select class="form-control" id="field_rooms" name="rooms" formControlName="rooms">
+                            <option [ngValue]="getSelected(editForm.get('rooms').value, roomOption)" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
+                                {{roomOption.number}}
+                            </option>
+                        </select>
+                    </div-->
+                    <div class="form-group col-md-6">
+                        <label jhiTranslate="hotelManagementApp.booking.customers" for="field_customers">Customers</label>
+                        <select class="form-control" id="field_customers" multiple name="customers" formControlName="customers">
+                            <option [ngValue]="getSelected(editForm.get('customers').value, c)"  *ngFor="let c of customers; trackBy: trackCustomerById">
+                                {{c.id}} - {{c.name}} <span *ngIf="!!c.companyName">({{c.companyName}})</span>
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                        <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+                    </button>
+                    <button type="submit" id="save-entity" [disabled]="editForm.invalid || isSaving" class="btn btn-primary">
+                        <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+                    </button>
+                </div>
             </div>
         </form>
     </div>
