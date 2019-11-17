@@ -24,12 +24,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * Service Implementation for managing {@link Booking}.
  */
 @Service
 @Transactional
+@Validated
 public class BookingService {
 
     private final Logger log = LoggerFactory.getLogger(BookingService.class);
@@ -62,6 +64,13 @@ public class BookingService {
 
         List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
         List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+
+        if (bookingDTO.getCustomers().size() != customers.size()) {
+            throw new NoSuchElementException("Invalid Customer");
+        }
+        if (bookingDTO.getRooms().size() != rooms.size()) {
+            throw new NoSuchElementException("Invalid Room");
+        }
 
         booking.setCustomers(customers);
         booking.setRooms(rooms);

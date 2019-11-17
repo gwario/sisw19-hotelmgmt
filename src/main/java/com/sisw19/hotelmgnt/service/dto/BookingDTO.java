@@ -103,6 +103,7 @@ public class BookingDTO implements Serializable {
     }
 
     public Integer getDurationNights() {
+        if (this.startDate == null || this.endDate == null) return null;
         Period period = Period.between(this.startDate.toLocalDate(), this.endDate.toLocalDate());
         return period.getDays();
     }
