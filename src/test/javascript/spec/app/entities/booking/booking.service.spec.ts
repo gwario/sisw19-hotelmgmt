@@ -25,7 +25,7 @@ describe('Service Tests', () => {
       httpMock = injector.get(HttpTestingController);
       currentDate = moment();
 
-      elemDefault = new Booking(0, 0, 0, currentDate, currentDate, 0, State.ACTIVE);
+      elemDefault = new Booking(0, 0, 0, currentDate, currentDate, 0, 0, State.ACTIVE);
     });
 
     describe('Service methods', () => {
@@ -133,8 +133,8 @@ describe('Service Tests', () => {
         expect(expectedResult).toContainEqual(expected);
       });
 
-      it('should delete a Booking', () => {
-        service.delete(123).subscribe(resp => (expectedResult = resp.ok));
+      it('should cancel a Booking', () => {
+        service.cancel(123).subscribe(resp => (expectedResult = resp.ok));
 
         const req = httpMock.expectOne({ method: 'DELETE' });
         req.flush({ status: 200 });
