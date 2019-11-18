@@ -3,7 +3,7 @@
     "roomUtilization": {
       "title": "Room Utilization",
       "home": {
-        "title": "Raumverfügbarkeit",
+        "title": "Room Availability",
         "search": "Search",
         "input": {
           "from": "From...",
