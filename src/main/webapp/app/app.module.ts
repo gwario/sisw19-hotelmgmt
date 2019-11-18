@@ -16,6 +16,7 @@ import { ActiveMenuDirective } from './layouts/navbar/active-menu.directive';
 import { ErrorComponent } from './layouts/error/error.component';
 import { NavmenuComponent } from './layouts/navmenu/navmenu.component';
 import { HotelManagementRoomUtilizationModule } from 'app/room-utilization/room-utilization.module';
+import { HotelManagementSimpleAdvertisementModule } from './simple-advertisement/simple-advertisement.module';
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { HotelManagementRoomUtilizationModule } from 'app/room-utilization/room-
     // jhipster-needle-angular-add-module JHipster will add new module here
     HotelManagementEntityModule,
     HotelManagementRoomUtilizationModule,
+    HotelManagementSimpleAdvertisementModule,
     HotelManagementAppRoutingModule
   ],
   declarations: [
