@@ -1,5 +1,8 @@
 package com.sisw19.hotelmgnt.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.ArrayList;
+import java.util.List;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 
@@ -73,11 +76,9 @@ public class Customer implements Serializable {
     @JoinColumn(unique = true)
     private User user;
 
-    @ManyToMany
-    @JoinTable(name = "customer_booking",
-               joinColumns = @JoinColumn(name = "customer_id", referencedColumnName = "id"),
-               inverseJoinColumns = @JoinColumn(name = "booking_id", referencedColumnName = "id"))
-    private Set<Booking> bookings = new HashSet<>();
+    @ManyToMany(mappedBy = "customers")
+    private List<Booking> bookings = new ArrayList<>();
+
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -244,28 +245,16 @@ public class Customer implements Serializable {
         this.user = user;
     }
 
-    public Set<Booking> getBookings() {
+    public List<Booking> getBookings() {
         return bookings;
     }
 
-    public Customer bookings(Set<Booking> bookings) {
+    public Customer bookings(List<Booking> bookings) {
         this.bookings = bookings;
         return this;
     }
 
-    public Customer addBooking(Booking booking) {
-        this.bookings.add(booking);
-        booking.getCustomers().add(this);
-        return this;
-    }
-
-    public Customer removeBooking(Booking booking) {
-        this.bookings.remove(booking);
-        booking.getCustomers().remove(this);
-        return this;
-    }
-
-    public void setBookings(Set<Booking> bookings) {
+    public void setBookings(List<Booking> bookings) {
         this.bookings = bookings;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove

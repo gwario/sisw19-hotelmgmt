@@ -55,20 +55,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet id="20191107185219-1-relations" author="jhipster">
 
-        <createTable tableName="customer_booking">
-            <column name="booking_id" type="bigint">
-                <constraints nullable="false"/>
-            </column>
-            <column name="customer_id" type="bigint">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-
-        <addPrimaryKey columnNames="customer_id, booking_id" tableName="customer_booking"/>
-        
-    </changeSet>
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here, do not remove-->
 
     <!--

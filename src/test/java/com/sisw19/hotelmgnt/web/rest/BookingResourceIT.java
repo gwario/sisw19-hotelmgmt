@@ -2,12 +2,18 @@ package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Booking;
+import com.sisw19.hotelmgnt.domain.Customer;
+import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.BookingService;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
+import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
+import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
 
+import java.util.Arrays;
+import java.util.Collections;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -88,6 +94,8 @@ public class BookingResourceIT {
     private MockMvc restBookingMockMvc;
 
     private Booking booking;
+    private Customer existingCustomer;
+    private Room existingRoom;
 
     @BeforeEach
     public void setup() {
@@ -136,6 +144,11 @@ public class BookingResourceIT {
 
     @BeforeEach
     public void initTest() {
+        existingCustomer = CustomerResourceIT.createEntity(em);
+        existingRoom = RoomResourceIT.createEntity(em);
+        em.persist(existingCustomer);
+        em.persist(existingRoom);
+
         booking = createEntity(em);
     }
 
@@ -146,6 +159,15 @@ public class BookingResourceIT {
 
         // Create the Booking
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
+
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setId(existingCustomer.getId());
+        bookingDTO.setCustomers(Collections.singletonList(customerDTO));
+
+        RoomDTO roomDTO = new RoomDTO();
+        roomDTO.setId(existingRoom.getId());
+        bookingDTO.setRooms(Collections.singletonList(roomDTO));
+
         restBookingMockMvc.perform(post("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
             .content(TestUtil.convertObjectToJsonBytes(bookingDTO)))
@@ -161,6 +183,33 @@ public class BookingResourceIT {
         assertThat(testBooking.getEndDate()).isEqualTo(DEFAULT_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(DEFAULT_CANCELLATION_NOTICE_NIGHTS);
         assertThat(testBooking.getBookingState()).isEqualTo(DEFAULT_BOOKING_STATE);
+
+        assertThat(testBooking.getCustomers().size()).isEqualTo(1);
+        assertThat(testBooking.getCustomers().get(0).getId()).isEqualTo(existingCustomer.getId());
+        assertThat(testBooking.getRooms().size()).isEqualTo(1);
+        assertThat(testBooking.getRooms().get(0).getId()).isEqualTo(existingRoom.getId());
+    }
+
+    @Test
+    @Transactional
+    public void createBookingWithNotExistingRoomReturns404() throws Exception {
+        // Create the Booking
+        BookingDTO bookingDTO = bookingMapper.toDto(booking);
+
+        CustomerDTO customer1 = new CustomerDTO();
+        customer1.setId(existingCustomer.getId());
+        CustomerDTO customer2 = new CustomerDTO();
+        customer2.setId(999L);
+        bookingDTO.setCustomers(Arrays.asList(customer1, customer2));
+
+        RoomDTO roomDTO = new RoomDTO();
+        roomDTO.setId(existingRoom.getId());
+        bookingDTO.setRooms(Collections.singletonList(roomDTO));
+
+        restBookingMockMvc.perform(post("/api/bookings")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(bookingDTO)))
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -365,6 +414,14 @@ public class BookingResourceIT {
             .bookingState(UPDATED_BOOKING_STATE);
         BookingDTO bookingDTO = bookingMapper.toDto(updatedBooking);
 
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setId(existingCustomer.getId());
+        bookingDTO.setCustomers(Collections.singletonList(customerDTO));
+        RoomDTO roomDTO = new RoomDTO();
+        roomDTO.setId(existingRoom.getId());
+        bookingDTO.setRooms(Collections.singletonList(roomDTO));
+
+
         restBookingMockMvc.perform(put("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
             .content(TestUtil.convertObjectToJsonBytes(bookingDTO)))
@@ -380,6 +437,45 @@ public class BookingResourceIT {
         assertThat(testBooking.getEndDate()).isEqualTo(UPDATED_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(UPDATED_CANCELLATION_NOTICE_NIGHTS);
         assertThat(testBooking.getBookingState()).isEqualTo(UPDATED_BOOKING_STATE);
+
+        assertThat(testBooking.getCustomers().size()).isEqualTo(1);
+        assertThat(testBooking.getCustomers().get(0).getId()).isEqualTo(existingCustomer.getId());
+        assertThat(testBooking.getRooms().size()).isEqualTo(1);
+        assertThat(testBooking.getRooms().get(0).getId()).isEqualTo(existingRoom.getId());
+    }
+
+    @Test
+    @Transactional
+    public void updateBookingWithNotExistingCustomerReturns404() throws Exception {
+        // Initialize the database
+        bookingRepository.saveAndFlush(booking);
+
+        // Update the booking
+        Booking updatedBooking = bookingRepository.findById(booking.getId()).get();
+        // Disconnect from session so that the updates on updatedBooking are not directly saved in db
+        em.detach(updatedBooking);
+        updatedBooking
+            .discountPercent(UPDATED_DISCOUNT_PERCENT)
+            .price(UPDATED_PRICE)
+            .startDate(UPDATED_START_DATE)
+            .endDate(UPDATED_END_DATE)
+            .cancellationNoticeNights(UPDATED_CANCELLATION_NOTICE_NIGHTS)
+            .bookingState(UPDATED_BOOKING_STATE);
+        BookingDTO bookingDTO = bookingMapper.toDto(updatedBooking);
+
+        CustomerDTO customer1 = new CustomerDTO();
+        customer1.setId(existingCustomer.getId());
+        CustomerDTO customer2 = new CustomerDTO();
+        customer2.setId(999L);
+        bookingDTO.setCustomers(Arrays.asList(customer1, customer2));
+        RoomDTO roomDTO = new RoomDTO();
+        roomDTO.setId(existingRoom.getId());
+        bookingDTO.setRooms(Collections.singletonList(roomDTO));
+
+        restBookingMockMvc.perform(put("/api/bookings")
+            .contentType(TestUtil.APPLICATION_JSON_UTF8)
+            .content(TestUtil.convertObjectToJsonBytes(bookingDTO)))
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -403,20 +499,18 @@ public class BookingResourceIT {
 
     @Test
     @Transactional
-    public void deleteBooking() throws Exception {
+    public void cancelBooking() throws Exception {
         // Initialize the database
+        booking.setBookingState(State.ACTIVE);
         bookingRepository.saveAndFlush(booking);
 
-        int databaseSizeBeforeDelete = bookingRepository.findAll().size();
+        assertThat(bookingRepository.getOne(booking.getId()).getBookingState()).isEqualTo(State.ACTIVE);
 
-        // Delete the booking
         restBookingMockMvc.perform(delete("/api/bookings/{id}", booking.getId())
             .accept(TestUtil.APPLICATION_JSON_UTF8))
             .andExpect(status().isNoContent());
 
-        // Validate the database contains one less item
-        List<Booking> bookingList = bookingRepository.findAll();
-        assertThat(bookingList).hasSize(databaseSizeBeforeDelete - 1);
+        assertThat(bookingRepository.getOne(booking.getId()).getBookingState()).isEqualTo(State.CANCELLED);
     }
 
     @Test
