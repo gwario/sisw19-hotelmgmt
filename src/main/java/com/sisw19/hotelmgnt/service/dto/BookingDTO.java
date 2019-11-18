@@ -21,8 +21,6 @@ public class BookingDTO implements Serializable {
     @DecimalMax(value = "100")
     private Double discountPercent;
 
-    @NotNull
-    @DecimalMin(value = "0")
     private BigDecimal price;
 
     @NotNull
