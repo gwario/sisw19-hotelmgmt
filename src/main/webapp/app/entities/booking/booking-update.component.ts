@@ -31,7 +31,7 @@ export class BookingUpdateComponent implements OnInit {
   editForm = this.fb.group({
     id: [],
     discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
-    price: [null],
+    price: [null, [Validators.required, Validators.min(0)]],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     durationNights: [null],

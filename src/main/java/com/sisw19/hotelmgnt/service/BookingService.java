@@ -69,9 +69,6 @@ public class BookingService {
         // TODO check room to be free during period
 
         // TODO calculate price automatically??
-        if (booking.getPrice() == null) {
-            booking.setPrice(BigDecimal.valueOf(42));
-        }
 
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);

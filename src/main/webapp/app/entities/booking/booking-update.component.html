@@ -113,11 +113,24 @@
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.price" for="field_price">Price</label>
                         <div class="input-group">
                             <input type="number" class="form-control" name="price" id="field_price"
-                                   formControlName="price"
-                                   readonly />
+                                   formControlName="price" />
                             <div class="input-group-append">
                                 <span class="input-group-text">€</span>
                             </div>
+                        </div>
+                        <div *ngIf="editForm.get('price').invalid && (editForm.get('price').dirty || editForm.get('price').touched)">
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('price').errors.required" jhiTranslate="entity.validation.required">
+                                This field is required.
+                            </small>
+                            <small class="form-text text-danger"
+                                   *ngIf="editForm.get('price').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
+                                This field should be at least 0.
+                            </small>
+                            <small class="form-text text-danger"
+                                   [hidden]="!editForm.get('price')?.errors?.number" jhiTranslate="entity.validation.number">
+                                This field should be a number.
+                            </small>
                         </div>
                     </div>
                 </div>
