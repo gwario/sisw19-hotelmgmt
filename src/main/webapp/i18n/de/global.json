@@ -40,7 +40,8 @@
         "jhipster-needle-menu-add-admin-element": "JHipster will add additional menu entries here (do not translate!)"
       },
       "language": "Sprache",
-      "roomUtilization": "Zimmerauslastung"
+      "roomUtilization": "Zimmerauslastung",
+      "simpleAdvertisement": "Werbeaussendung"
     },
     "navmenu": {
       "title": "Hotel Zum Goldenen Löwen",
