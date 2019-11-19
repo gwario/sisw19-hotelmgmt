@@ -15,6 +15,7 @@ import { ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
 import { IRoom } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
+import { State } from 'app/shared/model/enumerations/state.model';
 
 @Component({
   selector: 'jhi-booking-update',
@@ -29,13 +30,13 @@ export class BookingUpdateComponent implements OnInit {
 
   editForm = this.fb.group({
     id: [],
-    discountPercent: [null, [Validators.required, Validators.min(0), Validators.max(100)]],
+    discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
     price: [null, [Validators.required, Validators.min(0)]],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     durationNights: [null],
-    cancellationNoticeNights: [null, [Validators.required, Validators.min(0)]],
-    bookingState: [null, [Validators.required]],
+    cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
+    bookingState: [State.ACTIVE],
     customers: [],
     rooms: [],
     roomId: []
@@ -94,7 +95,7 @@ export class BookingUpdateComponent implements OnInit {
   save() {
     this.isSaving = true;
     const booking = this.createFromForm();
-    if (booking.id !== undefined) {
+    if (booking.id) {
       this.subscribeToSaveResponse(this.bookingService.update(booking));
     } else {
       this.subscribeToSaveResponse(this.bookingService.create(booking));

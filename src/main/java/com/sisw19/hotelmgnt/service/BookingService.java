@@ -11,6 +11,7 @@ import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
@@ -55,29 +56,46 @@ public class BookingService {
     /**
      * Save a booking.
      *
-     * @param bookingDTO the entity to save.
+     * @param dto the entity to save.
      * @return the persisted entity.
      */
-    public BookingDTO save(@Valid BookingDTO bookingDTO) {
-        log.debug("Request to save Booking : {}", bookingDTO);
-        Booking booking = bookingMapper.toEntity(bookingDTO);
+    public BookingDTO save(@Valid BookingDTO dto) {
+        log.debug("Request to save Booking : {}", dto);
+        Booking booking = bookingMapper.toEntity(dto);
 
-        List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
-        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+        fetchRelations(booking, dto);
+        validate(booking, dto);
 
-        if (bookingDTO.getCustomers().size() != customers.size()) {
-            throw new NoSuchElementException("Invalid Customer");
-        }
-        if (bookingDTO.getRooms().size() != rooms.size()) {
-            throw new NoSuchElementException("Invalid Room");
-        }
+        // TODO check room to be free during period
 
-        booking.setCustomers(customers);
-        booking.setRooms(rooms);
+        // TODO calculate price automatically??
 
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);
     }
+
+    private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
+        List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
+        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+
+        booking.setCustomers(customers);
+        booking.setRooms(rooms);
+    }
+
+    private void validate(Booking booking, BookingDTO bookingDTO) {
+        if (bookingDTO.getCustomers().size() != booking.getCustomers().size()) {
+            throw new NoSuchElementException("Invalid Customer");
+        }
+        if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
+            throw new NoSuchElementException("Invalid Room");
+        }
+
+        // TODO validate at least one adult
+        // TODO validate not exceeding room's max guest number
+        // TODO validate endDate after startDate
+    }
+
+
 
     /**
      * Get all the bookings.
@@ -115,6 +133,9 @@ public class BookingService {
         log.debug("Request to cancel Booking : {}", id);
         Booking booking = bookingRepository.findById(id)
             .orElseThrow(() -> new NoSuchElementException("Booking " + id));
+
+        // TODO check cancellation notice period respected
+
         booking.setBookingState(State.CANCELLED);
         bookingRepository.save(booking);
     }
