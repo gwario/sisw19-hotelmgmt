@@ -95,7 +95,7 @@ export class BookingUpdateComponent implements OnInit {
   save() {
     this.isSaving = true;
     const booking = this.createFromForm();
-    if (!!booking.id) {
+    if (booking.id) {
       this.subscribeToSaveResponse(this.bookingService.update(booking));
     } else {
       this.subscribeToSaveResponse(this.bookingService.create(booking));
