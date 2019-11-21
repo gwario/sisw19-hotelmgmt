@@ -20,6 +20,8 @@ public interface EmployeeMapper extends EntityMapper<EmployeeDTO, Employee> {
     @Mapping(target = "removeEmployee", ignore = true)
     @Mapping(target = "vacations", ignore = true)
     @Mapping(target = "removeVacations", ignore = true)
+    @Mapping(target = "workloads", ignore = true)
+    @Mapping(target = "removeWorkloads", ignore = true)
     @Mapping(source = "bossId", target = "boss")
     Employee toEntity(EmployeeDTO employeeDTO);
 

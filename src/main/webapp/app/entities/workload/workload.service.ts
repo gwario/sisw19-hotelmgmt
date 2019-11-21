@@ -22,7 +22,7 @@ export class WorkloadService {
   create(workload: IWorkload): Observable<EntityResponseType> {
     const copy = this.convertDateFromClient(workload);
     return this.http
-      .post<IWorkload>(this.resourceUrl, copy, { observe: 'response' })
+      .post<IWorkload>(this.resourceUrl + '/request', copy, { observe: 'response' })
       .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
   }
 

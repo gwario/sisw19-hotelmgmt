@@ -9,6 +9,7 @@ import com.sisw19.hotelmgnt.repository.WorkloadRepository;
 import com.sisw19.hotelmgnt.service.dto.WorkloadDTO;
 import com.sisw19.hotelmgnt.service.mapper.WorkloadMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import org.hibernate.jdbc.Work;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -18,7 +19,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -52,28 +57,7 @@ public class WorkloadService {
      * @return the persisted entity.
      */
     public WorkloadDTO requestWorkload(WorkloadDTO workloadDTO) {
-        log.debug("Employee Workload Request: {}", workloadDTO);
-        Workload workload = workloadMapper.toEntity(workloadDTO);
-
-        User user = this.getCurrentUser();
-
-        if (workload.getStartDate().isBefore(ZonedDateTime.now())) {
-            throw new ValidationException("The start date of the workload must be in the future.", "workload", "bad_date");
-        }
-
-        if (workload.getEndDate().isBefore(workload.getStartDate())) {
-            throw new ValidationException("The end date of your workload must be after the begin of your workload.", "workload", "bad_date");
-        }
-
-        workload.setBreakIncluded(true);
-        Employee employee = employeeRepository.findOneByUserId(user.getId()).orElse(null);
-        if (employee == null) {
-            throw new ValidationException("Cannot find employee for current user.", "workload", "no_such_employee");
-        }
-        workload.setEmployee(employee);
-
-        workload = workloadRepository.save(workload);
-        return workloadMapper.toDto(workload);
+        return this.save(workloadDTO);
     }
 
 
@@ -85,11 +69,17 @@ public class WorkloadService {
      * @return
      */
     private boolean isValidBoss(User user, Workload workload){
-        if(workload.getEmployee().getBoss().getUser().getId() == user.getId()) {
-            return true;
-        }else{
-            throw new ValidationException("You are not allowed to manage this workload.", "workload", "unauthorized");
+        log.debug(workload.getEmployee().toString());
+        if (workload.getEmployee().getBoss() != null) {
+            log.debug(workload.getEmployee().getBoss().getUser().getId().toString());
+            log.debug(user.getId().toString());
+            if (workload.getEmployee().getBoss().getUser().getId() == user.getId()) {
+                return true;
+            } else {
+                return false;
+            }
         }
+        return false;
     }
 
     /**
@@ -99,9 +89,53 @@ public class WorkloadService {
      * @return the persisted entity.
      */
     public WorkloadDTO save(WorkloadDTO workloadDTO) {
-        log.debug("Request to save Workload : {}", workloadDTO);
+        log.debug("Employee Workload Request: {}", workloadDTO);
         Workload workload = workloadMapper.toEntity(workloadDTO);
-        log.debug(workload.toString());
+
+        Employee employee = employeeRepository.getOne(workload.getEmployee().getId());
+        workload.setEmployee(employee);
+
+        User user = this.getCurrentUser();
+        if (!this.isValidBoss(user, workload)) {
+            throw new ValidationException("You are not allowed to assign work to this user.", "workload", "bad_user");
+        }
+        if (workload.getStartDate().isBefore(ZonedDateTime.now())) {
+            throw new ValidationException("The start date of the workload must be in the future.", "workload", "bad_date");
+        }
+        log.debug(workload.getStartDate().toString() + " is after " + ZonedDateTime.now().toString());
+
+        if (workload.getEndDate().isBefore(workload.getStartDate())) {
+            throw new ValidationException("The end date of your workload must be after the begin of your workload.", "workload", "bad_date");
+        }
+        log.debug(workload.getStartDate().toString() + " is before " + workload.getEndDate().toString());
+
+        long work_hours = Duration.between(workload.getStartDate(), workload.getEndDate()).toMinutes();
+        long break_length = 30;
+        if (work_hours > 60 * 9) {
+            break_length = 45;
+        }
+        if (!workload.getBreakIncluded()) {
+            break_length = 45;
+        }
+        work_hours -= break_length;
+        if (work_hours > 60 * 10) {
+            throw new ValidationException("You are not allowed to assign work longer than 10 hours.", "workload", "bad_time");
+        }
+
+        ZonedDateTime last_year = ZonedDateTime.now().minusYears(1);
+        List<Workload> sundays = workloadRepository.getByDayOfWeek(workload.getEmployee().getId(), 0, last_year);
+        log.debug(sundays.toString());
+        log.debug(sundays.size() + "sundayys \n\n\n");
+        if (sundays.size() > 52 - 15) { // There must be at least 15 free sundays
+            throw new ValidationException("The employee must have at least 15 free sundays in a year", "workload", "bad_sundays");
+        }
+
+        List<Workload> collistions = workloadRepository.getCollisions(workload.getEmployee().getId(), workload.getStartDate(), workload.getEndDate(), workload.getStartDate().minusHours(11), workload.getEndDate().plusHours(11));
+
+        if (!collistions.isEmpty()) {
+            throw new ValidationException("This workload is breaking the governmental rules. Look for the colliding workloads", "workload", "rule_broken");
+        }
+
         workload = workloadRepository.save(workload);
         return workloadMapper.toDto(workload);
     }
@@ -156,6 +190,10 @@ public class WorkloadService {
      */
     public void delete(Long id) {
         log.debug("Request to delete Workload : {}", id);
+        Workload workload = workloadRepository.getOne(id);
+        if (!isValidBoss(this.getCurrentUser(), workload)) {
+            throw new ValidationException("You are not allowed to manage work for this user.", "workload", "bad_user");
+        }
         workloadRepository.deleteById(id);
     }
 

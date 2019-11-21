@@ -332,13 +332,13 @@ public class Employee implements Serializable {
         return this;
     }
 
-    public Employee addWorkload(Workload workload) {
+    public Employee addWorkloads(Workload workload) {
         this.workloads.add(workload);
         workload.setEmployee(this);
         return this;
     }
 
-    public Employee removeWorkload(Workload workload) {
+    public Employee removeWorkloads(Workload workload) {
         this.workloads.remove(workload);
         workload.setEmployee(null);
         return this;

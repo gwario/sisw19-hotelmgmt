@@ -133,11 +133,14 @@ public class VacationService {
      * @return
      */
     private boolean isValidBoss(User user, Vacation vacation){
-        if(vacation.getEmployee().getBoss().getUser().getId() == user.getId()) {
-            return true;
-        }else{
-            throw new ValidationException("You are not allowed to manage this vacation.", "vacation", "unauthorized");
+        if (vacation.getEmployee().getBoss() != null) {
+            if (vacation.getEmployee().getBoss().getUser().getId() == user.getId()) {
+                return true;
+            } else {
+                throw new ValidationException("You are not allowed to manage this vacation.", "vacation", "unauthorized");
+            }
         }
+        return false;
     }
 
     /**

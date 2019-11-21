@@ -22,6 +22,8 @@
     <include file="config/liquibase/changelog/20191107185224_added_entity_Defect.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185225_added_entity_Employee.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185226_added_entity_Vacation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191118185226_added_entity_Workload.xml"
+             relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20191107185219_added_entity_constraints_Customer.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185220_added_entity_constraints_Room.xml" relativeToChangelogFile="false"/>
@@ -29,5 +31,7 @@
     <include file="config/liquibase/changelog/20191107185224_added_entity_constraints_Defect.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185225_added_entity_constraints_Employee.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185226_added_entity_constraints_Vacation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191118185226_added_entity_constraints_Workload.xml"
+             relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
 </databaseChangeLog>

@@ -70,7 +70,7 @@ public class WorkloadResource {
      */
     @PostMapping("/workloads/request")
     public ResponseEntity<WorkloadDTO> requestWorkload(@RequestBody WorkloadDTO workloadDTO) throws URISyntaxException {
-        log.debug("REST request to save Workload : {}", workloadDTO);
+        log.debug("REST request to Workload : {}", workloadDTO);
         if (workloadDTO.getId() != null) {
             throw new BadRequestAlertException("A new workload cannot already have an ID", ENTITY_NAME, "idexists");
         }
