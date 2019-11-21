@@ -8,7 +8,7 @@
       "entities": {
         "main": "Entitäten",
         "customer": "Kunden",
-        "room": "Room",
+        "room": "Zimmer",
         "booking": "Reservierungen",
         "invoice": "Invoice",
         "hotel": "Hotel",

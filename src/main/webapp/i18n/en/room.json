@@ -18,12 +18,12 @@
       },
       "number": "Number",
       "maxCapacity": "Max Capacity",
-      "priceOneAdult": "Price One Adult",
-      "priceTwoAdults": "Price Two Adults",
-      "priceThreeAdults": "Price Three Adults",
-      "priceOneAdultOneChild": "Price One Adult One Child",
-      "priceTwoAdultsOneChild": "Price Two Adults One Child",
-      "priceOneAdultTwoChildren": "Price One Adult Two Children",
+      "priceOneAdult": "Price 1 Adult",
+      "priceTwoAdults": "Price 2 Adults",
+      "priceThreeAdults": "Price 3 Adults",
+      "priceOneAdultOneChild": "Price 1 Adult 1 Child",
+      "priceTwoAdultsOneChild": "Price 2 Adults 1 Child",
+      "priceOneAdultTwoChildren": "Price 1 Adult 2 Children",
       "defects": "Defects",
       "booking": "Booking"
     }
