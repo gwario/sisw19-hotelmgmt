@@ -16,6 +16,7 @@ import { CustomerService } from 'app/entities/customer/customer.service';
 import { IRoom } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
 import { State } from 'app/shared/model/enumerations/state.model';
+import { type } from 'os';
 
 @Component({
   selector: 'jhi-booking-update',
@@ -37,7 +38,7 @@ export class BookingUpdateComponent implements OnInit {
     durationNights: [null],
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
-    customers: [],
+    customers: [[], [Validators.minLength(1)]],
     rooms: [],
     roomId: []
   });
@@ -130,6 +131,7 @@ export class BookingUpdateComponent implements OnInit {
   protected onSaveError() {
     this.isSaving = false;
   }
+
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
   }
@@ -151,5 +153,16 @@ export class BookingUpdateComponent implements OnInit {
       }
     }
     return option;
+  }
+
+  updateCapacityValidators(roomId) {
+    const selectedRoom: number = parseInt(roomId, 10);
+    const customerControl = this.editForm.controls['customers'];
+
+    customerControl.clearValidators();
+    customerControl.setValidators([
+      Validators.minLength(1),
+      Validators.maxLength(this.rooms.filter(room => room.id === selectedRoom).pop().maxCapacity)
+    ]);
   }
 }

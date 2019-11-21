@@ -139,7 +139,7 @@
                     <div class="form-group col-md-6">
                         <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
                         <select class="form-control" id="field_rooms" name="rooms" formControlName="roomId">
-                            <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
+                            <option [value]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById" (click)="updateCapacityValidators($event.target.value)">
                                 {{roomOption.number}}
                             </option>
                         </select>
