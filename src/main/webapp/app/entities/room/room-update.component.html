@@ -66,7 +66,7 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" *ngIf="editForm.get('maxCapacity').value > 1">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.room.priceTwoAdults" for="field_priceTwoAdults">Price Two Adults</label>
                     <input type="number" class="form-control" name="priceTwoAdults" id="field_priceTwoAdults"
                            formControlName="priceTwoAdults"/>
@@ -81,7 +81,7 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" *ngIf="editForm.get('maxCapacity').value > 2">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.room.priceThreeAdults" for="field_priceThreeAdults">Price Three Adults</label>
                     <input type="number" class="form-control" name="priceThreeAdults" id="field_priceThreeAdults"
                            formControlName="priceThreeAdults"/>
@@ -96,7 +96,7 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" *ngIf="editForm.get('maxCapacity').value > 1">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.room.priceOneAdultOneChild" for="field_priceOneAdultOneChild">Price One Adult One Child</label>
                     <input type="number" class="form-control" name="priceOneAdultOneChild" id="field_priceOneAdultOneChild"
                            formControlName="priceOneAdultOneChild"/>
@@ -111,7 +111,7 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" *ngIf="editForm.get('maxCapacity').value > 2">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.room.priceTwoAdultsOneChild" for="field_priceTwoAdultsOneChild">Price Two Adults One Child</label>
                     <input type="number" class="form-control" name="priceTwoAdultsOneChild" id="field_priceTwoAdultsOneChild"
                            formControlName="priceTwoAdultsOneChild"/>
@@ -126,7 +126,7 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group" *ngIf="editForm.get('maxCapacity').value > 2">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.room.priceOneAdultTwoChildren" for="field_priceOneAdultTwoChildren">Price One Adult Two Children</label>
                     <input type="number" class="form-control" name="priceOneAdultTwoChildren" id="field_priceOneAdultTwoChildren"
                            formControlName="priceOneAdultTwoChildren"/>
@@ -141,13 +141,13 @@
                         </small>
                     </div>
                 </div>
-
+<!--
                 <div class="form-group">
                     <label jhiTranslate="hotelManagementApp.room.booking" for="field_bookings">Booking</label>
                     <select class="form-control" id="field_bookings" multiple name="bookings" formControlName="bookings">
                         <option [ngValue]="getSelected(editForm.get('bookings').value, bookingOption)" *ngFor="let bookingOption of bookings; trackBy: trackBookingById">{{bookingOption.id}}</option>
                     </select>
-                </div>
+                </div>-->
             </div>
             <div>
                 <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
