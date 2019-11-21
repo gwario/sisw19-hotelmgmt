@@ -96,7 +96,6 @@ public class AuditResourceIT {
             .andExpect(jsonPath("$.[*].principal").value(hasItem(SAMPLE_PRINCIPAL)));
     }
 
-    @Test
     public void getAudit() throws Exception {
         // Initialize the database
         auditEventRepository.save(auditEvent);
@@ -140,7 +139,6 @@ public class AuditResourceIT {
             .andExpect(header().string("X-Total-Count", "0"));
     }
 
-    @Test
     public void getNonExistingAudit() throws Exception {
         // Get the audit
         restAuditMockMvc.perform(get("/management/audits/{id}", Long.MAX_VALUE))
