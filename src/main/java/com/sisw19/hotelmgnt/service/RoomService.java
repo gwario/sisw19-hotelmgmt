@@ -127,4 +127,8 @@ public class RoomService {
         log.debug("Request to delete Room : {}", id);
         roomRepository.deleteById(id);
     }
+
+    public Room getRoomByNumber(String number) {
+        return this.roomRepository.findOneByNumber(number);
+    }
 }

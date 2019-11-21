@@ -31,4 +31,6 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     List<Room> findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqualAndBookings_BookingStateEquals(Integer minCapacity, ZonedDateTime from, ZonedDateTime to, State bookingState);
 
     List<Room> findAllByMaxCapacityGreaterThanEqual(Integer minCapacity);
+
+    Room findOneByNumber(String number);
 }

@@ -149,6 +149,7 @@
     "userexists": "Benutzername bereits vergeben!",
     "emailexists": "Email wird bereits verwendet!",
     "idexists": "Ein neuer {{entityName}} kann noch keine ID haben",
+    "unique_field_exists": "Ein {{ entityName }} mit gleichen {{ fieldName }} bereits existiert!",
     "idnull": "Ungültige ID"
   },
   "footer": "Dies ist Ihre Fußzeile"

@@ -1,5 +1,6 @@
 package com.sisw19.hotelmgnt.web.rest;
 
+import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.service.RoomService;
 import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
@@ -61,6 +62,10 @@ public class RoomResource {
         log.debug("REST request to save Room : {}", roomDTO);
         if (roomDTO.getId() != null) {
             throw new BadRequestAlertException("A new room cannot already have an ID", ENTITY_NAME, "idexists");
+        }
+        Room roomOfSameNumber = roomService.getRoomByNumber(roomDTO.getNumber());
+        if (roomOfSameNumber != null) {
+            throw new BadRequestAlertException("A room with this number already exists!", ENTITY_NAME, "unique_field_exists");
         }
         RoomDTO result = roomService.save(roomDTO);
         return ResponseEntity.created(new URI("/api/rooms/" + result.getId()))
