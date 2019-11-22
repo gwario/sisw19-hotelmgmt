@@ -6,6 +6,61 @@
     "logged": {
       "message": "Sie sind als Benutzer \"{{username}}\" angemeldet."
     },
+    "header": {
+      "main": "Hotel Zum Goldenen Löwen",
+      "sub": "Hier bist du der Star",
+      "action": "Finde Mehr Heraus"
+    },
+    "about": {
+      "title": "Lebe Wie Ein Stars!",
+      "text": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.",
+      "action": "Was Wir Dir Bieten"
+    },
+    "services": {
+      "title": "Was Wir Dir Bieten",
+      "slug": "Services",
+      "service_1": {
+        "title": "Privatkino",
+        "text": "Riesige Leinwand!"
+      },
+      "service_2": {
+        "title": "Service #2",
+        "text": "Lorem ipsum dolor sit amet."
+      },
+      "service_3": {
+        "title": "Service #3",
+        "text": "Lorem ipsum dolor sit amet."
+      },
+      "service_4": {
+        "title": "Service #4",
+        "text": "Lorem ipsum dolor sit amet."
+      }
+    },
+    "portfolio": {
+      "slug": "Bilder",
+      "title": "Unsere Star Suite",
+      "item_1": {
+        "title": "Stationär",
+        "text": "Ein gelber Bleistift mit Umschlag auf einem sauberen blauen backdrop!"
+      },
+      "item_2": {
+        "title": "Eis",
+        "text": "Ein dunkelblauer Hintergrund mit einem farbigen Bleistift, einem clip und einem winzigen Eis!"
+      },
+      "item_3": {
+        "title": "Erdbeeren",
+        "text": "Erdbeeren sind ein so schmackhafter snack, besonders mit etwas Zucker obendrauf!"
+      },
+      "item_4": {
+        "title": "Arbeitsplatz",
+        "text": "Ein gelber Arbeitsplatz mit Schere, Bleistiften und anderen Gegenständen."
+      }
+    },
+    "contact": {
+      "title": "Jetzt Buchen!",
+      "email": "Schreib uns ein Email!",
+      "phone": "Ruf uns an!"
+    },
     "question": "Wenn Sie Fragen zu JHipster haben:",
     "link": {
       "homepage": "JHipster Hauptseite",

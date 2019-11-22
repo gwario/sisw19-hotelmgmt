@@ -1,6 +1,8 @@
 package com.sisw19.hotelmgnt.web.rest;
 
+import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.service.RoomService;
+import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 
@@ -12,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -22,6 +25,8 @@ import javax.validation.Valid;
 import java.net.URI;
 import java.net.URISyntaxException;
 
+import java.time.ZonedDateTime;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -58,6 +63,10 @@ public class RoomResource {
         if (roomDTO.getId() != null) {
             throw new BadRequestAlertException("A new room cannot already have an ID", ENTITY_NAME, "idexists");
         }
+        Room roomOfSameNumber = roomService.getRoomByNumber(roomDTO.getNumber());
+        if (roomOfSameNumber != null) {
+            throw new BadRequestAlertException("A room with this number already exists!", ENTITY_NAME, "unique_field_exists");
+        }
         RoomDTO result = roomService.save(roomDTO);
         return ResponseEntity.created(new URI("/api/rooms/" + result.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, result.getId().toString()))
@@ -88,8 +97,7 @@ public class RoomResource {
     /**
      * {@code GET  /rooms} : get all the rooms.
      *
-
-     * @param pageable the pagination information.
+     * @param pageable  the pagination information.
      * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of rooms in body.
      */
@@ -104,6 +112,21 @@ public class RoomResource {
         }
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /bookings} : get all the bookings between the startdate and the endDate.
+     *
+     * @param from        the start date of the search
+     * @param to          the end date of the search
+     * @param minCapacity the minimum capacity of the rooms to return
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of rooms in body.
+     */
+    @GetMapping("/rooms/{from}/{to}/{minCapacity}")
+    public ResponseEntity<List<RoomBookedDto>> getAllRoomsBetweenFromToAndMinCapacity(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date from, @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date to, @PathVariable Integer minCapacity) {
+        log.debug("REST request to get a page of Bookings");
+        List<RoomBookedDto> roomDTOS = roomService.getRoomOccupationBetweenFromToAndMinCapacity(from, to, minCapacity);
+        return ResponseEntity.ok().body(roomDTOS);
     }
 
     /**

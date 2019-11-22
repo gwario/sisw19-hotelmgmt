@@ -24,7 +24,7 @@
             <column name="start_date" type="datetime">
                 <constraints nullable="false" />
             </column>
-            <column name="nights" type="integer">
+            <column name="end_date" type="datetime">
                 <constraints nullable="false" />
             </column>
             <column name="cancellation_notice_nights" type="integer">
@@ -36,11 +36,31 @@
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here, do not remove-->
         </createTable>
         <dropDefaultValue tableName="booking" columnName="start_date" columnDataType="datetime"/>
+        <dropDefaultValue tableName="booking" columnName="end_date" columnDataType="datetime"/>
     </changeSet>
 
     <changeSet id="20191107185221-1-relations" author="jhipster">
+        <createTable tableName="booking_customer">
+            <column name="booking_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="booking_id, customer_id" tableName="booking_customer"/>
 
+        <createTable tableName="booking_room">
+            <column name="booking_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="room_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="booking_id, room_id" tableName="booking_room"/>
     </changeSet>
+
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here, do not remove-->
 
     <!--
@@ -60,7 +80,7 @@
             <column name="discount_percent" type="numeric"/>
             <column name="price" type="numeric"/>
             <column name="start_date" type="datetime"/>
-            <column name="nights" type="numeric"/>
+            <column name="end_date" type="datetime"/>
             <column name="cancellation_notice_nights" type="numeric"/>
             <column name="booking_state" type="string"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->

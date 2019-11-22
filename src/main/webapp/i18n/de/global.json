@@ -8,8 +8,8 @@
       "entities": {
         "main": "Entitäten",
         "customer": "Kunden",
-        "room": "Room",
-        "booking": "Booking",
+        "room": "Zimmer",
+        "booking": "Reservierungen",
         "invoice": "Invoice",
         "hotel": "Hotel",
         "defect": "Mängel",
@@ -23,7 +23,7 @@
         "settings": "Einstellungen",
         "password": "Passwort",
         "sessions": "Sitzungen",
-        "login": "Anmelden",
+        "login": "Mitarbeiter-Anmeldung",
         "logout": "Abmelden",
         "register": "Registrierung"
       },
@@ -40,7 +40,18 @@
         "database": "Datenbank",
         "jhipster-needle-menu-add-admin-element": "JHipster will add additional menu entries here (do not translate!)"
       },
-      "language": "Sprache"
+      "language": "Sprache",
+      "roomUtilization": "Zimmerauslastung",
+      "simpleAdvertisement": "Werbeaussendung"
+    },
+    "navmenu": {
+      "title": "Hotel Zum Goldenen Löwen",
+      "home": "Startseite",
+      "about": "Über Uns",
+      "services": "Services",
+      "portfolio": "Bilder",
+      "contact": "Kontakt",
+      "getting-there": "Anreise"
     },
     "form": {
       "username.label": "Benutzername",
@@ -141,6 +152,7 @@
     "userexists": "Benutzername bereits vergeben!",
     "emailexists": "Email wird bereits verwendet!",
     "idexists": "Ein neuer {{entityName}} kann noch keine ID haben",
+    "unique_field_exists": "Ein {{ entityName }} mit gleichen {{ fieldName }} bereits existiert!",
     "idnull": "Ungültige ID"
   },
   "footer": "Dies ist Ihre Fußzeile"

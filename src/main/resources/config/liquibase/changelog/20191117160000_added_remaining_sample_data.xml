@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+
+    <changeSet id="20191117160000-1-data" author="awais" context="faker">
+        <loadData
+            file="config/liquibase/fake-data/booking-customer.csv"
+            separator=";"
+            tableName="booking_customer">
+            <column name="booking_id" type="numeric"/>
+            <column name="customer_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20191117160000-2-data" author="awais" context="faker">
+        <loadData
+            file="config/liquibase/fake-data/booking-room.csv"
+            separator=";"
+            tableName="booking_room">
+            <column name="booking_id" type="numeric"/>
+            <column name="room_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>

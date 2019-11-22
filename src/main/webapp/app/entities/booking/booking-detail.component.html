@@ -1,35 +1,59 @@
 <div class="row justify-content-center">
     <div class="col-8">
         <div *ngIf="booking">
-            <h2><span jhiTranslate="hotelManagementApp.booking.detail.title">Booking</span> {{booking.id}}</h2>
+            <h2 class="d-inline mr-5"><span jhiTranslate="hotelManagementApp.booking.detail.title">Booking</span> {{booking.id}}</h2>
+            <span>{{booking.bookingState}}</span>
             <hr>
             <jhi-alert-error></jhi-alert-error>
-            <dl class="row-md jh-entity-details">
-                <dt><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount Percent</span></dt>
-                <dd>
-                    <span>{{booking.discountPercent}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.booking.price">Price</span></dt>
-                <dd>
-                    <span>{{booking.price}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span></dt>
-                <dd>
-                    <span>{{booking.startDate}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.booking.nights">Nights</span></dt>
-                <dd>
-                    <span>{{booking.nights}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights">Cancellation Notice Nights</span></dt>
-                <dd>
-                    <span>{{booking.cancellationNoticeNights}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.booking.bookingState">Booking State</span></dt>
-                <dd>
-                    <span jhiTranslate="{{'hotelManagementApp.State.' + booking.bookingState}}">{{booking.bookingState}}</span>
-                </dd>
-            </dl>
+
+            <div class="form-row">
+                <dl class="col-md-6 jh-entity-details">
+                    <dt><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span></dt>
+                    <dd>
+                        <span>{{booking.startDate | date:'short'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span></dt>
+                    <dd>
+                        <span>{{booking.endDate | date:'short'}}</span>
+                    </dd><dt><span jhiTranslate="hotelManagementApp.booking.stayDuration">Duration</span></dt>
+                    <dd>
+                        <span>{{booking.durationNights}}</span>
+                        <span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span></dt>
+                    <dd>
+                        <span>{{booking.discountPercent}}%</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.price">Price</span></dt>
+                    <dd>
+                        <span>{{booking.price | currency:'EUR'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights">Cancellation Notice Nights</span></dt>
+                    <dd>
+                        <span>{{booking.cancellationNoticeNights}}</span>
+                        <span jhiTranslate="hotelManagementApp.booking.cancellationDays">Days</span>
+                    </dd>
+                </dl>
+
+                <dl class="col-md-6 jh-entity-details">
+                    <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
+                    <dd>
+                        <span *ngFor="let r of booking.rooms; let last = last">
+                            <a [routerLink]="['/room', r?.id, 'view' ]">
+                                {{r.number}}<br/>
+                            </a>
+                        </span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.customers">Customers</span></dt>
+                    <dd>
+                        <span *ngFor="let c of booking.customers; let last = last">
+                            <a [routerLink]="['/customer', c?.id, 'view' ]">
+                                {{c.id}} - {{c.name}} <span *ngIf="!!c.companyName">({{c.companyName}})</span><br/>
+                            </a>
+                        </span>
+                    </dd>
+                </dl>
+            </div> <!-- end row-->
 
             <button type="submit"
                     (click)="previousState()"

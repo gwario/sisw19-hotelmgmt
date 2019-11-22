@@ -1,0 +1,14 @@
+{
+  "hotelManagementApp": {
+    "simpleAdvertisement": {
+      "home": {
+        "title": "Advertisement",
+        "featureInfo": "After clicking send, the message will be send to all customers via email.",
+        "sendLabel": "Send"
+      },
+      "subject": "Subject",
+      "body": "Text",
+      "sent": "Advertisement has been sent to all customers!"
+    }
+  }
+}

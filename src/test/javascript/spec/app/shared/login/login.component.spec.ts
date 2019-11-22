@@ -114,7 +114,10 @@ describe('Component Tests', () => {
         expect(mockLoginService.loginSpy).toHaveBeenCalledWith(credentials);
         expect(mockStateStorageService.getUrlSpy).toHaveBeenCalledTimes(1);
         expect(mockStateStorageService.storeUrlSpy).not.toHaveBeenCalled();
-        expect(mockRouter.navigateSpy).not.toHaveBeenCalled();
+        // expect(mockRouter.navigateSpy).not.toHaveBeenCalled();
+        //Behavior change: Redirect to customer after login!
+        expect(mockRouter.navigateSpy).toHaveBeenCalledTimes(1);
+        expect(mockRouter.navigateSpy).toHaveBeenCalledWith(['customer']);
       })
     ));
 

@@ -35,7 +35,7 @@ entity Booking {
 	discountPercent Double required  min(0) max(100),
     price BigDecimal required min(0),
     startDate ZonedDateTime required,
-    nights Integer required min(0),
+    endDate ZonedDateTime required,
     cancellationNoticeNights Integer required min(0),
     bookingState State required
 }

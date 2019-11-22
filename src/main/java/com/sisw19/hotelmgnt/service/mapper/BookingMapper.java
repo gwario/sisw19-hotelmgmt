@@ -15,9 +15,7 @@ public interface BookingMapper extends EntityMapper<BookingDTO, Booking> {
     @Mapping(target = "invoices", ignore = true)
     @Mapping(target = "removeInvoices", ignore = true)
     @Mapping(target = "customers", ignore = true)
-    @Mapping(target = "removeCustomer", ignore = true)
     @Mapping(target = "rooms", ignore = true)
-    @Mapping(target = "removeRoom", ignore = true)
     Booking toEntity(BookingDTO bookingDTO);
 
     default Booking fromId(Long id) {

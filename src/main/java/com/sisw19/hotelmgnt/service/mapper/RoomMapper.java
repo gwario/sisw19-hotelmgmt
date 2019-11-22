@@ -14,7 +14,6 @@ public interface RoomMapper extends EntityMapper<RoomDTO, Room> {
 
     @Mapping(target = "defects", ignore = true)
     @Mapping(target = "removeDefects", ignore = true)
-    @Mapping(target = "removeBooking", ignore = true)
     Room toEntity(RoomDTO roomDTO);
 
     default Room fromId(Long id) {

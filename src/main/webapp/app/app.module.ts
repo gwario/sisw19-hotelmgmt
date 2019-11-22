@@ -14,6 +14,9 @@ import { FooterComponent } from './layouts/footer/footer.component';
 import { PageRibbonComponent } from './layouts/profiles/page-ribbon.component';
 import { ActiveMenuDirective } from './layouts/navbar/active-menu.directive';
 import { ErrorComponent } from './layouts/error/error.component';
+import { NavmenuComponent } from './layouts/navmenu/navmenu.component';
+import { HotelManagementRoomUtilizationModule } from 'app/room-utilization/room-utilization.module';
+import { HotelManagementSimpleAdvertisementModule } from './simple-advertisement/simple-advertisement.module';
 
 @NgModule({
   imports: [
@@ -23,9 +26,19 @@ import { ErrorComponent } from './layouts/error/error.component';
     HotelManagementHomeModule,
     // jhipster-needle-angular-add-module JHipster will add new module here
     HotelManagementEntityModule,
+    HotelManagementRoomUtilizationModule,
+    HotelManagementSimpleAdvertisementModule,
     HotelManagementAppRoutingModule
   ],
-  declarations: [JhiMainComponent, NavbarComponent, ErrorComponent, PageRibbonComponent, ActiveMenuDirective, FooterComponent],
+  declarations: [
+    JhiMainComponent,
+    NavbarComponent,
+    ErrorComponent,
+    PageRibbonComponent,
+    ActiveMenuDirective,
+    FooterComponent,
+    NavmenuComponent
+  ],
   bootstrap: [JhiMainComponent]
 })
 export class HotelManagementAppModule {}

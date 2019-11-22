@@ -7,12 +7,12 @@
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entities",
-        "customer": "Customer",
+        "customer": "Customers",
         "room": "Room",
-        "booking": "Booking",
+        "booking": "Bookings",
         "invoice": "Invoice",
         "hotel": "Hotel",
-        "defect": "Defect",
+        "defect": "Defects",
         "employee": "Employee",
         "vacation": "Vacation",
         "workload": "Workload",
@@ -23,7 +23,7 @@
         "settings": "Settings",
         "password": "Password",
         "sessions": "Sessions",
-        "login": "Sign in",
+        "login": "Employee sign in",
         "logout": "Sign out",
         "register": "Register"
       },
@@ -40,7 +40,18 @@
         "database": "Database",
         "jhipster-needle-menu-add-admin-element": "JHipster will add additional menu entries here (do not translate!)"
       },
-      "language": "Language"
+      "language": "Language",
+      "roomUtilization": "Room Utilization",
+      "simpleAdvertisement": "Advertisement"
+    },
+    "navmenu": {
+      "title": "Hotel Zum Goldenen Löwen",
+      "home": "Home",
+      "about": "About Us",
+      "services": "Services",
+      "portfolio": "Pictures",
+      "contact": "Contact",
+      "getting-there": "Getting There"
     },
     "form": {
       "username.label": "Username",
@@ -102,7 +113,7 @@
       "addblob": "Add blob",
       "addimage": "Add image",
       "back": "Back",
-      "cancel": "Cancel",
+      "cancel": "Abort",
       "delete": "Delete",
       "edit": "Edit",
       "open": "Open",
@@ -141,6 +152,7 @@
     "userexists": "Login name already used!",
     "emailexists": "Email is already in use!",
     "idexists": "A new {{ entityName }} cannot already have an ID",
+    "unique_field_exists": "Another {{ entityName }} with the same {{ fieldName }} already exists!",
     "idnull": "Invalid ID"
   },
   "footer": "This is your footer"

@@ -2,29 +2,35 @@
   "hotelManagementApp": {
     "booking": {
       "home": {
-        "title": "Bookings",
-        "createLabel": "Booking erstellen",
-        "createOrEditLabel": "Booking erstellen oder bearbeiten",
-        "notFound": "No Bookings found"
+        "title": "Reservierungen",
+        "createLabel": "Neue Reservierung",
+        "editLabel": "Reservierung bearbeiten: {{ id }}",
+        "notFound": "Keine Reservierungen vorhanden"
       },
-      "created": "Booking erstellt mit ID {{ param }}",
-      "updated": "Booking aktualisiert mit ID {{ param }}",
-      "deleted": "Booking gelöscht mit ID {{ param }}",
-      "delete": {
-        "question": "Soll Booking {{ id }} wirklich dauerhaft gelöscht werden?"
+      "created": "Reservierung {{ param }} angelegt",
+      "updated": "Reservierung {{ param }} aktualisiert",
+      "deleted": "Reservierung {{ param }} storniert",
+      "cancel": {
+        "action": "Stornieren",
+        "title": "Reservierung stornieren",
+        "question": "Soll Reservierung {{ id }} wirklich storniert werden?"
       },
       "detail": {
-        "title": "Booking"
+        "title": "Reservierung"
       },
-      "discountPercent": "Discount Percent",
-      "price": "Price",
-      "startDate": "Start Date",
-      "nights": "Nights",
-      "cancellationNoticeNights": "Cancellation Notice Nights",
-      "bookingState": "Booking State",
-      "invoices": "Invoices",
-      "customer": "Customer",
-      "room": "Room"
+      "id": "Res.-Nr.",
+      "discountPercent": "Rabatt",
+      "price": "Preis",
+      "startDate": "Anreise",
+      "endDate": "Abreise",
+      "stayDuration": "Aufenthalt",
+      "durationNights": "Nächte",
+      "cancellationNoticeNights": "Stornofrist",
+      "cancellationDays": "Tage",
+      "bookingState": "Status",
+      "invoices": "Rechnungen",
+      "customers": "Gäste",
+      "rooms": "Zimmer"
     }
   }
 }

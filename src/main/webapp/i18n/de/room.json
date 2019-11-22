@@ -2,30 +2,30 @@
   "hotelManagementApp": {
     "room": {
       "home": {
-        "title": "Rooms",
-        "createLabel": "Room erstellen",
-        "createOrEditLabel": "Room erstellen oder bearbeiten",
-        "notFound": "No Rooms found"
+        "title": "Zimmer",
+        "createLabel": "Zimmer anlegen",
+        "createOrEditLabel": "Zimmer anlegen oder bearbeiten",
+        "notFound": "Keine Zimmer gefunden"
       },
-      "created": "Room erstellt mit ID {{ param }}",
-      "updated": "Room aktualisiert mit ID {{ param }}",
-      "deleted": "Room gelöscht mit ID {{ param }}",
+      "created": "Zimmer erstellt mit ID {{ param }}",
+      "updated": "Zimmer aktualisiert mit ID {{ param }}",
+      "deleted": "Zimmer gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Room {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Zimmer {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Room"
+        "title": "Zimmer"
       },
-      "number": "Number",
-      "maxCapacity": "Max Capacity",
-      "priceOneAdult": "Price One Adult",
-      "priceTwoAdults": "Price Two Adults",
-      "priceThreeAdults": "Price Three Adults",
-      "priceOneAdultOneChild": "Price One Adult One Child",
-      "priceTwoAdultsOneChild": "Price Two Adults One Child",
-      "priceOneAdultTwoChildren": "Price One Adult Two Children",
-      "defects": "Defects",
-      "booking": "Booking"
+      "number": "Nummer",
+      "maxCapacity": "Max Kapazität",
+      "priceOneAdult": "Preis 1 Erwachener",
+      "priceTwoAdults": "Preis 2 Erwachene",
+      "priceThreeAdults": "Price 3 Erwachene",
+      "priceOneAdultOneChild": "Preis 1 Erwachener 1 Kind",
+      "priceTwoAdultsOneChild": "Preis 2 Erwachene 1 Kind",
+      "priceOneAdultTwoChildren": "Preis 1 Erwachener 2 Kinder",
+      "defects": "Mangel",
+      "booking": "Buchung"
     }
   }
 }

@@ -1,5 +1,8 @@
 package com.sisw19.hotelmgnt.service.dto;
+import java.time.Period;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -26,15 +29,21 @@ public class BookingDTO implements Serializable {
     private ZonedDateTime startDate;
 
     @NotNull
-    @Min(value = 0)
-    private Integer nights;
-
-    @NotNull
-    @Min(value = 0)
-    private Integer cancellationNoticeNights;
+    private ZonedDateTime endDate;
 
     @NotNull
     private State bookingState;
+
+    private Integer cancellationNoticeNights; // optional, default set by business logic
+
+
+    @NotNull
+    @Size(min = 1)
+    private List<RoomDTO> rooms = new ArrayList<>();
+
+    @NotNull
+    @Size(min = 1)
+    private List<CustomerDTO> customers = new ArrayList<>();
 
 
     public Long getId() {
@@ -69,12 +78,12 @@ public class BookingDTO implements Serializable {
         this.startDate = startDate;
     }
 
-    public Integer getNights() {
-        return nights;
+    public ZonedDateTime getEndDate() {
+        return endDate;
     }
 
-    public void setNights(Integer nights) {
-        this.nights = nights;
+    public void setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
     }
 
     public Integer getCancellationNoticeNights() {
@@ -91,6 +100,28 @@ public class BookingDTO implements Serializable {
 
     public void setBookingState(State bookingState) {
         this.bookingState = bookingState;
+    }
+
+    public Integer getDurationNights() {
+        if (this.startDate == null || this.endDate == null) return null;
+        Period period = Period.between(this.startDate.toLocalDate(), this.endDate.toLocalDate());
+        return period.getDays();
+    }
+
+    public List<RoomDTO> getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(List<RoomDTO> rooms) {
+        this.rooms = rooms;
+    }
+
+    public List<CustomerDTO> getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<CustomerDTO> customers) {
+        this.customers = customers;
     }
 
     @Override
@@ -121,9 +152,10 @@ public class BookingDTO implements Serializable {
             ", discountPercent=" + getDiscountPercent() +
             ", price=" + getPrice() +
             ", startDate='" + getStartDate() + "'" +
-            ", nights=" + getNights() +
+            ", endDate='" + getEndDate() + "'" +
             ", cancellationNoticeNights=" + getCancellationNoticeNights() +
             ", bookingState='" + getBookingState() + "'" +
             "}";
     }
+
 }
