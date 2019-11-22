@@ -14,11 +14,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.ZonedDateTime;
@@ -92,7 +96,7 @@ public class WorkloadService {
         log.debug("Employee Workload Request: {}", workloadDTO);
         Workload workload = workloadMapper.toEntity(workloadDTO);
 
-        Employee employee = employeeRepository.getOne(workload.getEmployee().getId());
+        Employee employee = employeeRepository.getOne(workloadDTO.getEmployeeId());
         workload.setEmployee(employee);
 
         User user = this.getCurrentUser();

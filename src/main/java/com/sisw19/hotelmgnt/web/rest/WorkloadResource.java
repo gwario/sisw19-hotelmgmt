@@ -3,20 +3,26 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.service.WorkloadService;
 import com.sisw19.hotelmgnt.service.dto.WorkloadDTO;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
+import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
 import io.github.jhipster.web.util.HeaderUtil;
 import io.github.jhipster.web.util.PaginationUtil;
 import io.github.jhipster.web.util.ResponseUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.actuate.trace.http.HttpTrace;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -61,6 +67,11 @@ public class WorkloadResource {
             .body(result);
     }
 
+    @ExceptionHandler
+    void handleValidationException(ValidationException e, HttpServletResponse response) throws IOException {
+        response.sendError(HttpStatus.BAD_REQUEST.value());
+    }
+
     /**
      * {@code POST  /workloads} : Request workload as an employee.
      *
@@ -74,7 +85,12 @@ public class WorkloadResource {
         if (workloadDTO.getId() != null) {
             throw new BadRequestAlertException("A new workload cannot already have an ID", ENTITY_NAME, "idexists");
         }
-        WorkloadDTO result = workloadService.requestWorkload(workloadDTO);
+        WorkloadDTO result = null;
+//        try {
+        result = workloadService.requestWorkload(workloadDTO);
+//        }catch (ValidationException e){
+//            handleValidationException(e, );
+//        }
         return ResponseEntity.created(new URI("/api/workloads/" + result.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, result.getId().toString()))
             .body(result);

@@ -7,7 +7,7 @@ import java.net.URI;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ValidationException extends AbstractThrowableProblem {
+public class ValidationException extends BadRequestAlertException {
 
     private static final long serialVersionUID = 1L;
 
@@ -16,13 +16,9 @@ public class ValidationException extends AbstractThrowableProblem {
     private final String errorKey;
 
     public ValidationException(String defaultMessage, String entityName, String errorKey) {
-        this(ErrorConstants.DEFAULT_TYPE, defaultMessage, entityName, errorKey);
-    }
-
-    public ValidationException(URI type, String defaultMessage, String entityName, String errorKey) {
-        super(type, defaultMessage, Status.BAD_REQUEST, null, null, null, getAlertParameters(entityName, errorKey));
-        this.entityName = entityName;
+        super(URI.create(errorKey), defaultMessage, entityName, errorKey);
         this.errorKey = errorKey;
+        this.entityName = entityName;
     }
 
     public String getEntityName() {

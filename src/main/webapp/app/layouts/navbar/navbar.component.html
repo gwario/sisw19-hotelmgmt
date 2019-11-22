@@ -27,17 +27,20 @@
                 </a>
             </li>
 
-            <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <li *ngSwitchCase="true" class="nav-item" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
                 <a class="nav-link" routerLink="employee">
                     <span jhiTranslate="global.menu.entities.employee">Employee</span>
                 </a>
             </li>
-            <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <li *ngSwitchCase="true" class="nav-item" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
                 <a class="nav-link" routerLink="vacation">
                     <span jhiTranslate="global.menu.entities.vacation">Vacation</span>
                 </a>
             </li>
-            <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <li *ngSwitchCase="true" class="nav-item" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
                 <a class="nav-link" routerLink="workload">
                     <span jhiTranslate="global.menu.entities.workload">Workload</span>
                 </a>
