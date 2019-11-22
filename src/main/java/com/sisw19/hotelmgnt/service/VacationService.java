@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,6 +24,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -165,8 +167,13 @@ public class VacationService {
     @Transactional(readOnly = true)
     public Page<VacationDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Vacations");
-        if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN))
-            return vacationRepository.findAllByBossOrMine(getCurrentUser().getId(), pageable).map(vacationMapper::toDto);
+        if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
+            User user = getCurrentUser();
+            if (user == null){
+                return new PageImpl<VacationDTO>(new ArrayList<>());
+            }
+            return vacationRepository.findAllByBossOrMine(user.getId(), pageable).map(vacationMapper::toDto);
+        }
         return vacationRepository.findAll(pageable)
             .map(vacationMapper::toDto);
     }
@@ -212,6 +219,9 @@ public class VacationService {
 
     private User getCurrentUser(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication == null){
+            return null;
+        }
         User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
 
         if (user == null) {

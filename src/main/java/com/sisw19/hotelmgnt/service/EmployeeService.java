@@ -7,18 +7,21 @@ import com.sisw19.hotelmgnt.repository.UserRepository;
 import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.EmployeeDTO;
+import com.sisw19.hotelmgnt.service.dto.VacationDTO;
 import com.sisw19.hotelmgnt.service.mapper.EmployeeMapper;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -65,7 +68,11 @@ public class EmployeeService {
         log.debug("Request to get all Employees");
         if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
             log.debug("Not an admin. Will get only his subworkers");
-            return employeeRepository.findAllByBoss(getCurrentUser().getId(), pageable).map(employeeMapper::toDto);
+            User user = getCurrentUser();
+            if (user == null){
+                return new PageImpl<EmployeeDTO>(new ArrayList<>());
+            }
+            return employeeRepository.findAllByBoss(user.getId(), pageable).map(employeeMapper::toDto);
         }
         log.debug("An admin will get all workders");
         return employeeRepository.findAll(pageable)
@@ -75,6 +82,9 @@ public class EmployeeService {
 
     private User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication == null){
+            return null;
+        }
         User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
 
         if (user == null) {
