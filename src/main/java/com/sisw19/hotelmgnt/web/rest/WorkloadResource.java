@@ -3,7 +3,7 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.service.WorkloadService;
 import com.sisw19.hotelmgnt.service.dto.WorkloadDTO;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
-import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import io.github.jhipster.web.util.HeaderUtil;
 import io.github.jhipster.web.util.PaginationUtil;
 import io.github.jhipster.web.util.ResponseUtil;

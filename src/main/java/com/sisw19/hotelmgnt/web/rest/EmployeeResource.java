@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.service.EmployeeService;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.EmployeeDTO;
 
@@ -18,7 +19,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -45,6 +48,11 @@ public class EmployeeResource {
         this.employeeService = employeeService;
     }
 
+    @ExceptionHandler
+    void handleValidationException(ValidationException e, HttpServletResponse response) throws IOException {
+        response.sendError(HttpStatus.BAD_REQUEST.value());
+    }
+
     /**
      * {@code POST  /employees} : Create a new employee.
      *
@@ -52,6 +60,7 @@ public class EmployeeResource {
      * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new employeeDTO, or with status {@code 400 (Bad Request)} if the employee has already an ID.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
+
     @PostMapping("/employees")
     public ResponseEntity<EmployeeDTO> createEmployee(@Valid @RequestBody EmployeeDTO employeeDTO) throws URISyntaxException {
         log.debug("REST request to save Employee : {}", employeeDTO);

@@ -11,7 +11,7 @@ import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.VacationDTO;
 import com.sisw19.hotelmgnt.service.mapper.VacationMapper;
-import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,8 +23,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
-import java.time.chrono.ChronoZonedDateTime;
-import java.util.Date;
 import java.util.Optional;
 
 /**

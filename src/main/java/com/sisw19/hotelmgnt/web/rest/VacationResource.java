@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.service.VacationService;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.VacationDTO;
 
@@ -18,7 +19,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -43,6 +46,11 @@ public class VacationResource {
 
     public VacationResource(VacationService vacationService) {
         this.vacationService = vacationService;
+    }
+
+    @ExceptionHandler
+    void handleValidationException(ValidationException e, HttpServletResponse response) throws IOException {
+        response.sendError(HttpStatus.BAD_REQUEST.value());
     }
 
     /**

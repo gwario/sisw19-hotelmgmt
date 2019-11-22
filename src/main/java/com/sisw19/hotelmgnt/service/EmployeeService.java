@@ -8,7 +8,7 @@ import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.EmployeeDTO;
 import com.sisw19.hotelmgnt.service.mapper.EmployeeMapper;
-import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

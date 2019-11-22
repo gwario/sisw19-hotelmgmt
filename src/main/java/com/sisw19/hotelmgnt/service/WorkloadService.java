@@ -10,7 +10,7 @@ import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.WorkloadDTO;
 import com.sisw19.hotelmgnt.service.mapper.WorkloadMapper;
-import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import org.hibernate.jdbc.Work;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
