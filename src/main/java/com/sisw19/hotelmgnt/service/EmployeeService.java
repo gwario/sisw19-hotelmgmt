@@ -1,14 +1,21 @@
 package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Employee;
+import com.sisw19.hotelmgnt.domain.User;
 import com.sisw19.hotelmgnt.repository.EmployeeRepository;
+import com.sisw19.hotelmgnt.repository.UserRepository;
+import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
+import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.EmployeeDTO;
 import com.sisw19.hotelmgnt.service.mapper.EmployeeMapper;
+import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,10 +33,12 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
     private final EmployeeMapper employeeMapper;
+    private final UserRepository userRepository;
 
-    public EmployeeService(EmployeeRepository employeeRepository, EmployeeMapper employeeMapper) {
+    public EmployeeService(EmployeeRepository employeeRepository, EmployeeMapper employeeMapper, UserRepository userRepository) {
         this.employeeRepository = employeeRepository;
         this.employeeMapper = employeeMapper;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -54,10 +63,25 @@ public class EmployeeService {
     @Transactional(readOnly = true)
     public Page<EmployeeDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Employees");
+        if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
+            log.debug("Not an admin. Will get only his subworkers");
+            return employeeRepository.findAllByBoss(getCurrentUser().getId(), pageable).map(employeeMapper::toDto);
+        }
+        log.debug("An admin will get all workders");
         return employeeRepository.findAll(pageable)
             .map(employeeMapper::toDto);
     }
 
+
+    private User getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
+
+        if (user == null) {
+            throw new ValidationException("Cannot find the user for current request", "workload", "no_user");
+        }
+        return user;
+    }
 
     /**
      * Get one employee by id.

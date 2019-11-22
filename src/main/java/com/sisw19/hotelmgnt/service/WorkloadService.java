@@ -6,6 +6,8 @@ import com.sisw19.hotelmgnt.domain.Workload;
 import com.sisw19.hotelmgnt.repository.EmployeeRepository;
 import com.sisw19.hotelmgnt.repository.UserRepository;
 import com.sisw19.hotelmgnt.repository.WorkloadRepository;
+import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
+import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.WorkloadDTO;
 import com.sisw19.hotelmgnt.service.mapper.WorkloadMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
@@ -75,8 +77,7 @@ public class WorkloadService {
     private boolean isValidBoss(User user, Workload workload){
         log.debug(workload.getEmployee().toString());
         if (workload.getEmployee().getBoss() != null) {
-            log.debug(workload.getEmployee().getBoss().getUser().getId().toString());
-            log.debug(user.getId().toString());
+
             if (workload.getEmployee().getBoss().getUser().getId() == user.getId()) {
                 return true;
             } else {
@@ -153,6 +154,8 @@ public class WorkloadService {
     @Transactional(readOnly = true)
     public Page<WorkloadDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Workloads");
+        if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN))
+            return workloadRepository.findAllByBoss(getCurrentUser().getId(), pageable).map(workloadMapper::toDto);
         return workloadRepository.findAll(pageable)
             .map(workloadMapper::toDto);
     }

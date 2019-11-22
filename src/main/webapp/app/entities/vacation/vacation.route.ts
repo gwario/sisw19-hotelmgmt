@@ -65,7 +65,7 @@ export const vacationRoute: Routes = [
       vacation: VacationResolve
     },
     data: {
-      authorities: ['ROLE_USER'],
+      authorities: ['ROLE:ADMIN'],
       pageTitle: 'hotelManagementApp.vacation.home.title'
     },
     canActivate: [UserRouteAccessService]
@@ -77,7 +77,7 @@ export const vacationRoute: Routes = [
       vacation: VacationResolve
     },
     data: {
-      authorities: ['ROLE_USER'],
+      authorities: ['ROLE_ADMIN'],
       pageTitle: 'hotelManagementApp.vacation.home.title'
     },
     canActivate: [UserRouteAccessService]
@@ -101,7 +101,7 @@ export const vacationRoute: Routes = [
       vacation: VacationResolve
     },
     data: {
-      authorities: ['ROLE_USER'],
+      authorities: ['ROLE_ADMIN'],
       pageTitle: 'hotelManagementApp.vacation.home.title'
     },
     canActivate: [UserRouteAccessService]

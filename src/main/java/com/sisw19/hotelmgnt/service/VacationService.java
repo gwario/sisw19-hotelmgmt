@@ -7,6 +7,8 @@ import com.sisw19.hotelmgnt.domain.enumeration.VacationStatus;
 import com.sisw19.hotelmgnt.repository.EmployeeRepository;
 import com.sisw19.hotelmgnt.repository.UserRepository;
 import com.sisw19.hotelmgnt.repository.VacationRepository;
+import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
+import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.VacationDTO;
 import com.sisw19.hotelmgnt.service.mapper.VacationMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
@@ -165,6 +167,8 @@ public class VacationService {
     @Transactional(readOnly = true)
     public Page<VacationDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Vacations");
+        if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN))
+            return vacationRepository.findAllByBossOrMine(getCurrentUser().getId(), pageable).map(vacationMapper::toDto);
         return vacationRepository.findAll(pageable)
             .map(vacationMapper::toDto);
     }
@@ -180,8 +184,7 @@ public class VacationService {
         log.debug("Request to get all Vacations by Boss");
         User user = this.getCurrentUser();
         log.debug("user id {}", user.getId());
-
-        return vacationRepository.findAllByBoss(user.getId(), VacationStatus.REQUESTED,  pageable)
+        return vacationRepository.findAllByBossAndStatus(user.getId(), VacationStatus.REQUESTED, pageable)
             .map(vacationMapper::toDto);
     }
 

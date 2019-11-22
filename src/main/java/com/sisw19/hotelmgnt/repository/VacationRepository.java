@@ -21,6 +21,10 @@ public interface VacationRepository extends JpaRepository<Vacation, Long> {
 
 
     @Query("select vacation from Vacation vacation where vacation.employee.boss.user.id =:user_id and vacation.status =:status")
-    Page<Vacation> findAllByBoss(@Param("user_id") Long user_id, @Param("status") VacationStatus state, Pageable pageRequest);
+    Page<Vacation> findAllByBossAndStatus(@Param("user_id") Long user_id, @Param("status") VacationStatus state, Pageable pageRequest);
+
+
+    @Query("select vacation from Vacation vacation where vacation.employee.boss.user.id =:user_id or vacation.employee.user.id = :user_id")
+    Page<Vacation> findAllByBossOrMine(@Param("user_id") Long user_id, Pageable pageRequest);
 
 }

@@ -60,7 +60,11 @@ public class HotelService {
 
 
     /**
-     * Get one hotel by id.
+     * Get one hotel <<<<<<< HEAD
+     #Mon Nov 18 22:03:21 CET 2019
+     =======
+     #Sun Nov 17 16:45:41 CET 2019
+     >>>>>>> masterby id.
      *
      * @param id the id of the entity.
      * @return the entity.
