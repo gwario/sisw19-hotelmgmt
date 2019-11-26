@@ -28,7 +28,8 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     @Query("select room from Room room left join fetch room.bookings where room.id =:id")
     Optional<Room> findOneWithEagerRelationships(@Param("id") Long id);
 
-    List<Room> findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqualAndBookings_BookingStateEquals(Integer minCapacity, ZonedDateTime from, ZonedDateTime to, State bookingState);
+    @Query("select distinct room from Room room left join fetch room.bookings booking where room.maxCapacity >= :minCapacity and booking.bookingState = :bookingState and ((booking.startDate >= :fromDate and booking.startDate <= :toDate) or (booking.startDate <= :fromDate and booking.endDate >= :fromDate) or (booking.startDate >= :fromDate and booking.endDate <= :toDate))")
+    List<Room> findAllOccupiedRoomsInRangeWithState(@Param("minCapacity") Integer minCapacity, @Param("fromDate") ZonedDateTime fromDate, @Param("toDate") ZonedDateTime toDate, @Param("bookingState") State bookingState);
 
     List<Room> findAllByMaxCapacityGreaterThanEqual(Integer minCapacity);
 

@@ -101,7 +101,7 @@ public class RoomService {
     private List<Room> getAllRoomsBetweenFromToAndMinCapacityAndBookingStateActive(Date from, Date to, Integer minCapacity) {
         ZonedDateTime zonedFrom = ZonedDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault());
         ZonedDateTime zonedTo = ZonedDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault());
-        return roomRepository.findAllByMaxCapacityGreaterThanEqualAndBookings_StartDateGreaterThanEqualAndBookings_EndDateLessThanEqualAndBookings_BookingStateEquals(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
+        return roomRepository.findAllOccupiedRoomsInRangeWithState(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
     }
 
 
