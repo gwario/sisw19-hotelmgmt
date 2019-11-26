@@ -13,14 +13,14 @@ const LAYOUT_ROUTES = [navmenuRoute, navbarRoute, ...errorRoute];
   imports: [
     RouterModule.forRoot(
       [
-        {
+        /* {
           path: 'admin',
           data: {
             authorities: ['ROLE_ADMIN']
           },
           canActivate: [UserRouteAccessService],
           loadChildren: () => import('./admin/admin-routing.module').then(m => m.AdminRoutingModule)
-        },
+        }, */
         {
           path: 'account',
           loadChildren: () => import('./account/account.module').then(m => m.HotelManagementAccountModule)
