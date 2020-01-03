@@ -78,8 +78,12 @@
             <column name="end_date" type="datetime"/>
             <column name="cancellation_notice_nights" type="numeric"/>
             <column name="booking_state" type="string"/>
+            <column name="customer_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->
         </loadData>
+    </changeSet>
+
+    <changeSet id="20200103195421-1-data" author="jhipster" context="faker">
         <loadData
             file="config/liquibase/fake-data/booking-rooms.csv"
             separator=";"

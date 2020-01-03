@@ -72,8 +72,8 @@ public class BookingService {
     }
 
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
-        Customer customer = customerRepository.findById(bookingDTO.getCustomerId())
-            .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomerId()));
+        Customer customer = customerRepository.findById(bookingDTO.getCustomer().getId())
+            .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomer().getId()));
         List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
 
         booking.setCustomer(customer);
