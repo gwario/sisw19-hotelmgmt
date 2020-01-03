@@ -147,7 +147,7 @@
 
                     <div class="form-group col-md-6">
                         <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
-                        <select class="form-control" id="field_rooms" name="rooms" formControlName="rooms">
+                        <select class="form-control" id="field_rooms" multiple name="rooms" formControlName="rooms">
                             <option [ngValue]="getSelected(editForm.get('rooms').value, roomOption)" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
                                 {{roomOption.number}}
                             </option>

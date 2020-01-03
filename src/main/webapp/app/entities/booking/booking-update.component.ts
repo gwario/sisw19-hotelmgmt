@@ -81,7 +81,7 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: booking.cancellationNoticeNights,
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
-      customer: new Customer(booking.customer.id),
+      customer: booking.customer.id,
       rooms: booking.rooms
     });
   }
