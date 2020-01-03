@@ -38,6 +38,7 @@ export class BookingUpdateComponent implements OnInit {
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
     customer: [],
+    customerId: [],
     rooms: []
   });
 
@@ -81,7 +82,8 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: booking.cancellationNoticeNights,
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
-      customer: booking.customer.id,
+      customer: booking.customer,
+      customerId: booking.customer.id,
       rooms: booking.rooms
     });
   }
@@ -111,7 +113,7 @@ export class BookingUpdateComponent implements OnInit {
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       cancellationNoticeNights: this.editForm.get(['cancellationNoticeNights']).value,
       bookingState: this.editForm.get(['bookingState']).value,
-      customer: this.editForm.get(['customer']).value,
+      customer: { id: this.editForm.get(['customerId']).value },
       rooms: this.editForm.get(['rooms']).value
     };
   }

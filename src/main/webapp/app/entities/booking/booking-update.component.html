@@ -138,7 +138,7 @@
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <label jhiTranslate="hotelManagementApp.booking.customer" for="field_customer">Customer</label>
-                        <select class="form-control" id="field_customer" name="customer" formControlName="customer">
+                        <select class="form-control" id="field_customer" name="customer" formControlName="customerId">
                             <option [ngValue]="customerOption.id"  *ngFor="let customerOption of customers; trackBy: trackCustomerById">
                                 {{customerOption.id}} - {{customerOption.name}} <span *ngIf="!!customerOption.companyName">({{customerOption.companyName}})</span>
                             </option>
