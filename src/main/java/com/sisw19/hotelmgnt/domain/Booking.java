@@ -1,5 +1,4 @@
 package com.sisw19.hotelmgnt.domain;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
 import javax.persistence.*;
@@ -60,7 +59,7 @@ public class Booking implements Serializable {
     private Set<Invoice> invoices = new HashSet<>();
 
     @ManyToOne
-    @JsonIgnoreProperties("bookings")
+//    @JsonIgnoreProperties("bookings")
     private Customer customer;
 
     @ManyToMany

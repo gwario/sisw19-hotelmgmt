@@ -47,7 +47,7 @@
                     <dt><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span></dt>
                     <dd>
                         <span *ngIf="booking.customer">
-                            <a [routerLink]="['/customer', booking.customer.id, 'view']">{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!c.companyName">({{booking.customer.companyName}})</span></a>
+                            <a [routerLink]="['/customer', booking.customer.id, 'view']">{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!booking.customer.companyName">({{booking.customer.companyName}})</span></a>
                         </span>
                     </dd>
                 </dl>

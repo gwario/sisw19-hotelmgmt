@@ -11,7 +11,7 @@ import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 import { JhiAlertService } from 'ng-jhipster';
 import { IBooking, Booking } from 'app/shared/model/booking.model';
 import { BookingService } from './booking.service';
-import { ICustomer } from 'app/shared/model/customer.model';
+import { Customer, ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
 import { IRoom } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
@@ -81,7 +81,7 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: booking.cancellationNoticeNights,
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
-      customer: booking.customer.id,
+      customer: new Customer(booking.customer.id),
       rooms: booking.rooms
     });
   }
