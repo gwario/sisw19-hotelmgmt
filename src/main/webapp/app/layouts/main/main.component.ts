@@ -1,15 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRouteSnapshot, NavigationEnd, NavigationError } from '@angular/router';
+import { Router, ActivatedRouteSnapshot, NavigationEnd, NavigationError, ActivatedRoute } from '@angular/router';
 
 import { JhiLanguageHelper } from 'app/core/language/language.helper';
 import { AccountService } from 'app/core/auth/account.service';
+import { InvoicePrintComponent } from 'app/entities/invoice/invoice-print/invoice-print.component';
 
 @Component({
   selector: 'jhi-main',
   templateUrl: './main.component.html'
 })
 export class JhiMainComponent implements OnInit {
-  constructor(private jhiLanguageHelper: JhiLanguageHelper, private router: Router, private accountService: AccountService) {}
+  private isPrintView = false;
+
+  constructor(
+    private jhiLanguageHelper: JhiLanguageHelper,
+    private router: Router,
+    private accountService: AccountService,
+    private route: ActivatedRoute
+  ) {}
 
   private getPageTitle(routeSnapshot: ActivatedRouteSnapshot) {
     let title: string = routeSnapshot.data && routeSnapshot.data['pageTitle'] ? routeSnapshot.data['pageTitle'] : 'hotelManagementApp';
@@ -28,6 +36,10 @@ export class JhiMainComponent implements OnInit {
         this.router.navigate(['/404']);
       }
     });
+  }
+
+  isInPrintView(): boolean {
+    return InvoicePrintComponent.inPrint;
   }
 
   isAuthenticated() {

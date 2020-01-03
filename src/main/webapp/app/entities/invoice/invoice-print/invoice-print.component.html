@@ -1,0 +1,55 @@
+<div class="page">
+    <div class="page-content">
+        <div class="header">
+            <div class="customer">
+                <div>Herr Max Mustermann</div>
+                <div>Musterstraße 1/2/3</div>
+                <div>1110 Wien</div>
+                <div>Österreich</div>
+            </div>
+            <div class="hotel">
+                <img class="logo" src="../../../../content/images/Logo.png">
+                <div>Hotel zum Goldenen Löwen</div>
+                <div>Hotelstraße 12, 1010 Wien</div>
+            </div>
+        </div>
+        <div class="body">
+            <div class="text-right">10.10.2020</div>
+            <div class="bold">Rechnung #1</div>
+            <div>Sehr geehrter Herr Mustermann,</div>
+            <div>vielen Dank für Ihren Aufenthalt im Hotel Zum Goldenen Löwen. Wir hoffen, Sie haben den Aufenthalt
+                genossen und würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped" aria-describedby="page-heading">
+                    <thead>
+                    <tr>
+                        <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span>
+                        </th>
+                        <th scope="col"><span
+                            jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span></th>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.booking">Booking</span></th>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></th>
+                        <th scope="col"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let room of rooms">
+                        <td>{{room}}</td>
+                        <td>13.11.2019</td>
+                        <td>13.11.2019</td>
+                        <td>4</td>
+                        <td>110€</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div>Mit freundlichen Grüßen</div>
+            <div>Das Hotel zum Goldenen Löwen Team</div>
+        </div>
+    </div>
+</div>
