@@ -137,27 +137,19 @@
 
                 <div class="form-row">
                     <div class="form-group col-md-6">
-                        <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
-                        <select class="form-control" id="field_rooms" name="rooms" formControlName="roomId">
-                            <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
-                                {{roomOption.number}}
+                        <label jhiTranslate="hotelManagementApp.booking.customer" for="field_customer">Customer</label>
+                        <select class="form-control" id="field_customer" name="customer" formControlName="customer">
+                            <option [ngValue]="customerOption.id"  *ngFor="let customerOption of customers; trackBy: trackCustomerById">
+                                {{customerOption.id}} - {{customerOption.name}} <span *ngIf="!!customerOption.companyName">({{customerOption.companyName}})</span>
                             </option>
                         </select>
                     </div>
-                    <!-- multiple rooms: -->
-                    <!--div class="form-group col-md-6">
+
+                    <div class="form-group col-md-6">
                         <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
                         <select class="form-control" id="field_rooms" name="rooms" formControlName="rooms">
                             <option [ngValue]="getSelected(editForm.get('rooms').value, roomOption)" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
                                 {{roomOption.number}}
-                            </option>
-                        </select>
-                    </div-->
-                    <div class="form-group col-md-6">
-                        <label jhiTranslate="hotelManagementApp.booking.customers" for="field_customers">Customers</label>
-                        <select class="form-control" id="field_customers" multiple name="customers" formControlName="customers">
-                            <option [ngValue]="getSelected(editForm.get('customers').value, c)"  *ngFor="let c of customers; trackBy: trackCustomerById">
-                                {{c.id}} - {{c.name}} <span *ngIf="!!c.companyName">({{c.companyName}})</span>
                             </option>
                         </select>
                     </div>

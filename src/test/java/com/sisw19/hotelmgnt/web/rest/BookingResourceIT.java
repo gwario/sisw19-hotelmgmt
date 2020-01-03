@@ -2,8 +2,7 @@ package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Booking;
-import com.sisw19.hotelmgnt.domain.Customer;
-import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.BookingService;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
@@ -11,14 +10,13 @@ import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
-
-import java.util.Arrays;
-import java.util.Collections;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
@@ -30,19 +28,21 @@ import org.springframework.validation.Validator;
 import javax.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.ZoneOffset;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
-import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
+import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
-import com.sisw19.hotelmgnt.domain.enumeration.State;
 /**
  * Integration tests for the {@link BookingResource} REST controller.
  */
@@ -70,8 +70,14 @@ public class BookingResourceIT {
     @Autowired
     private BookingRepository bookingRepository;
 
+    @Mock
+    private BookingRepository bookingRepositoryMock;
+
     @Autowired
     private BookingMapper bookingMapper;
+
+    @Mock
+    private BookingService bookingServiceMock;
 
     @Autowired
     private BookingService bookingService;
@@ -198,9 +204,7 @@ public class BookingResourceIT {
 
         CustomerDTO customer1 = new CustomerDTO();
         customer1.setId(existingCustomer.getId());
-        CustomerDTO customer2 = new CustomerDTO();
-        customer2.setId(999L);
-        bookingDTO.setCustomers(Arrays.asList(customer1, customer2));
+        bookingDTO.setCustomerId(customer1.getId());
 
         RoomDTO roomDTO = new RoomDTO();
         roomDTO.setId(existingRoom.getId());
@@ -365,7 +369,40 @@ public class BookingResourceIT {
             .andExpect(jsonPath("$.[*].cancellationNoticeNights").value(hasItem(DEFAULT_CANCELLATION_NOTICE_NIGHTS)))
             .andExpect(jsonPath("$.[*].bookingState").value(hasItem(DEFAULT_BOOKING_STATE.toString())));
     }
-    
+
+    @SuppressWarnings({"unchecked"})
+    public void getAllBookingsWithEagerRelationshipsIsEnabled() throws Exception {
+        BookingResource bookingResource = new BookingResource(bookingServiceMock);
+        when(bookingServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+
+        MockMvc restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
+            .setCustomArgumentResolvers(pageableArgumentResolver)
+            .setControllerAdvice(exceptionTranslator)
+            .setConversionService(createFormattingConversionService())
+            .setMessageConverters(jacksonMessageConverter).build();
+
+        restBookingMockMvc.perform(get("/api/bookings?eagerload=true"))
+        .andExpect(status().isOk());
+
+        verify(bookingServiceMock, times(1)).findAllWithEagerRelationships(any());
+    }
+
+    @SuppressWarnings({"unchecked"})
+    public void getAllBookingsWithEagerRelationshipsIsNotEnabled() throws Exception {
+        BookingResource bookingResource = new BookingResource(bookingServiceMock);
+            when(bookingServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+            MockMvc restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
+            .setCustomArgumentResolvers(pageableArgumentResolver)
+            .setControllerAdvice(exceptionTranslator)
+            .setConversionService(createFormattingConversionService())
+            .setMessageConverters(jacksonMessageConverter).build();
+
+        restBookingMockMvc.perform(get("/api/bookings?eagerload=true"))
+        .andExpect(status().isOk());
+
+            verify(bookingServiceMock, times(1)).findAllWithEagerRelationships(any());
+    }
+
     @Test
     @Transactional
     public void getBooking() throws Exception {
@@ -416,7 +453,7 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = new CustomerDTO();
         customerDTO.setId(existingCustomer.getId());
-        bookingDTO.setCustomers(Collections.singletonList(customerDTO));
+        bookingDTO.setCustomerId(customerDTO.getId());
         RoomDTO roomDTO = new RoomDTO();
         roomDTO.setId(existingRoom.getId());
         bookingDTO.setRooms(Collections.singletonList(roomDTO));
@@ -438,10 +475,10 @@ public class BookingResourceIT {
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(UPDATED_CANCELLATION_NOTICE_NIGHTS);
         assertThat(testBooking.getBookingState()).isEqualTo(UPDATED_BOOKING_STATE);
 
-        assertThat(testBooking.getCustomers().size()).isEqualTo(1);
-        assertThat(testBooking.getCustomers().get(0).getId()).isEqualTo(existingCustomer.getId());
+        assertThat(testBooking.getCustomer()).isNotNull();
+        assertThat(testBooking.getCustomer().getId()).isEqualTo(existingCustomer.getId());
         assertThat(testBooking.getRooms().size()).isEqualTo(1);
-        assertThat(testBooking.getRooms().get(0).getId()).isEqualTo(existingRoom.getId());
+        assertThat(testBooking.getRooms().contains(existingRoom)).isTrue();
     }
 
     @Test

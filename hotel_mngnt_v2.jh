@@ -103,8 +103,11 @@ enum VacationStatus {
 }
 
 relationship ManyToMany {
-	Customer to Booking{customer},
-    Room to Booking{room}
+    Booking{rooms} to Room
+}
+
+relationship ManyToOne {
+    Booking{customer} to Customer
 }
 
 

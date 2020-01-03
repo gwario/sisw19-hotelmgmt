@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 import { SERVER_API_URL } from 'app/app.constants';
 import { createRequestOption } from 'app/shared/util/request-util';
 import { IRoom } from 'app/shared/model/room.model';
-import { Moment } from 'moment';
 import { IRoomBooked } from 'app/shared/model/room-booked.model';
 
 type EntityResponseType = HttpResponse<IRoom>;

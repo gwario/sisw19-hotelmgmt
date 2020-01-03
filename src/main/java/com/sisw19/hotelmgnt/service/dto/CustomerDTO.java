@@ -1,11 +1,13 @@
 package com.sisw19.hotelmgnt.service.dto;
-import java.time.LocalDate;
-import javax.validation.constraints.*;
-import java.io.Serializable;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Objects;
 import com.sisw19.hotelmgnt.domain.enumeration.Gender;
+
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.Objects;
 
 /**
  * A DTO for the {@link com.sisw19.hotelmgnt.domain.Customer} entity.
@@ -49,7 +51,6 @@ public class CustomerDTO implements Serializable {
 
 
     private Long userId;
-
 
     public Long getId() {
         return id;

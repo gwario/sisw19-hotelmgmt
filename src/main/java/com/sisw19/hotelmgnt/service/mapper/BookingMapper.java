@@ -8,14 +8,16 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Booking} and its DTO {@link BookingDTO}.
  */
-@Mapper(componentModel = "spring", uses = {})
+@Mapper(componentModel = "spring", uses = {CustomerMapper.class, RoomMapper.class})
 public interface BookingMapper extends EntityMapper<BookingDTO, Booking> {
 
+    @Mapping(source = "customer.id", target = "customer")
+    BookingDTO toDto(Booking booking);
 
     @Mapping(target = "invoices", ignore = true)
     @Mapping(target = "removeInvoices", ignore = true)
-    @Mapping(target = "customers", ignore = true)
-    @Mapping(target = "rooms", ignore = true)
+    @Mapping(source = "customer.id", target = "customer")
+    @Mapping(target = "removeRoom", ignore = true)
     Booking toEntity(BookingDTO bookingDTO);
 
     default Booking fromId(Long id) {

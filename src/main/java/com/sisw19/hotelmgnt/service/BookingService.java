@@ -8,24 +8,20 @@ import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 import org.springframework.validation.annotation.Validated;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Booking}.
@@ -56,15 +52,16 @@ public class BookingService {
     /**
      * Save a booking.
      *
-     * @param dto the entity to save.
+     * @param bookingDTO the entity to save.
      * @return the persisted entity.
      */
-    public BookingDTO save(@Valid BookingDTO dto) {
-        log.debug("Request to save Booking : {}", dto);
-        Booking booking = bookingMapper.toEntity(dto);
+    public BookingDTO save(BookingDTO bookingDTO) {
+        log.debug("Request to save Booking : {}", bookingDTO);
+        Booking booking = bookingMapper.toEntity(bookingDTO);
 
-        fetchRelations(booking, dto);
-        validate(booking, dto);
+
+        fetchRelations(booking, bookingDTO);
+        validate(booking, bookingDTO);
 
         // TODO check room to be free during period
 
@@ -75,17 +72,15 @@ public class BookingService {
     }
 
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
-        List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
+        Customer customer = customerRepository.findById(bookingDTO.getCustomerId())
+            .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomerId()));
         List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
 
-        booking.setCustomers(customers);
-        booking.setRooms(rooms);
+        booking.setCustomer(customer);
+        rooms.stream().forEach(room -> booking.addRoom(room));
     }
 
     private void validate(Booking booking, BookingDTO bookingDTO) {
-        if (bookingDTO.getCustomers().size() != booking.getCustomers().size()) {
-            throw new NoSuchElementException("Invalid Customer");
-        }
         if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
             throw new NoSuchElementException("Invalid Room");
         }
@@ -94,8 +89,6 @@ public class BookingService {
         // TODO validate not exceeding room's max guest number
         // TODO validate endDate after startDate
     }
-
-
 
     /**
      * Get all the bookings.
@@ -110,6 +103,15 @@ public class BookingService {
             .map(bookingMapper::toDto);
     }
 
+    /**
+     * Get all the bookings with eager load of many-to-many relationships.
+     *
+     * @return the list of entities.
+     */
+    public Page<BookingDTO> findAllWithEagerRelationships(Pageable pageable) {
+        return bookingRepository.findAllWithEagerRelationships(pageable).map(bookingMapper::toDto);
+    }
+
 
     /**
      * Get one booking by id.
@@ -120,7 +122,7 @@ public class BookingService {
     @Transactional(readOnly = true)
     public Optional<BookingDTO> findOne(Long id) {
         log.debug("Request to get Booking : {}", id);
-        return bookingRepository.findById(id)
+        return bookingRepository.findOneWithEagerRelationships(id)
             .map(bookingMapper::toDto);
     }
 

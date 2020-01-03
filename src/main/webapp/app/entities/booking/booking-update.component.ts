@@ -37,9 +37,8 @@ export class BookingUpdateComponent implements OnInit {
     durationNights: [null],
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
-    customers: [],
-    rooms: [],
-    roomId: []
+    customer: [],
+    rooms: []
   });
 
   constructor(
@@ -82,9 +81,8 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: booking.cancellationNoticeNights,
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
-      customers: booking.customers,
-      rooms: booking.rooms,
-      roomId: booking.rooms[0].id
+      customer: booking.customer.id,
+      rooms: booking.rooms
     });
   }
 
@@ -95,7 +93,7 @@ export class BookingUpdateComponent implements OnInit {
   save() {
     this.isSaving = true;
     const booking = this.createFromForm();
-    if (booking.id) {
+    if (booking.id !== undefined) {
       this.subscribeToSaveResponse(this.bookingService.update(booking));
     } else {
       this.subscribeToSaveResponse(this.bookingService.create(booking));
@@ -113,8 +111,8 @@ export class BookingUpdateComponent implements OnInit {
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       cancellationNoticeNights: this.editForm.get(['cancellationNoticeNights']).value,
       bookingState: this.editForm.get(['bookingState']).value,
-      customers: this.editForm.get(['customers']).value,
-      rooms: [{ id: this.editForm.get(['roomId']).value }]
+      customer: this.editForm.get(['customer']).value,
+      rooms: this.editForm.get(['rooms']).value
     };
   }
 

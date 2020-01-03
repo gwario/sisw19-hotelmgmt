@@ -68,15 +68,6 @@ public class RoomService {
             .map(roomMapper::toDto);
     }
 
-    /**
-     * Get all the rooms with eager load of many-to-many relationships.
-     *
-     * @return the list of entities.
-     */
-    public Page<RoomDTO> findAllWithEagerRelationships(Pageable pageable) {
-        return roomRepository.findAllWithEagerRelationships(pageable).map(roomMapper::toDto);
-    }
-
     public List<RoomBookedDto> getRoomOccupationBetweenFromToAndMinCapacity(Date from, Date to, Integer minCapacity) {
         List<Room> allRooms = roomRepository.findAllByMaxCapacityGreaterThanEqual(minCapacity);
         List<Room> occupiedRooms = getAllRoomsBetweenFromToAndMinCapacityAndBookingStateActive(from, to, minCapacity);
@@ -104,7 +95,6 @@ public class RoomService {
         return roomRepository.findAllOccupiedRoomsInRangeWithState(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
     }
 
-
     /**
      * Get one room by id.
      *
@@ -114,7 +104,7 @@ public class RoomService {
     @Transactional(readOnly = true)
     public Optional<RoomDTO> findOne(Long id) {
         log.debug("Request to get Room : {}", id);
-        return roomRepository.findOneWithEagerRelationships(id)
+        return roomRepository.findById(id)
             .map(roomMapper::toDto);
     }
 

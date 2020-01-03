@@ -61,20 +61,19 @@
             "relationshipName": "invoices"
         },
         {
-            "relationshipType": "many-to-many",
+            "relationshipType": "many-to-one",
             "otherEntityName": "customer",
             "otherEntityRelationshipName": "booking",
             "relationshipName": "customer",
-            "otherEntityField": "id",
-            "ownerSide": false
+            "otherEntityField": "id"
         },
         {
             "relationshipType": "many-to-many",
             "otherEntityName": "room",
             "otherEntityRelationshipName": "booking",
-            "relationshipName": "room",
+            "relationshipName": "rooms",
             "otherEntityField": "id",
-            "ownerSide": false
+            "ownerSide": true
         }
     ],
     "changelogDate": "20191107185221",

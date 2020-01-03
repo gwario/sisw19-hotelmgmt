@@ -6,7 +6,7 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd
                         http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
 
-    
+
     <!--
         Added the entity Booking.
     -->
@@ -33,6 +33,9 @@
             <column name="booking_state" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
+            <column name="customer_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here, do not remove-->
         </createTable>
         <dropDefaultValue tableName="booking" columnName="start_date" columnDataType="datetime"/>
@@ -40,27 +43,19 @@
     </changeSet>
 
     <changeSet id="20191107185221-1-relations" author="jhipster">
-        <createTable tableName="booking_customer">
-            <column name="booking_id" type="bigint">
-                <constraints nullable="false"/>
-            </column>
-            <column name="customer_id" type="bigint">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-        <addPrimaryKey columnNames="booking_id, customer_id" tableName="booking_customer"/>
 
-        <createTable tableName="booking_room">
+        <createTable tableName="booking_rooms">
+            <column name="rooms_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
             <column name="booking_id" type="bigint">
                 <constraints nullable="false"/>
             </column>
-            <column name="room_id" type="bigint">
-                <constraints nullable="false"/>
-            </column>
         </createTable>
-        <addPrimaryKey columnNames="booking_id, room_id" tableName="booking_room"/>
+
+        <addPrimaryKey columnNames="booking_id, rooms_id" tableName="booking_rooms"/>
+
     </changeSet>
-
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here, do not remove-->
 
     <!--
@@ -83,6 +78,14 @@
             <column name="end_date" type="datetime"/>
             <column name="cancellation_notice_nights" type="numeric"/>
             <column name="booking_state" type="string"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->
+        </loadData>
+        <loadData
+            file="config/liquibase/fake-data/booking-rooms.csv"
+            separator=";"
+            tableName="booking_rooms">
+            <column name="rooms_id" type="numeric"/>
+            <column name="booking_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->
         </loadData>
     </changeSet>

@@ -85,14 +85,6 @@
             "relationshipName": "user",
             "otherEntityField": "id",
             "ownerSide": true
-        },
-        {
-            "relationshipType": "many-to-many",
-            "otherEntityName": "booking",
-            "otherEntityRelationshipName": "customer",
-            "relationshipName": "booking",
-            "otherEntityField": "id",
-            "ownerSide": true
         }
     ],
     "changelogDate": "20191107185219",
