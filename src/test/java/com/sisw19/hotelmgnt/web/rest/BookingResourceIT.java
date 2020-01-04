@@ -208,7 +208,7 @@ public class BookingResourceIT {
         bookingDTO.setCustomer(customer1);
 
         RoomDTO roomDTO = new RoomDTO();
-        roomDTO.setId(existingRoom.getId());
+        roomDTO.setId(999L);
         Set<RoomDTO> rooms = new HashSet<>();
         rooms.add(roomDTO);
         bookingDTO.setRooms(rooms);
@@ -504,9 +504,9 @@ public class BookingResourceIT {
             .bookingState(UPDATED_BOOKING_STATE);
         BookingDTO bookingDTO = bookingMapper.toDto(updatedBooking);
 
-        CustomerDTO customer1 = new CustomerDTO();
-        customer1.setId(existingCustomer.getId());
-        bookingDTO.setCustomer(customer1);
+        CustomerDTO customer2 = new CustomerDTO();
+        customer2.setId(999L);
+        bookingDTO.setCustomer(customer2);
         RoomDTO roomDTO = new RoomDTO();
         roomDTO.setId(existingRoom.getId());
         Set<RoomDTO> rooms = new HashSet<>();
