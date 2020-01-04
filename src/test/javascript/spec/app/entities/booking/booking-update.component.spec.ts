@@ -7,6 +7,7 @@ import { HotelManagementTestModule } from '../../../test.module';
 import { BookingUpdateComponent } from 'app/entities/booking/booking-update.component';
 import { BookingService } from 'app/entities/booking/booking.service';
 import { Booking } from 'app/shared/model/booking.model';
+import { Customer } from 'app/shared/model/customer.model';
 
 describe('Component Tests', () => {
   describe('Booking Management Update Component', () => {
@@ -32,6 +33,7 @@ describe('Component Tests', () => {
       it('Should call update service on save for existing entity', fakeAsync(() => {
         // GIVEN
         const entity = new Booking(123);
+        entity.customer = new Customer(456);
         spyOn(service, 'update').and.returnValue(of(new HttpResponse({ body: entity })));
         comp.updateForm(entity);
         // WHEN
@@ -46,6 +48,7 @@ describe('Component Tests', () => {
       it('Should call create service on save for new entity', fakeAsync(() => {
         // GIVEN
         const entity = new Booking();
+        entity.customer = new Customer(456);
         spyOn(service, 'create').and.returnValue(of(new HttpResponse({ body: entity })));
         comp.updateForm(entity);
         // WHEN
