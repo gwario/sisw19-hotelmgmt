@@ -11,7 +11,7 @@ import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 import { JhiAlertService } from 'ng-jhipster';
 import { IBooking, Booking } from 'app/shared/model/booking.model';
 import { BookingService } from './booking.service';
-import { Customer, ICustomer } from 'app/shared/model/customer.model';
+import { ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
 import { IRoom } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
@@ -95,7 +95,7 @@ export class BookingUpdateComponent implements OnInit {
   save() {
     this.isSaving = true;
     const booking = this.createFromForm();
-    if (booking.id !== undefined) {
+    if (booking.id) {
       this.subscribeToSaveResponse(this.bookingService.update(booking));
     } else {
       this.subscribeToSaveResponse(this.bookingService.create(booking));
