@@ -10,15 +10,14 @@ import com.sisw19.hotelmgnt.service.BookingService;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
+import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
@@ -33,13 +32,14 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 /**
@@ -69,14 +69,8 @@ public class BookingResourceIT {
     @Autowired
     private BookingRepository bookingRepository;
 
-    @Mock
-    private BookingRepository bookingRepositoryMock;
-
     @Autowired
     private BookingMapper bookingMapper;
-
-    @Mock
-    private BookingService bookingServiceMock;
 
     @Autowired
     private BookingService bookingService;
@@ -169,11 +163,14 @@ public class BookingResourceIT {
         customerDTO.setId(existingCustomer.getId());
         bookingDTO.setCustomer(customerDTO);
 
-        RoomDTO roomDTO = new RoomDTO();
-        roomDTO.setId(existingRoom.getId());
-        Set<RoomDTO> rooms = new HashSet<>();
-        rooms.add(roomDTO);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setBookingId(bookingDTO.getId());
+        roomOccupancyDTO.setNumberAdults(1);
+        Set<RoomOccupancyDTO> rooms = new HashSet<>();
+        rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
+
 
         restBookingMockMvc.perform(post("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
@@ -207,11 +204,14 @@ public class BookingResourceIT {
         customer1.setId(existingCustomer.getId());
         bookingDTO.setCustomer(customer1);
 
-        RoomDTO roomDTO = new RoomDTO();
-        roomDTO.setId(999L);
-        Set<RoomDTO> rooms = new HashSet<>();
-        rooms.add(roomDTO);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        roomOccupancyDTO.setRoomId(999L);
+        roomOccupancyDTO.setBookingId(bookingDTO.getId());
+        roomOccupancyDTO.setNumberAdults(1);
+        Set<RoomOccupancyDTO> rooms = new HashSet<>();
+        rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
+
 
         restBookingMockMvc.perform(post("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
@@ -373,39 +373,6 @@ public class BookingResourceIT {
             .andExpect(jsonPath("$.[*].bookingState").value(hasItem(DEFAULT_BOOKING_STATE.toString())));
     }
 
-    @SuppressWarnings({"unchecked"})
-    public void getAllBookingsWithEagerRelationshipsIsEnabled() throws Exception {
-        BookingResource bookingResource = new BookingResource(bookingServiceMock);
-        when(bookingServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        MockMvc restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
-            .setCustomArgumentResolvers(pageableArgumentResolver)
-            .setControllerAdvice(exceptionTranslator)
-            .setConversionService(createFormattingConversionService())
-            .setMessageConverters(jacksonMessageConverter).build();
-
-        restBookingMockMvc.perform(get("/api/bookings?eagerload=true"))
-        .andExpect(status().isOk());
-
-        verify(bookingServiceMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
-    @SuppressWarnings({"unchecked"})
-    public void getAllBookingsWithEagerRelationshipsIsNotEnabled() throws Exception {
-        BookingResource bookingResource = new BookingResource(bookingServiceMock);
-            when(bookingServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-            MockMvc restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
-            .setCustomArgumentResolvers(pageableArgumentResolver)
-            .setControllerAdvice(exceptionTranslator)
-            .setConversionService(createFormattingConversionService())
-            .setMessageConverters(jacksonMessageConverter).build();
-
-        restBookingMockMvc.perform(get("/api/bookings?eagerload=true"))
-        .andExpect(status().isOk());
-
-            verify(bookingServiceMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
     @Test
     @Transactional
     public void getBooking() throws Exception {
@@ -457,10 +424,12 @@ public class BookingResourceIT {
         CustomerDTO customerDTO = new CustomerDTO();
         customerDTO.setId(existingCustomer.getId());
         bookingDTO.setCustomer(customerDTO);
-        RoomDTO roomDTO = new RoomDTO();
-        roomDTO.setId(existingRoom.getId());
-        Set<RoomDTO> rooms = new HashSet<>();
-        rooms.add(roomDTO);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setBookingId(bookingDTO.getId());
+        roomOccupancyDTO.setNumberAdults(1);
+        Set<RoomOccupancyDTO> rooms = new HashSet<>();
+        rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
 
         restBookingMockMvc.perform(put("/api/bookings")
@@ -507,11 +476,14 @@ public class BookingResourceIT {
         CustomerDTO customer2 = new CustomerDTO();
         customer2.setId(999L);
         bookingDTO.setCustomer(customer2);
-        RoomDTO roomDTO = new RoomDTO();
-        roomDTO.setId(existingRoom.getId());
-        Set<RoomDTO> rooms = new HashSet<>();
-        rooms.add(roomDTO);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setBookingId(bookingDTO.getId());
+        roomOccupancyDTO.setNumberAdults(1);
+        Set<RoomOccupancyDTO> rooms = new HashSet<>();
+        rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
+
 
         restBookingMockMvc.perform(put("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)

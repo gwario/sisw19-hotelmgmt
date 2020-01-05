@@ -38,9 +38,9 @@
                 <dl class="col-md-6 jh-entity-details">
                     <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
                     <dd>
-                        <span *ngFor="let r of booking.rooms; let last = last">
-                            <a [routerLink]="['/room', r?.id, 'view' ]">
-                                {{r.number}}<br/>
+                        <span *ngFor="let room of booking.rooms; let last = last">
+                            <a [routerLink]="['/room', room?.id, 'view' ]">
+                                {{room.room.number}} (<span jhiTranslate="hotelManagementApp.roomOccupancy.numberAdults">Adults:</span>: {{room.numberAdults}}, <span jhiTranslate="hotelManagementApp.roomOccupancy.numberChildren">Children:</span>: {{room.numberChildren}})<br/>
                             </a>
                         </span>
                     </dd>

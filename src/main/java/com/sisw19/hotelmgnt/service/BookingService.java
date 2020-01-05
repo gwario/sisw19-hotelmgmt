@@ -3,12 +3,14 @@ package com.sisw19.hotelmgnt.service;
 import com.sisw19.hotelmgnt.domain.Booking;
 import com.sisw19.hotelmgnt.domain.Customer;
 import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.RoomOccupancy;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
+import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-import com.sisw19.hotelmgnt.service.dto.RoomDTO;
+import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -36,16 +39,19 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final CustomerRepository customerRepository;
     private final RoomRepository roomRepository;
+    private final RoomOccupancyRepository roomOccupancyRepository;
 
     private final BookingMapper bookingMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
                           RoomRepository roomRepository,
+                          RoomOccupancyRepository roomOccupancyRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
         this.customerRepository = customerRepository;
         this.roomRepository = roomRepository;
+        this.roomOccupancyRepository = roomOccupancyRepository;
         this.bookingMapper = bookingMapper;
     }
 
@@ -74,10 +80,18 @@ public class BookingService {
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
         Customer customer = customerRepository.findById(bookingDTO.getCustomer().getId())
             .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomer().getId()));
-        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomOccupancyDTO::getRoomId).collect(Collectors.toList()));
+        Map<Long, Room> roomMap = rooms.stream().collect(Collectors.toMap(Room::getId, room -> room));
 
         booking.setCustomer(customer);
-        rooms.stream().forEach(room -> booking.addRoom(room));
+
+        bookingDTO.getRooms()
+            .forEach(roomOccupancyDTO ->
+                booking.addRooms(new RoomOccupancy()
+                    .room(roomMap.get(roomOccupancyDTO.getRoomId()))
+                    .booking(booking)
+                    .numberAdults(roomOccupancyDTO.getNumberAdults())
+                    .numberChildren(roomOccupancyDTO.getNumberChildren())));
     }
 
     private void validate(Booking booking, BookingDTO bookingDTO) {
@@ -85,9 +99,25 @@ public class BookingService {
             throw new NoSuchElementException("Invalid Room");
         }
 
-        // TODO validate at least one adult
-        // TODO validate not exceeding room's max guest number
-        // TODO validate endDate after startDate
+        //TODO validate price of booking or remove price field
+
+        // validate not exceeding room's max guest number
+        booking.getRooms()
+            .forEach(roomOccupancy -> {
+                Room room = roomOccupancy.getRoom();
+                if (room.getMaxCapacity() < roomOccupancy.getNumberAdults() + roomOccupancy.getNumberChildren()) {
+                    throw new IllegalArgumentException("Capacity ("+room.getMaxCapacity()+") of room "+room.getNumber()+" exceeded (with "+roomOccupancy.getNumberAdults()+" Ad, "+roomOccupancy.getNumberChildren()+" Ch)!");
+                }
+                });
+
+        // validate endDate after startDate
+        if(booking.getEndDate().isBefore(booking.getStartDate())) {
+            throw new IllegalArgumentException("End date is before start date!");
+        }
+        // validate duration is at least one day
+        if(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond() < 24*60*60) {
+            throw new IllegalArgumentException("Duration is less than a day!");
+        }
     }
 
     /**
@@ -103,15 +133,6 @@ public class BookingService {
             .map(bookingMapper::toDto);
     }
 
-    /**
-     * Get all the bookings with eager load of many-to-many relationships.
-     *
-     * @return the list of entities.
-     */
-    public Page<BookingDTO> findAllWithEagerRelationships(Pageable pageable) {
-        return bookingRepository.findAllWithEagerRelationships(pageable).map(bookingMapper::toDto);
-    }
-
 
     /**
      * Get one booking by id.
@@ -122,7 +143,7 @@ public class BookingService {
     @Transactional(readOnly = true)
     public Optional<BookingDTO> findOne(Long id) {
         log.debug("Request to get Booking : {}", id);
-        return bookingRepository.findOneWithEagerRelationships(id)
+        return bookingRepository.findById(id)
             .map(bookingMapper::toDto);
     }
 

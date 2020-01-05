@@ -68,12 +68,10 @@
             "otherEntityField": "id"
         },
         {
-            "relationshipType": "many-to-many",
-            "otherEntityName": "room",
+            "relationshipType": "one-to-many",
+            "otherEntityName": "roomOccupancy",
             "otherEntityRelationshipName": "booking",
-            "relationshipName": "rooms",
-            "otherEntityField": "id",
-            "ownerSide": true
+            "relationshipName": "rooms"
         }
     ],
     "changelogDate": "20191107185221",

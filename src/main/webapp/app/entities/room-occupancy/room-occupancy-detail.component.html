@@ -1,0 +1,43 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="roomOccupancy">
+            <h2><span jhiTranslate="hotelManagementApp.roomOccupancy.detail.title">Room Occupancy</span> {{roomOccupancy.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span jhiTranslate="hotelManagementApp.roomOccupancy.numberAdults">Number Adults</span></dt>
+                <dd>
+                    <span>{{roomOccupancy.numberAdults}}</span>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.roomOccupancy.numberChildren">Number Children</span></dt>
+                <dd>
+                    <span>{{roomOccupancy.numberChildren}}</span>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.roomOccupancy.booking">Booking</span></dt>
+                <dd>
+                    <div *ngIf="roomOccupancy.booking">
+                        <a [routerLink]="['/booking', roomOccupancy.booking?.id, 'view']">{{roomOccupancy.booking?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span jhiTranslate="hotelManagementApp.roomOccupancy.room">Room</span></dt>
+                <dd>
+                    <div *ngIf="roomOccupancy.room">
+                        <a [routerLink]="['/room', roomOccupancy.room?.id, 'view']">{{roomOccupancy.room?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back"> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/room-occupancy', roomOccupancy.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit"> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

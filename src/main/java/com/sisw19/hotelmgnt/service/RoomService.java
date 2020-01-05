@@ -2,6 +2,7 @@ package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
+import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
@@ -9,7 +10,6 @@ import com.sisw19.hotelmgnt.service.mapper.RoomBookedMapper;
 import com.sisw19.hotelmgnt.service.mapper.RoomMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -32,12 +32,14 @@ public class RoomService {
     private final Logger log = LoggerFactory.getLogger(RoomService.class);
 
     private final RoomRepository roomRepository;
+    private final RoomOccupancyRepository roomOccupancyRepository;
 
     private final RoomMapper roomMapper;
     private final RoomBookedMapper roomBookedMapper;
 
-    public RoomService(RoomRepository roomRepository, RoomMapper roomMapper, RoomBookedMapper roomBookedMapper) {
+    public RoomService(RoomRepository roomRepository, RoomOccupancyRepository roomOccupancyRepository, RoomMapper roomMapper, RoomBookedMapper roomBookedMapper) {
         this.roomRepository = roomRepository;
+        this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomMapper = roomMapper;
         this.roomBookedMapper = roomBookedMapper;
     }
@@ -92,7 +94,7 @@ public class RoomService {
     private List<Room> getAllRoomsBetweenFromToAndMinCapacityAndBookingStateActive(Date from, Date to, Integer minCapacity) {
         ZonedDateTime zonedFrom = ZonedDateTime.ofInstant(from.toInstant(), ZoneId.systemDefault());
         ZonedDateTime zonedTo = ZonedDateTime.ofInstant(to.toInstant(), ZoneId.systemDefault());
-        return roomRepository.findAllOccupiedRoomsInRangeWithState(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
+        return roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(minCapacity, zonedFrom, zonedTo, State.ACTIVE);
     }
 
     /**

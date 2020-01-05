@@ -1,0 +1,25 @@
+{
+  "hotelManagementApp": {
+    "roomOccupancy": {
+      "home": {
+        "title": "Zimmerbelegungen",
+        "createLabel": "Zimmerbelegung erstellen",
+        "createOrEditLabel": "Zimmerbelegung erstellen oder bearbeiten",
+        "notFound": "Keine Zimmerbelegungen gefunden"
+      },
+      "created": "Zimmerbelegung erstellt mit ID {{ param }}",
+      "updated": "Zimmerbelegung aktualisiert mit ID {{ param }}",
+      "deleted": "Zimmerbelegung gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll die Zimmerbelegung {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Zimmerbelegung"
+      },
+      "numberAdults": "# Erwachsene",
+      "numberChildren": "# Kinder",
+      "booking": "Reservierung",
+      "room": "Zimmer"
+    }
+  }
+}

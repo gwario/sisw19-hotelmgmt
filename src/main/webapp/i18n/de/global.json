@@ -10,12 +10,13 @@
         "customer": "Kunden",
         "room": "Zimmer",
         "booking": "Reservierungen",
-        "invoice": "Invoice",
+        "invoice": "Rechnungen",
         "hotel": "Hotel",
         "defect": "Mängel",
-        "employee": "Employee",
-        "vacation": "Vacation",
-        "workload": "Workload",
+        "employee": "Mitarbeiter",
+        "vacation": "Urlaub",
+        "workload": "Arbeitsverteilung",
+        "roomOccupancy": "Zimmerbelegungen",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {

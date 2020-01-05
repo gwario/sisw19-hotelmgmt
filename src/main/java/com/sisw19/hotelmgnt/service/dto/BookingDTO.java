@@ -1,10 +1,7 @@
 package com.sisw19.hotelmgnt.service.dto;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
-import javax.validation.constraints.DecimalMax;
-import javax.validation.constraints.DecimalMin;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Period;
@@ -45,7 +42,8 @@ public class BookingDTO implements Serializable {
 
     @NotNull
     @Size(min = 1)
-    private Set<RoomDTO> rooms = new HashSet<>();
+    private Set<RoomOccupancyDTO> rooms = new HashSet<>();
+
 
     public Long getId() {
         return id;
@@ -117,13 +115,14 @@ public class BookingDTO implements Serializable {
         this.customer = customer;
     }
 
-    public Set<RoomDTO> getRooms() {
+    public Set<RoomOccupancyDTO> getRooms() {
         return rooms;
     }
 
-    public void setRooms(Set<RoomDTO> rooms) {
+    public void setRooms(Set<RoomOccupancyDTO> rooms) {
         this.rooms = rooms;
     }
+
 
     @Override
     public boolean equals(Object o) {

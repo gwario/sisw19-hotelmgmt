@@ -88,20 +88,13 @@ public class BookingResource {
     /**
      * {@code GET  /bookings} : get all the bookings.
      *
-
      * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of bookings in body.
      */
     @GetMapping("/bookings")
-    public ResponseEntity<List<BookingDTO>> getAllBookings(Pageable pageable, @RequestParam(required = false, defaultValue = "false") boolean eagerload) {
+    public ResponseEntity<List<BookingDTO>> getAllBookings(Pageable pageable) {
         log.debug("REST request to get a page of Bookings");
-        Page<BookingDTO> page;
-        if (eagerload) {
-            page = bookingService.findAllWithEagerRelationships(pageable);
-        } else {
-            page = bookingService.findAll(pageable);
-        }
+        Page<BookingDTO> page = bookingService.findAll(pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }

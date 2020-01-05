@@ -39,6 +39,10 @@ import { RouterModule } from '@angular/router';
       {
         path: 'workload',
         loadChildren: () => import('./workload/workload.module').then(m => m.HotelManagementWorkloadModule)
+      },
+      {
+        path: 'room-occupancy',
+        loadChildren: () => import('./room-occupancy/room-occupancy.module').then(m => m.HotelManagementRoomOccupancyModule)
       }
       /* jhipster-needle-add-entity-route - JHipster will add entity modules routes here */
     ])
