@@ -18,5 +18,4 @@ public interface RoomOccupancyRepository extends JpaRepository<RoomOccupancy, Lo
 
     @Query("select distinct room from RoomOccupancy room_occupancy join room_occupancy.booking booking join room_occupancy.room room where room.maxCapacity >= :minCapacity and booking.bookingState = :bookingState and ((booking.startDate >= :fromDate and booking.startDate <= :toDate) or (booking.startDate <= :fromDate and booking.endDate >= :fromDate) or (booking.startDate >= :fromDate and booking.endDate <= :toDate))")
     List<Room> findAllOccupiedRoomsInRangeWithState(@Param("minCapacity") Integer minCapacity, @Param("fromDate") ZonedDateTime fromDate, @Param("toDate") ZonedDateTime toDate, @Param("bookingState") State bookingState);
-
 }

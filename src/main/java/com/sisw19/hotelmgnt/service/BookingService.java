@@ -96,7 +96,7 @@ public class BookingService {
 
     private void validate(Booking booking, BookingDTO bookingDTO) {
         if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
-            throw new NoSuchElementException("Invalid Room");
+            throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
 
         //TODO validate price of booking or remove price field
@@ -143,7 +143,7 @@ public class BookingService {
     @Transactional(readOnly = true)
     public Optional<BookingDTO> findOne(Long id) {
         log.debug("Request to get Booking : {}", id);
-        return bookingRepository.findById(id)
+        return bookingRepository.findById(id)//findWithEagerRelationships(id)
             .map(bookingMapper::toDto);
     }
 

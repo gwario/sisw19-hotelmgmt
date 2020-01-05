@@ -1,9 +1,8 @@
 package com.sisw19.hotelmgnt.domain;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import javax.persistence.*;
-import javax.validation.constraints.*;
-
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -34,12 +33,12 @@ public class RoomOccupancy implements Serializable {
 
     @NotNull
     @ManyToOne
-    @JsonIgnoreProperties("rooms")
+//    @JsonIgnoreProperties("rooms")
     private Booking booking;
 
     @NotNull
     @ManyToOne
-    @JsonIgnoreProperties("roomOccupancies")
+//    @JsonIgnoreProperties("roomOccupancies")
     private Room room;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
