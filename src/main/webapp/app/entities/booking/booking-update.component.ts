@@ -30,7 +30,8 @@ export class BookingUpdateComponent implements OnInit {
   availableRooms: IRoom[];
 
   roomOccupancies: IRoomOccupancy[] = [];
-  roomToAdd: IRoom = null;
+  noRoom: IRoom = new Room(-1);
+  roomToAdd: IRoom = this.noRoom;
 
   editForm = this.fb.group({
     id: [],
@@ -159,15 +160,9 @@ export class BookingUpdateComponent implements OnInit {
   }
 
   onAddRoom(room: IRoom) {
-    if (!room) return;
-
-    const index = this.availableRooms.indexOf(room, 0);
-    if (index > -1) {
-      this.availableRooms.splice(index, 1);
-    }
-
+    if (!room || room === this.noRoom) return;
+    this.roomToAdd = this.noRoom;
     this.roomOccupancies.push(new RoomOccupancy(null, 1, 0, room));
-    this.roomToAdd = null;
   }
 
   onRemoveOccupancy(occupancy: IRoomOccupancy) {
@@ -175,5 +170,9 @@ export class BookingUpdateComponent implements OnInit {
     if (index > -1) {
       this.roomOccupancies.splice(index, 1);
     }
+  }
+
+  isOccupied(room: IRoom): boolean {
+    return this.roomOccupancies.filter(r => r.room.id === room.id).length > 0;
   }
 }

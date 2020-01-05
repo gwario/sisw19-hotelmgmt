@@ -7,8 +7,8 @@
       "detail": {
         "title": "Zimmerbelegung"
       },
-      "numberAdults": "# Erwachsene",
-      "numberChildren": "# Kinder",
+      "numberAdults": "Erwachsene",
+      "numberChildren": "Kinder",
       "booking": "Reservierung",
       "room": "Zimmer"
     }

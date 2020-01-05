@@ -67,8 +67,6 @@ public class BookingService {
         fetchRelations(booking, bookingDTO);
         validate(booking, bookingDTO);
 
-        // TODO check room to be free during period
-
         // TODO calculate price automatically??
 
         booking = bookingRepository.save(booking);
@@ -120,6 +118,8 @@ public class BookingService {
             throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
 
+        // TODO validate unique rooms
+        // TODO check room to be free during period
         // TODO validate price of booking or remove price field
 
         // validate not exceeding room's max guest number
