@@ -12,6 +12,7 @@ import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -80,7 +81,7 @@ public class BookingService {
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
         Customer customer = customerRepository.findById(bookingDTO.getCustomer().getId())
             .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomer().getId()));
-        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomOccupancyDTO::getRoomId).collect(Collectors.toList()));
+        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(r -> r.getRoom().getId()).collect(Collectors.toList()));
         Map<Long, Room> roomMap = rooms.stream().collect(Collectors.toMap(Room::getId, room -> room));
 
         booking.setCustomer(customer);
@@ -88,7 +89,7 @@ public class BookingService {
         bookingDTO.getRooms()
             .forEach(roomOccupancyDTO ->
                 booking.addRooms(new RoomOccupancy()
-                    .room(roomMap.get(roomOccupancyDTO.getRoomId()))
+                    .room(roomMap.get(roomOccupancyDTO.getRoom().getId()))
                     .booking(booking)
                     .numberAdults(roomOccupancyDTO.getNumberAdults())
                     .numberChildren(roomOccupancyDTO.getNumberChildren())));
@@ -99,24 +100,24 @@ public class BookingService {
             throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
 
-        //TODO validate price of booking or remove price field
+        // TODO validate price of booking or remove price field
 
         // validate not exceeding room's max guest number
         booking.getRooms()
             .forEach(roomOccupancy -> {
                 Room room = roomOccupancy.getRoom();
                 if (room.getMaxCapacity() < roomOccupancy.getNumberAdults() + roomOccupancy.getNumberChildren()) {
-                    throw new IllegalArgumentException("Capacity ("+room.getMaxCapacity()+") of room "+room.getNumber()+" exceeded (with "+roomOccupancy.getNumberAdults()+" Ad, "+roomOccupancy.getNumberChildren()+" Ch)!");
+                    throw new ValidationException("Exceeding capacity (" + room.getMaxCapacity() + ") of room " + room.getNumber(), "RoomOccupancy", "business");
                 }
-                });
+            });
 
         // validate endDate after startDate
-        if(booking.getEndDate().isBefore(booking.getStartDate())) {
-            throw new IllegalArgumentException("End date is before start date!");
+        if (booking.getEndDate().isBefore(booking.getStartDate())) {
+            throw new ValidationException("End date is before start date", "Booking", "business");
         }
         // validate duration is at least one day
-        if(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond() < 24*60*60) {
-            throw new IllegalArgumentException("Duration is less than a day!");
+        if (booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond() < 24 * 60 * 60) {
+            throw new ValidationException("Duration is less than a day", "Booking", "business");
         }
     }
 

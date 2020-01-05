@@ -1,17 +1,8 @@
 {
   "hotelManagementApp": {
     "roomOccupancy": {
-      "home": {
-        "title": "Room Occupancies",
-        "createLabel": "Create a new Room Occupancy",
-        "createOrEditLabel": "Create or edit a Room Occupancy",
-        "notFound": "No Room Occupancies found"
-      },
-      "created": "A new Room Occupancy is created with identifier {{ param }}",
-      "updated": "A Room Occupancy is updated with identifier {{ param }}",
-      "deleted": "A Room Occupancy is deleted with identifier {{ param }}",
-      "delete": {
-        "question": "Are you sure you want to delete Room Occupancy {{ id }}?"
+      "remove": {
+        "action": "Delete"
       },
       "detail": {
         "title": "Room Occupancy"

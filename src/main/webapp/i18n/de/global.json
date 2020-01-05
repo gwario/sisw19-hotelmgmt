@@ -16,7 +16,6 @@
         "employee": "Mitarbeiter",
         "vacation": "Urlaub",
         "workload": "Arbeitsverteilung",
-        "roomOccupancy": "Zimmerbelegungen",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {
@@ -154,7 +153,8 @@
     "emailexists": "Email wird bereits verwendet!",
     "idexists": "Ein neuer {{entityName}} kann noch keine ID haben",
     "unique_field_exists": "Ein {{ entityName }} mit gleichen {{ fieldName }} bereits existiert!",
-    "idnull": "Ungültige ID"
+    "idnull": "Ungültige ID",
+    "business": "Fehler in Geschäftsfall: {{ msg }}"
   },
   "footer": "Dies ist Ihre Fußzeile"
 }

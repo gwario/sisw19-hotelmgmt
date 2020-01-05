@@ -136,7 +136,7 @@
                 </div>
 
                 <div class="form-row">
-                    <div class="form-group col-md-6">
+                    <div class="form-group col-md-8">
                         <label jhiTranslate="hotelManagementApp.booking.customer" for="field_customer">Customer</label>
                         <select class="form-control" id="field_customer" name="customer" formControlName="customerId">
                             <option [ngValue]="customerOption.id"  *ngFor="let customerOption of customers; trackBy: trackCustomerById">
@@ -144,16 +144,63 @@
                             </option>
                         </select>
                     </div>
+                </div>
 
-                    <div class="form-group col-md-6">
-                        <label jhiTranslate="hotelManagementApp.booking.rooms" for="field_rooms">Room</label>
-                        <select class="form-control" id="field_rooms" multiple name="rooms" formControlName="rooms">
-                            <option [ngValue]="getSelected(editForm.get('rooms').value, roomOption)" *ngFor="let roomOption of rooms; trackBy: trackRoomById">
-                                {{roomOption.number}}
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5><label jhiTranslate="hotelManagementApp.roomOccupancy.detail.title">Rooms</label></h5>
+
+                        <div class="row" *ngFor="let occupancy of roomOccupancies">
+                            <div class="form-group col-md-4">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" jhiTranslate="hotelManagementApp.room.detail.title">Zimmer</span>
+                                    </div>
+                                    <input type="text" class="form-control" disabled
+                                           [value]="occupancy.room.number" />
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" jhiTranslate="hotelManagementApp.roomOccupancy.numberAdults">Adults</span>
+                                    </div>
+                                    <input type="number" class="form-control"
+                                           name="occupancyNumberAdults" id="field_occupancyNumberAdults" formControlName="occupancyNumberAdults"
+                                           [(ngModel)]="occupancy.numberAdults" />
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" jhiTranslate="hotelManagementApp.roomOccupancy.numberChildren">Children</span>
+                                    </div>
+                                    <input type="number" class="form-control"
+                                           name="occupancyNumberChildren" id="field_occupancyNumberChildren" formControlName="occupancyNumberChildren"
+                                           [(ngModel)]="occupancy.numberChildren" />
+                                </div>
+                            </div>
+
+                            <div class="form-group col-md-2">
+                                <button class="btn btn-danger btn-sm" (click)="onRemoveOccupancy(occupancy)">
+                                    <fa-icon [icon]="'times'"></fa-icon>
+                                    <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.roomOccupancy.remove.action">Remove</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <select class="form-control" name="roomToAdd" formControlName="roomToAdd"
+                                [(ngModel)]="roomToAdd" (ngModelChange)="onAddRoom($event)">
+                            <option [ngValue]="null">Zimmer hinzufügen...</option>
+                            <option [ngValue]="r" *ngFor="let r of availableRooms">
+                                {{r.number}}
                             </option>
                         </select>
                     </div>
                 </div>
+
 
                 <div class="mt-3">
                     <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">

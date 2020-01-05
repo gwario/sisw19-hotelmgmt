@@ -12,8 +12,7 @@ import org.mapstruct.*;
  */
 @Mapper(componentModel = "spring", uses = {})
 public interface RoomOccupancyMapper extends EntityMapper<RoomOccupancyDTO, RoomOccupancy> {
-
-    @Mapping(source = "room.id", target = "roomId")
+    
     RoomOccupancyDTO toDto(RoomOccupancy roomOccupancy);
 
     RoomOccupancy toEntity(RoomOccupancyDTO roomOccupancyDTO);

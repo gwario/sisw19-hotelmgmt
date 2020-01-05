@@ -41,7 +41,9 @@ export class JhiAlertErrorComponent implements OnDestroy {
               entityKey = httpErrorResponse.headers.get(entry);
             }
           });
-          if (errorHeader) {
+          if (httpErrorResponse.error.type === 'business') {
+            this.addErrorAlert(httpErrorResponse.error.message, null, { msg: httpErrorResponse.error.title });
+          } else if (errorHeader) {
             const entityName = translateService.instant('global.menu.entities.' + entityKey);
             this.addErrorAlert(errorHeader, errorHeader, { entityName });
           } else if (httpErrorResponse.error !== '' && httpErrorResponse.error.fieldErrors) {

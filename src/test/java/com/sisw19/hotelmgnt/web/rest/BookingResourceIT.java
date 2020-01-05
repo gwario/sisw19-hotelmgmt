@@ -164,7 +164,7 @@ public class BookingResourceIT {
         bookingDTO.setCustomer(customerDTO);
 
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
@@ -204,7 +204,7 @@ public class BookingResourceIT {
         bookingDTO.setCustomer(customer1);
 
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-        roomOccupancyDTO.setRoomId(999L);
+        roomOccupancyDTO.setRoom(new RoomDTO().id(999L));
         roomOccupancyDTO.setNumberAdults(1);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
@@ -423,7 +423,7 @@ public class BookingResourceIT {
         customerDTO.setId(existingCustomer.getId());
         bookingDTO.setCustomer(customerDTO);
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
@@ -474,7 +474,7 @@ public class BookingResourceIT {
         customer2.setId(999L);
         bookingDTO.setCustomer(customer2);
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-        roomOccupancyDTO.setRoomId(existingRoom.getId());
+        roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
