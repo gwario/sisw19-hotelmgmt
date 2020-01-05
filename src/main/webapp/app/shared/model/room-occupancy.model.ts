@@ -5,16 +5,9 @@ export interface IRoomOccupancy {
   id?: number;
   numberAdults?: number;
   numberChildren?: number;
-  booking?: IBooking;
   room?: IRoom;
 }
 
 export class RoomOccupancy implements IRoomOccupancy {
-  constructor(
-    public id?: number,
-    public numberAdults?: number,
-    public numberChildren?: number,
-    public booking?: IBooking,
-    public room?: IRoom
-  ) {}
+  constructor(public id?: number, public numberAdults?: number, public numberChildren?: number, public room?: IRoom) {}
 }

@@ -23,10 +23,10 @@ public class RoomOccupancyDTO implements Serializable {
     private Integer numberChildren;
 
     @NotNull
-    private Long bookingId;
-
-    @NotNull
     private Long roomId;
+
+    private RoomDTO room;
+
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -63,19 +63,6 @@ public class RoomOccupancyDTO implements Serializable {
         this.numberChildren = numberChildren;
     }
 
-    public Long getBookingId() {
-        return bookingId;
-    }
-
-    public RoomOccupancyDTO bookingId(Long bookingId) {
-        this.bookingId = bookingId;
-        return this;
-    }
-
-    public void setBookingId(Long bookingId) {
-        this.bookingId = bookingId;
-    }
-
     public Long getRoomId() {
         return roomId;
     }
@@ -89,6 +76,14 @@ public class RoomOccupancyDTO implements Serializable {
         this.roomId = roomId;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
+
+    public RoomDTO getRoom() {
+        return room;
+    }
+
+    public void setRoom(RoomDTO room) {
+        this.room = room;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -112,8 +107,8 @@ public class RoomOccupancyDTO implements Serializable {
             "id=" + getId() +
             ", numberAdults=" + getNumberAdults() +
             ", numberChildren=" + getNumberChildren() +
-            ", bookingId=" + getBookingId() +
             ", roomId=" + getRoomId() +
             "}";
     }
+
 }
