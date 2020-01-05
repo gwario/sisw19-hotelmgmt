@@ -13,6 +13,7 @@ import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
+import java.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -21,10 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -86,13 +83,36 @@ public class BookingService {
 
         booking.setCustomer(customer);
 
-        bookingDTO.getRooms()
+        Set<RoomOccupancy> roomsToPersist;
+
+        // delete any existing roomOccupancies that have been removed
+        roomsToPersist= booking.getRooms().stream()
+            .filter(r -> bookingDTO.getRooms().stream().noneMatch(dto -> r.getId().equals(dto.getId())))
+            .collect(Collectors.toSet());
+
+        // map new roomOccupancies
+        bookingDTO.getRooms().stream()
+            .filter(r -> r.getId() == null)
             .forEach(roomOccupancyDTO ->
-                booking.addRooms(new RoomOccupancy()
+                roomsToPersist.add(new RoomOccupancy()
                     .room(roomMap.get(roomOccupancyDTO.getRoom().getId()))
                     .booking(booking)
                     .numberAdults(roomOccupancyDTO.getNumberAdults())
                     .numberChildren(roomOccupancyDTO.getNumberChildren())));
+
+        // update existing roomOccupancies
+        bookingDTO.getRooms().stream()
+            .filter(r -> r.getId() != null)
+            .forEach(roomOccupancyDTO ->
+                roomsToPersist.add(new RoomOccupancy()
+                    .id(roomOccupancyDTO.getId())
+                    .room(roomMap.get(roomOccupancyDTO.getRoom().getId()))
+                    .booking(booking)
+                    .numberAdults(roomOccupancyDTO.getNumberAdults())
+                    .numberChildren(roomOccupancyDTO.getNumberChildren())));
+
+        booking.getRooms().clear();
+        booking.addRooms(roomsToPersist);
     }
 
     private void validate(Booking booking, BookingDTO bookingDTO) {

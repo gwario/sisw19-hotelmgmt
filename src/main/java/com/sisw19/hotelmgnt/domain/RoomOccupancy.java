@@ -50,6 +50,11 @@ public class RoomOccupancy implements Serializable {
         this.id = id;
     }
 
+    public RoomOccupancy id(Long id) {
+        this.id = id;
+        return this;
+    }
+
     public Integer getNumberAdults() {
         return numberAdults;
     }
