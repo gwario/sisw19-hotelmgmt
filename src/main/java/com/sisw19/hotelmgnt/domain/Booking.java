@@ -1,18 +1,16 @@
 package com.sisw19.hotelmgnt.domain;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.*;
-import javax.validation.constraints.*;
-
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Set;
-
-import com.sisw19.hotelmgnt.domain.enumeration.State;
+import javax.persistence.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 
 /**
  * A Booking.
@@ -60,19 +58,12 @@ public class Booking implements Serializable {
     @OneToMany(mappedBy = "booking")
     private Set<Invoice> invoices = new HashSet<>();
 
+    @ManyToOne
+    @NotNull
+    private Customer customer;
 
-    @ManyToMany
-    @JoinTable(name = "booking_customer",
-        joinColumns = @JoinColumn(name = "booking_id", referencedColumnName = "id"),
-        inverseJoinColumns = @JoinColumn(name = "customer_id", referencedColumnName = "id"))
-    private List<Customer> customers = new ArrayList<>();
-
-    @ManyToMany
-    @JoinTable(name = "booking_room",
-        joinColumns = @JoinColumn(name = "booking_id", referencedColumnName = "id"),
-        inverseJoinColumns = @JoinColumn(name = "room_id", referencedColumnName = "id"))
-    private List<Room> rooms = new ArrayList<>();
-
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<RoomOccupancy> rooms = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -170,15 +161,9 @@ public class Booking implements Serializable {
         return this;
     }
 
-    public Booking addInvoices(Invoice invoice) {
+    public Booking addInvoice(Invoice invoice) {
         this.invoices.add(invoice);
         invoice.setBooking(this);
-        return this;
-    }
-
-    public Booking removeInvoices(Invoice invoice) {
-        this.invoices.remove(invoice);
-        invoice.setBooking(null);
         return this;
     }
 
@@ -186,30 +171,41 @@ public class Booking implements Serializable {
         this.invoices = invoices;
     }
 
-    public List<Customer> getCustomers() {
-        return customers;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public Booking customers(List<Customer> customers) {
-        this.customers = customers;
+    public Booking customer(Customer customer) {
+        this.customer = customer;
         return this;
     }
 
-    public void setCustomers(List<Customer> customers) {
-        this.customers = customers;
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
-    public List<Room> getRooms() {
+    public Set<RoomOccupancy> getRooms() {
         return rooms;
     }
 
-    public Booking rooms(List<Room> rooms) {
-        this.rooms = rooms;
+    public Booking rooms(Set<RoomOccupancy> roomOccupancies) {
+        this.rooms = roomOccupancies;
         return this;
     }
 
-    public void setRooms(List<Room> rooms) {
-        this.rooms = rooms;
+    public Booking addRoom(RoomOccupancy roomOccupancy) {
+        this.rooms.add(roomOccupancy);
+        roomOccupancy.setBooking(this);
+        return this;
+    }
+
+    public Booking addRooms(Set<RoomOccupancy> roomOccupancies) {
+        roomOccupancies.forEach(this::addRoom);
+        return this;
+    }
+
+    public void setRooms(Set<RoomOccupancy> roomOccupancies) {
+        this.rooms = roomOccupancies;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 

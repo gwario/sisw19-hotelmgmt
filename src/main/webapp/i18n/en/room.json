@@ -17,7 +17,7 @@
         "title": "Room"
       },
       "number": "Number",
-      "maxCapacity": "Max Capacity",
+      "maxCapacity": "Capacity",
       "priceOneAdult": "Price 1 Adult",
       "priceTwoAdults": "Price 2 Adults",
       "priceThreeAdults": "Price 3 Adults",

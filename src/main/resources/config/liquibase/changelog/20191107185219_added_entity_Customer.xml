@@ -55,7 +55,9 @@
         </createTable>
     </changeSet>
 
+    <changeSet id="20191107185219-1-relations" author="jhipster">
 
+    </changeSet>
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here, do not remove-->
 
     <!--

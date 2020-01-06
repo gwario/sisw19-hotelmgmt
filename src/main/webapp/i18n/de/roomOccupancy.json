@@ -1,0 +1,16 @@
+{
+  "hotelManagementApp": {
+    "roomOccupancy": {
+      "remove": {
+        "action": "Entfernen"
+      },
+      "detail": {
+        "title": "Zimmerbelegung"
+      },
+      "numberAdults": "Erwachsene",
+      "numberChildren": "Kinder",
+      "booking": "Reservierung",
+      "room": "Zimmer"
+    }
+  }
+}

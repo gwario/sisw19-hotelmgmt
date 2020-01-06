@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+    <!--
+        Added the constraints for entity RoomOccupancy.
+    -->
+    <changeSet id="20200104213048-2" author="jhipster">
+        
+        <addForeignKeyConstraint baseColumnNames="booking_id"
+                                 baseTableName="room_occupancy"
+                                 constraintName="fk_room_occupancy_booking_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="booking"/>
+
+        <addForeignKeyConstraint baseColumnNames="room_id"
+                                 baseTableName="room_occupancy"
+                                 constraintName="fk_room_occupancy_room_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="room"/>
+
+    </changeSet>
+</databaseChangeLog>

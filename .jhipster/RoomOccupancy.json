@@ -1,0 +1,53 @@
+{
+    "name": "RoomOccupancy",
+    "fields": [
+        {
+            "fieldName": "numberAdults",
+            "fieldType": "Integer",
+            "fieldValidateRules": [
+                "required",
+                "min",
+                "max"
+            ],
+            "fieldValidateRulesMin": 1,
+            "fieldValidateRulesMax": 3
+        },
+        {
+            "fieldName": "numberChildren",
+            "fieldType": "Integer",
+            "fieldValidateRules": [
+                "required",
+                "min",
+                "max"
+            ],
+            "fieldValidateRulesMin": 0,
+            "fieldValidateRulesMax": 2
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "booking",
+            "otherEntityRelationshipName": "rooms",
+            "relationshipName": "booking",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "room",
+            "otherEntityRelationshipName": "roomOccupancy",
+            "relationshipName": "room",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20200104213048",
+    "entityTableName": "room_occupancy",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "readOnly": false,
+    "clientRootFolder": "",
+    "applications": "*"
+}

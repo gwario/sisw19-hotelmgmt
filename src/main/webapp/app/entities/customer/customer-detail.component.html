@@ -53,12 +53,6 @@
                 <dd>
                     {{customer.userId}}
                 </dd>
-                <dt><span jhiTranslate="hotelManagementApp.customer.booking">Booking</span></dt>
-                <dd>
-                    <span *ngFor="let booking of customer.bookings; let last = last">
-                        <a [routerLink]="['/booking', booking?.id, 'view' ]">{{booking.id}}</a>{{last ? '' : ', '}}
-                    </span>
-                </dd>
             </dl>
 
             <button type="submit"

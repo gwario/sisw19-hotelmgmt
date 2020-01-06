@@ -58,15 +58,6 @@ public class CustomerService {
             .map(customerMapper::toDto);
     }
 
-    /**
-     * Get all the customers with eager load of many-to-many relationships.
-     *
-     * @return the list of entities.
-     */
-    public Page<CustomerDTO> findAllWithEagerRelationships(Pageable pageable) {
-        return customerRepository.findAllWithEagerRelationships(pageable).map(customerMapper::toDto);
-    }
-    
 
     /**
      * Get one customer by id.
@@ -77,7 +68,7 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public Optional<CustomerDTO> findOne(Long id) {
         log.debug("Request to get Customer : {}", id);
-        return customerRepository.findOneWithEagerRelationships(id)
+        return customerRepository.findById(id)
             .map(customerMapper::toDto);
     }
 

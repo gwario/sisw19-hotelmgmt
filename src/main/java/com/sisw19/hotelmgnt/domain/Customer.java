@@ -1,17 +1,14 @@
 package com.sisw19.hotelmgnt.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.*;
-import javax.validation.constraints.*;
+import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 
+import javax.persistence.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
-
-import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 
 /**
  * A Customer.
@@ -75,10 +72,6 @@ public class Customer implements Serializable {
     @OneToOne
     @JoinColumn(unique = true)
     private User user;
-
-    @ManyToMany(mappedBy = "customers")
-    private List<Booking> bookings = new ArrayList<>();
-
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -243,19 +236,6 @@ public class Customer implements Serializable {
 
     public void setUser(User user) {
         this.user = user;
-    }
-
-    public List<Booking> getBookings() {
-        return bookings;
-    }
-
-    public Customer bookings(List<Booking> bookings) {
-        this.bookings = bookings;
-        return this;
-    }
-
-    public void setBookings(List<Booking> bookings) {
-        this.bookings = bookings;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 

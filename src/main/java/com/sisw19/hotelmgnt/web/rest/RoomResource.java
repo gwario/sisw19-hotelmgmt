@@ -3,9 +3,8 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.service.RoomService;
 import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
-import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
-
+import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import io.github.jhipster.web.util.HeaderUtil;
 import io.github.jhipster.web.util.PaginationUtil;
 import io.github.jhipster.web.util.ResponseUtil;
@@ -16,16 +15,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import javax.validation.Valid;
 import java.net.URI;
 import java.net.URISyntaxException;
-
-import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -97,19 +93,15 @@ public class RoomResource {
     /**
      * {@code GET  /rooms} : get all the rooms.
      *
-     * @param pageable  the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
+
+     * @param pageable the pagination information.
+
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of rooms in body.
      */
     @GetMapping("/rooms")
-    public ResponseEntity<List<RoomDTO>> getAllRooms(Pageable pageable, @RequestParam(required = false, defaultValue = "false") boolean eagerload) {
+    public ResponseEntity<List<RoomDTO>> getAllRooms(Pageable pageable) {
         log.debug("REST request to get a page of Rooms");
-        Page<RoomDTO> page;
-        if (eagerload) {
-            page = roomService.findAllWithEagerRelationships(pageable);
-        } else {
-            page = roomService.findAll(pageable);
-        }
+        Page<RoomDTO> page = roomService.findAll(pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }

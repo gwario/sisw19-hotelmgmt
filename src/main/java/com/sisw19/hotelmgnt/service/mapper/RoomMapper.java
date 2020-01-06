@@ -8,7 +8,7 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Room} and its DTO {@link RoomDTO}.
  */
-@Mapper(componentModel = "spring", uses = {BookingMapper.class})
+@Mapper(componentModel = "spring", uses = {})
 public interface RoomMapper extends EntityMapper<RoomDTO, Room> {
 
 

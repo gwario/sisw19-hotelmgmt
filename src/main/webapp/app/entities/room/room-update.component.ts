@@ -5,12 +5,8 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
-import { JhiAlertService } from 'ng-jhipster';
 import { IRoom, Room } from 'app/shared/model/room.model';
 import { RoomService } from './room.service';
-import { IBooking } from 'app/shared/model/booking.model';
-import { BookingService } from 'app/entities/booking/booking.service';
 
 @Component({
   selector: 'jhi-room-update',
@@ -18,8 +14,6 @@ import { BookingService } from 'app/entities/booking/booking.service';
 })
 export class RoomUpdateComponent implements OnInit {
   isSaving: boolean;
-
-  bookings: IBooking[];
 
   editForm = this.fb.group({
     id: [],
@@ -30,30 +24,16 @@ export class RoomUpdateComponent implements OnInit {
     priceThreeAdults: [null, [Validators.min(0)]],
     priceOneAdultOneChild: [null, [Validators.min(0)]],
     priceTwoAdultsOneChild: [null, [Validators.min(0)]],
-    priceOneAdultTwoChildren: [null, [Validators.min(0)]],
-    bookings: []
+    priceOneAdultTwoChildren: [null, [Validators.min(0)]]
   });
 
-  constructor(
-    protected jhiAlertService: JhiAlertService,
-    protected roomService: RoomService,
-    protected bookingService: BookingService,
-    protected activatedRoute: ActivatedRoute,
-    private fb: FormBuilder
-  ) {}
+  constructor(protected roomService: RoomService, protected activatedRoute: ActivatedRoute, private fb: FormBuilder) {}
 
   ngOnInit() {
     this.isSaving = false;
     this.activatedRoute.data.subscribe(({ room }) => {
       this.updateForm(room);
     });
-    this.bookingService
-      .query()
-      .pipe(
-        filter((mayBeOk: HttpResponse<IBooking[]>) => mayBeOk.ok),
-        map((response: HttpResponse<IBooking[]>) => response.body)
-      )
-      .subscribe((res: IBooking[]) => (this.bookings = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(room: IRoom) {
@@ -66,8 +46,7 @@ export class RoomUpdateComponent implements OnInit {
       priceThreeAdults: room.priceThreeAdults,
       priceOneAdultOneChild: room.priceOneAdultOneChild,
       priceTwoAdultsOneChild: room.priceTwoAdultsOneChild,
-      priceOneAdultTwoChildren: room.priceOneAdultTwoChildren,
-      bookings: room.bookings
+      priceOneAdultTwoChildren: room.priceOneAdultTwoChildren
     });
   }
 
@@ -96,8 +75,7 @@ export class RoomUpdateComponent implements OnInit {
       priceThreeAdults: this.editForm.get(['priceThreeAdults']).value,
       priceOneAdultOneChild: this.editForm.get(['priceOneAdultOneChild']).value,
       priceTwoAdultsOneChild: this.editForm.get(['priceTwoAdultsOneChild']).value,
-      priceOneAdultTwoChildren: this.editForm.get(['priceOneAdultTwoChildren']).value,
-      bookings: this.editForm.get(['bookings']).value
+      priceOneAdultTwoChildren: this.editForm.get(['priceOneAdultTwoChildren']).value
     };
   }
 
@@ -112,23 +90,5 @@ export class RoomUpdateComponent implements OnInit {
 
   protected onSaveError() {
     this.isSaving = false;
-  }
-  protected onError(errorMessage: string) {
-    this.jhiAlertService.error(errorMessage, null, null);
-  }
-
-  trackBookingById(index: number, item: IBooking) {
-    return item.id;
-  }
-
-  getSelected(selectedVals: any[], option: any) {
-    if (selectedVals) {
-      for (let i = 0; i < selectedVals.length; i++) {
-        if (option.id === selectedVals[i].id) {
-          return selectedVals[i];
-        }
-      }
-    }
-    return option;
   }
 }

@@ -10,12 +10,9 @@ import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
@@ -26,13 +23,11 @@ import org.springframework.validation.Validator;
 
 import javax.persistence.EntityManager;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -69,14 +64,8 @@ public class RoomResourceIT {
     @Autowired
     private RoomRepository roomRepository;
 
-    @Mock
-    private RoomRepository roomRepositoryMock;
-
     @Autowired
     private RoomMapper roomMapper;
-
-    @Mock
-    private RoomService roomServiceMock;
 
     @Autowired
     private RoomService roomService;
@@ -279,39 +268,6 @@ public class RoomResourceIT {
             .andExpect(jsonPath("$.[*].priceOneAdultTwoChildren").value(hasItem(DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN.intValue())));
     }
     
-    @SuppressWarnings({"unchecked"})
-    public void getAllRoomsWithEagerRelationshipsIsEnabled() throws Exception {
-        RoomResource roomResource = new RoomResource(roomServiceMock);
-        when(roomServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        MockMvc restRoomMockMvc = MockMvcBuilders.standaloneSetup(roomResource)
-            .setCustomArgumentResolvers(pageableArgumentResolver)
-            .setControllerAdvice(exceptionTranslator)
-            .setConversionService(createFormattingConversionService())
-            .setMessageConverters(jacksonMessageConverter).build();
-
-        restRoomMockMvc.perform(get("/api/rooms?eagerload=true"))
-        .andExpect(status().isOk());
-
-        verify(roomServiceMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
-    @SuppressWarnings({"unchecked"})
-    public void getAllRoomsWithEagerRelationshipsIsNotEnabled() throws Exception {
-        RoomResource roomResource = new RoomResource(roomServiceMock);
-            when(roomServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-            MockMvc restRoomMockMvc = MockMvcBuilders.standaloneSetup(roomResource)
-            .setCustomArgumentResolvers(pageableArgumentResolver)
-            .setControllerAdvice(exceptionTranslator)
-            .setConversionService(createFormattingConversionService())
-            .setMessageConverters(jacksonMessageConverter).build();
-
-        restRoomMockMvc.perform(get("/api/rooms?eagerload=true"))
-        .andExpect(status().isOk());
-
-            verify(roomServiceMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
     @Test
     @Transactional
     public void getRoom() throws Exception {

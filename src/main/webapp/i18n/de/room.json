@@ -17,13 +17,13 @@
         "title": "Zimmer"
       },
       "number": "Nummer",
-      "maxCapacity": "Max Kapazität",
-      "priceOneAdult": "Preis 1 Erwachener",
-      "priceTwoAdults": "Preis 2 Erwachene",
-      "priceThreeAdults": "Price 3 Erwachene",
-      "priceOneAdultOneChild": "Preis 1 Erwachener 1 Kind",
-      "priceTwoAdultsOneChild": "Preis 2 Erwachene 1 Kind",
-      "priceOneAdultTwoChildren": "Preis 1 Erwachener 2 Kinder",
+      "maxCapacity": "Kapazität",
+      "priceOneAdult": "Preis 1 Erwachsener",
+      "priceTwoAdults": "Preis 2 Erwachsene",
+      "priceThreeAdults": "Price 3 Erwachsene",
+      "priceOneAdultOneChild": "Preis 1 Erwachsener 1 Kind",
+      "priceTwoAdultsOneChild": "Preis 2 Erwachsene 1 Kind",
+      "priceOneAdultTwoChildren": "Preis 1 Erwachsener 2 Kinder",
       "defects": "Mangel",
       "booking": "Buchung"
     }

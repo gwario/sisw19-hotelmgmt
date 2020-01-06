@@ -1,5 +1,4 @@
 import { Moment } from 'moment';
-import { IBooking } from 'app/shared/model/booking.model';
 import { Gender } from 'app/shared/model/enumerations/gender.model';
 
 export interface ICustomer {
@@ -16,7 +15,6 @@ export interface ICustomer {
   email?: string;
   billingAddress?: string;
   userId?: number;
-  bookings?: IBooking[];
 }
 
 export class Customer implements ICustomer {
@@ -33,7 +31,6 @@ export class Customer implements ICustomer {
     public tel?: string,
     public email?: string,
     public billingAddress?: string,
-    public userId?: number,
-    public bookings?: IBooking[]
+    public userId?: number
   ) {}
 }
