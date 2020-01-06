@@ -120,14 +120,14 @@ relationship ManyToOne {
 relationship OneToMany {
 	Hotel to Invoice{hotel},
     Room{defects} to Defect,
-    Booking{invoices} to Invoice,
     Employee to Employee{boss},
     Employee{vacations} to Vacation
 }
 
 relationship OneToOne {
 	Customer{user} to User,
-    Employee{user} to User
+    Employee{user} to User,
+    Booking{invoice} to Invoice
 }
 
 paginate * with pagination

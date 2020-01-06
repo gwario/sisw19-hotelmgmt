@@ -13,7 +13,6 @@ public interface BookingMapper extends EntityMapper<BookingDTO, Booking> {
 
     BookingDTO toDto(Booking booking);
 
-    @Mapping(target = "invoices", ignore = true)
     @Mapping(target = "customer", ignore = true)
     @Mapping(target = "rooms", ignore = true)
     Booking toEntity(BookingDTO bookingDTO);

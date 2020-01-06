@@ -61,6 +61,10 @@ public class Booking implements Serializable {
     @OneToMany(mappedBy = "booking")
     private Set<Invoice> invoices = new HashSet<>();
 
+    @OneToOne
+    @JoinColumn(unique = true)
+    private Invoice invoice;
+
     @ManyToOne
     @NotNull
     private Customer customer;
@@ -163,23 +167,17 @@ public class Booking implements Serializable {
         this.bookingState = bookingState;
     }
 
-    public Set<Invoice> getInvoices() {
-        return invoices;
+    public Invoice getInvoice() {
+        return invoice;
     }
 
-    public Booking invoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
+    public Booking invoice(Invoice invoice) {
+        this.invoice = invoice;
         return this;
     }
 
-    public Booking addInvoice(Invoice invoice) {
-        this.invoices.add(invoice);
-        invoice.setBooking(this);
-        return this;
-    }
-
-    public void setInvoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
+    public void setInvoice(Invoice invoice) {
+        this.invoice = invoice;
     }
 
     public Customer getCustomer() {

@@ -34,10 +34,6 @@ public class Invoice implements Serializable {
 
     @ManyToOne
     @JsonIgnoreProperties("invoices")
-    private Booking booking;
-
-    @ManyToOne
-    @JsonIgnoreProperties("invoices")
     private Hotel hotel;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
@@ -73,19 +69,6 @@ public class Invoice implements Serializable {
 
     public void setInvoiceState(State invoiceState) {
         this.invoiceState = invoiceState;
-    }
-
-    public Booking getBooking() {
-        return booking;
-    }
-
-    public Invoice booking(Booking booking) {
-        this.booking = booking;
-        return this;
-    }
-
-    public void setBooking(Booking booking) {
-        this.booking = booking;
     }
 
     public Hotel getHotel() {

@@ -11,8 +11,6 @@ import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 import { JhiAlertService } from 'ng-jhipster';
 import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
 import { InvoiceService } from './invoice.service';
-import { IBooking } from 'app/shared/model/booking.model';
-import { BookingService } from 'app/entities/booking/booking.service';
 import { IHotel } from 'app/shared/model/hotel.model';
 import { HotelService } from 'app/entities/hotel/hotel.service';
 
@@ -23,22 +21,18 @@ import { HotelService } from 'app/entities/hotel/hotel.service';
 export class InvoiceUpdateComponent implements OnInit {
   isSaving: boolean;
 
-  bookings: IBooking[];
-
   hotels: IHotel[];
 
   editForm = this.fb.group({
     id: [],
     invoiceDate: [null, [Validators.required]],
     invoiceState: [null, [Validators.required]],
-    bookingId: [],
     hotelId: []
   });
 
   constructor(
     protected jhiAlertService: JhiAlertService,
     protected invoiceService: InvoiceService,
-    protected bookingService: BookingService,
     protected hotelService: HotelService,
     protected activatedRoute: ActivatedRoute,
     private fb: FormBuilder
@@ -49,13 +43,6 @@ export class InvoiceUpdateComponent implements OnInit {
     this.activatedRoute.data.subscribe(({ invoice }) => {
       this.updateForm(invoice);
     });
-    this.bookingService
-      .query()
-      .pipe(
-        filter((mayBeOk: HttpResponse<IBooking[]>) => mayBeOk.ok),
-        map((response: HttpResponse<IBooking[]>) => response.body)
-      )
-      .subscribe((res: IBooking[]) => (this.bookings = res), (res: HttpErrorResponse) => this.onError(res.message));
     this.hotelService
       .query()
       .pipe(
@@ -70,7 +57,6 @@ export class InvoiceUpdateComponent implements OnInit {
       id: invoice.id,
       invoiceDate: invoice.invoiceDate != null ? invoice.invoiceDate.format(DATE_TIME_FORMAT) : null,
       invoiceState: invoice.invoiceState,
-      bookingId: invoice.bookingId,
       hotelId: invoice.hotelId
     });
   }
@@ -96,7 +82,6 @@ export class InvoiceUpdateComponent implements OnInit {
       invoiceDate:
         this.editForm.get(['invoiceDate']).value != null ? moment(this.editForm.get(['invoiceDate']).value, DATE_TIME_FORMAT) : undefined,
       invoiceState: this.editForm.get(['invoiceState']).value,
-      bookingId: this.editForm.get(['bookingId']).value,
       hotelId: this.editForm.get(['hotelId']).value
     };
   }
@@ -115,10 +100,6 @@ export class InvoiceUpdateComponent implements OnInit {
   }
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
-  }
-
-  trackBookingById(index: number, item: IBooking) {
-    return item.id;
   }
 
   trackHotelById(index: number, item: IHotel) {

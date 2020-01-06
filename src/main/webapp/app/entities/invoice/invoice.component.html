@@ -21,7 +21,6 @@
             <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="invoiceDate"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="invoiceState"><span jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="bookingId"><span jhiTranslate="hotelManagementApp.invoice.booking">Booking</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="hotelId"><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"></th>
             </tr>
@@ -31,11 +30,6 @@
                 <td><a [routerLink]="['/invoice', invoice.id, 'view' ]">{{invoice.id}}</a></td>
                 <td>{{invoice.invoiceDate | date:'medium'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.State.' + invoice.invoiceState}}">{{invoice.invoiceState}}</td>
-                <td>
-                    <div *ngIf="invoice.bookingId">
-                        <a [routerLink]="['/booking', invoice.bookingId , 'view' ]" >{{invoice.bookingId}}</a>
-                    </div>
-                </td>
                 <td>
                     <div *ngIf="invoice.hotelId">
                         <a [routerLink]="['/hotel', invoice.hotelId , 'view' ]" >{{invoice.hotelId}}</a>

@@ -40,13 +40,6 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.invoice.booking" for="field_booking">Booking</label>
-                    <select class="form-control" id="field_booking" name="booking" formControlName="bookingId">
-                        <option [ngValue]="null"></option>
-                        <option [ngValue]="bookingOption.id" *ngFor="let bookingOption of bookings; trackBy: trackBookingById">{{bookingOption.id}}</option>
-                    </select>
-                </div>
-                <div class="form-group">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.invoice.hotel" for="field_hotel">Hotel</label>
                     <select class="form-control" id="field_hotel" name="hotel" formControlName="hotelId">
                         <option [ngValue]="null"></option>

@@ -55,10 +55,12 @@
     ],
     "relationships": [
         {
-            "relationshipType": "one-to-many",
+            "relationshipType": "one-to-one",
             "otherEntityName": "invoice",
             "otherEntityRelationshipName": "booking",
-            "relationshipName": "invoices"
+            "relationshipName": "invoice",
+            "otherEntityField": "id",
+            "ownerSide": true
         },
         {
             "relationshipType": "many-to-one",

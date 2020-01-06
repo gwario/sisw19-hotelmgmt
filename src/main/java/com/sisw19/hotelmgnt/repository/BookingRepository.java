@@ -1,7 +1,9 @@
 package com.sisw19.hotelmgnt.repository;
 
 import com.sisw19.hotelmgnt.domain.Booking;
+
 import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

@@ -13,12 +13,6 @@
                 <dd>
                     <span jhiTranslate="{{'hotelManagementApp.State.' + invoice.invoiceState}}">{{invoice.invoiceState}}</span>
                 </dd>
-                <dt><span jhiTranslate="hotelManagementApp.invoice.booking">Booking</span></dt>
-                <dd>
-                    <div *ngIf="invoice.bookingId">
-                        <a [routerLink]="['/booking', invoice.bookingId, 'view']">{{invoice.bookingId}}</a>
-                    </div>
-                </dd>
                 <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
                 <dd>
                     <div *ngIf="invoice.hotelId">
