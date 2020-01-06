@@ -29,9 +29,8 @@
       "cancellationDays": "Tage",
       "bookingState": "Status",
       "invoices": "Rechnungen",
-      "customers": "Gäste",
-      "customer": "Gast",
-      "rooms": "Zimmer"
+      "customer": "Kunde",
+      "rooms": "Zimmerbelegung"
     }
   }
 }

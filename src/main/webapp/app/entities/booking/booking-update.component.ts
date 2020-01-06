@@ -13,9 +13,10 @@ import { IBooking, Booking } from 'app/shared/model/booking.model';
 import { BookingService } from './booking.service';
 import { ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
-import { IRoom } from 'app/shared/model/room.model';
+import { IRoom, Room } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
 import { State } from 'app/shared/model/enumerations/state.model';
+import { IRoomOccupancy, RoomOccupancy } from 'app/shared/model/room-occupancy.model';
 
 @Component({
   selector: 'jhi-booking-update',
@@ -24,9 +25,13 @@ import { State } from 'app/shared/model/enumerations/state.model';
 export class BookingUpdateComponent implements OnInit {
   isSaving: boolean;
 
+  // used to populate dropdowns
   customers: ICustomer[];
+  availableRooms: IRoom[];
 
-  rooms: IRoom[];
+  roomOccupancies: IRoomOccupancy[] = [];
+  noRoom: IRoom = new Room(-1);
+  roomToAdd: IRoom = this.noRoom;
 
   editForm = this.fb.group({
     id: [],
@@ -37,9 +42,10 @@ export class BookingUpdateComponent implements OnInit {
     durationNights: [null],
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
-    customer: [],
-    customerId: [],
-    rooms: []
+    customerId: [null, [Validators.required]],
+    occupancyNumberAdults: [0, [Validators.required, Validators.min(1), Validators.max(2)]],
+    occupancyNumberChildren: [0, [Validators.required, Validators.min(0), Validators.max(1)]],
+    roomToAdd: []
   });
 
   constructor(
@@ -69,7 +75,7 @@ export class BookingUpdateComponent implements OnInit {
         filter((mayBeOk: HttpResponse<IRoom[]>) => mayBeOk.ok),
         map((response: HttpResponse<IRoom[]>) => response.body)
       )
-      .subscribe((res: IRoom[]) => (this.rooms = res), (res: HttpErrorResponse) => this.onError(res.message));
+      .subscribe((res: IRoom[]) => (this.availableRooms = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(booking: IBooking) {
@@ -83,9 +89,9 @@ export class BookingUpdateComponent implements OnInit {
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
       customer: booking.customer,
-      customerId: booking.customer.id,
-      rooms: booking.rooms
+      customerId: booking.customer.id
     });
+    this.roomOccupancies = booking.rooms;
   }
 
   previousState() {
@@ -114,7 +120,7 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: this.editForm.get(['cancellationNoticeNights']).value,
       bookingState: this.editForm.get(['bookingState']).value,
       customer: { id: this.editForm.get(['customerId']).value },
-      rooms: this.editForm.get(['rooms']).value
+      rooms: this.roomOccupancies
     };
   }
 
@@ -151,5 +157,22 @@ export class BookingUpdateComponent implements OnInit {
       }
     }
     return option;
+  }
+
+  onAddRoom(room: IRoom) {
+    if (!room || room === this.noRoom) return;
+    this.roomToAdd = this.noRoom;
+    this.roomOccupancies.push(new RoomOccupancy(null, 1, 0, room));
+  }
+
+  onRemoveOccupancy(occupancy: IRoomOccupancy) {
+    const index = this.roomOccupancies.indexOf(occupancy, 0);
+    if (index > -1) {
+      this.roomOccupancies.splice(index, 1);
+    }
+  }
+
+  isOccupied(room: IRoom): boolean {
+    return this.roomOccupancies.filter(r => r.room.id === room.id).length > 0;
   }
 }

@@ -1,8 +1,12 @@
 package com.sisw19.hotelmgnt.domain;
+
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
 import javax.persistence.*;
-import javax.validation.constraints.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
@@ -57,11 +61,9 @@ public class Booking implements Serializable {
 
     @ManyToOne
     @NotNull
-//    @JsonIgnoreProperties("bookings")
     private Customer customer;
 
-    @Size(min=1)
-    @OneToMany(mappedBy = "booking")
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<RoomOccupancy> rooms = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
@@ -160,15 +162,9 @@ public class Booking implements Serializable {
         return this;
     }
 
-    public Booking addInvoices(Invoice invoice) {
+    public Booking addInvoice(Invoice invoice) {
         this.invoices.add(invoice);
         invoice.setBooking(this);
-        return this;
-    }
-
-    public Booking removeInvoices(Invoice invoice) {
-        this.invoices.remove(invoice);
-        invoice.setBooking(null);
         return this;
     }
 
@@ -198,15 +194,14 @@ public class Booking implements Serializable {
         return this;
     }
 
-    public Booking addRooms(RoomOccupancy roomOccupancy) {
+    public Booking addRoom(RoomOccupancy roomOccupancy) {
         this.rooms.add(roomOccupancy);
         roomOccupancy.setBooking(this);
         return this;
     }
 
-    public Booking removeRooms(RoomOccupancy roomOccupancy) {
-        this.rooms.remove(roomOccupancy);
-        roomOccupancy.setBooking(null);
+    public Booking addRooms(Set<RoomOccupancy> roomOccupancies) {
+        roomOccupancies.forEach(this::addRoom);
         return this;
     }
 

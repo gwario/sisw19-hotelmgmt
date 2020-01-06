@@ -1,9 +1,9 @@
 package com.sisw19.hotelmgnt.service.mapper;
 
-import com.sisw19.hotelmgnt.domain.*;
+import com.sisw19.hotelmgnt.domain.Booking;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * Mapper for the entity {@link Booking} and its DTO {@link BookingDTO}.
@@ -14,10 +14,8 @@ public interface BookingMapper extends EntityMapper<BookingDTO, Booking> {
     BookingDTO toDto(Booking booking);
 
     @Mapping(target = "invoices", ignore = true)
-    @Mapping(target = "removeInvoices", ignore = true)
     @Mapping(target = "customer", ignore = true)
     @Mapping(target = "rooms", ignore = true)
-    @Mapping(target = "removeRooms", ignore = true)
     Booking toEntity(BookingDTO bookingDTO);
 
     default Booking fromId(Long id) {

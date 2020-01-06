@@ -14,9 +14,10 @@ import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.service.mapper.CustomerMapper;
+import com.sisw19.hotelmgnt.service.mapper.RoomMapper;
 import com.sisw19.hotelmgnt.service.mapper.RoomOccupancyMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
-import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -32,8 +33,7 @@ import org.springframework.validation.Validator;
 
 import javax.persistence.EntityManager;
 import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.ZoneId;
+import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
@@ -46,6 +46,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 /**
  * Integration tests for the {@link BookingResource} REST controller.
  */
@@ -58,11 +59,11 @@ public class BookingResourceIT {
     private static final BigDecimal DEFAULT_PRICE = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE = new BigDecimal(1);
 
-    private static final ZonedDateTime DEFAULT_START_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
-    private static final ZonedDateTime UPDATED_START_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
+    private static final ZonedDateTime DEFAULT_START_DATE = LocalDate.of(2020, 1, 1).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime UPDATED_START_DATE = LocalDate.of(2020, 2, 1).atStartOfDay(ZoneOffset.UTC);
 
-    private static final ZonedDateTime DEFAULT_END_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(172800000L), ZoneOffset.UTC);
-    private static final ZonedDateTime UPDATED_END_DATE = ZonedDateTime.now(ZoneId.systemDefault()).plusDays(2).withNano(0);
+    private static final ZonedDateTime DEFAULT_END_DATE = LocalDate.of(2020, 1, 5).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime UPDATED_END_DATE = LocalDate.of(2020, 2, 9).atStartOfDay(ZoneOffset.UTC);
 
     private static final Integer DEFAULT_CANCELLATION_NOTICE_NIGHTS = 0;
     private static final Integer UPDATED_CANCELLATION_NOTICE_NIGHTS = 1;
@@ -80,7 +81,7 @@ public class BookingResourceIT {
     private CustomerMapper customerMapper;
 
     @Autowired
-    private RoomOccupancyMapper roomOccupancyMapper;
+    private RoomMapper roomMapper;
 
     @Autowired
     private BookingService bookingService;
@@ -105,7 +106,6 @@ public class BookingResourceIT {
     private Booking booking;
     private Customer existingCustomer;
     private Room existingRoom;
-    private RoomOccupancy roomOccupancy;
 
     @BeforeEach
     public void setup() {
@@ -156,10 +156,8 @@ public class BookingResourceIT {
     public void initTest() {
         existingCustomer = CustomerResourceIT.createEntity(em);
         existingRoom = RoomResourceIT.createEntity(em);
-        roomOccupancy = RoomOccupancyResourceIT.createEntity(em);
         em.persist(existingCustomer);
         em.persist(existingRoom);
-        em.persist(roomOccupancy);
 
         booking = createEntity(em);
     }
@@ -168,15 +166,19 @@ public class BookingResourceIT {
     @Transactional
     public void createBooking() throws Exception {
         int databaseSizeBeforeCreate = bookingRepository.findAll().size();
-
+        System.out.println("=Create=====================================================");
         // Create the Booking
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
 
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomDTO room = roomMapper.toDto(existingRoom);
+
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        roomOccupancyDTO.setRoom(room);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setNumberAdults(1);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -200,7 +202,6 @@ public class BookingResourceIT {
         assertThat(testBooking.getCustomer()).isNotNull();
         assertThat(testBooking.getCustomer().getId()).isEqualTo(existingCustomer.getId());
         assertThat(testBooking.getRooms().size()).isEqualTo(1);
-//        assertThat(testBooking.getRooms().get(0).getId()).isEqualTo(existingRoom.getId());
     }
 
     @Test
@@ -211,10 +212,13 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
 
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(RoomOccupancyResourceIT.createEntity(em));
-        roomOccupancyDTO.roomId(999L);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        room.setId(999L);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -237,9 +241,12 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
 
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -267,9 +274,13 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
 
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
+
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -295,9 +306,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -323,9 +336,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -351,9 +366,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -380,9 +397,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -408,9 +427,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -436,9 +457,11 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
-        roomOccupancy.room(existingRoom);
-
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
+        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
+        RoomDTO room = roomMapper.toDto(existingRoom);
+        roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(1);
+        roomOccupancyDTO.setRoom(room);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -456,9 +479,7 @@ public class BookingResourceIT {
     @Transactional
     public void getAllBookings() throws Exception {
         // Initialize the database
-        roomOccupancy.room(existingRoom);
         booking.customer(existingCustomer);
-        booking.addRooms(roomOccupancy);
 
         bookingRepository.saveAndFlush(booking);
 
@@ -479,9 +500,7 @@ public class BookingResourceIT {
     @Transactional
     public void getBooking() throws Exception {
         // Initialize the database
-        roomOccupancy.room(existingRoom);
         booking.customer(existingCustomer);
-        booking.addRooms(roomOccupancy);
 
         bookingRepository.saveAndFlush(booking);
 
@@ -510,14 +529,17 @@ public class BookingResourceIT {
     @Transactional
     public void updateBooking() throws Exception {
         // Initialize the database
+        RoomOccupancy roomOccupancy = new RoomOccupancy();
+        roomOccupancy.setNumberAdults(1);
+        roomOccupancy.setNumberChildren(1);
         roomOccupancy.room(existingRoom);
         booking.customer(existingCustomer);
-        booking.addRooms(roomOccupancy);
+        booking.addRoom(roomOccupancy);
 
         bookingRepository.saveAndFlush(booking);
 
         int databaseSizeBeforeUpdate = bookingRepository.findAll().size();
-
+        System.out.println("=Update=====================================================");
         // Update the booking
         Booking updatedBooking = bookingRepository.findById(booking.getId()).get();
         // Disconnect from session so that the updates on updatedBooking are not directly saved in db
@@ -556,9 +578,9 @@ public class BookingResourceIT {
     @Transactional
     public void updateBookingWithNotExistingCustomerReturns404() throws Exception {
         // Initialize the database
-        roomOccupancy.room(existingRoom);
+//        roomOccupancy.room(existingRoom);
         booking.customer(existingCustomer);
-        booking.addRooms(roomOccupancy);
+//        booking.addRoom(roomOccupancy);
 
         bookingRepository.saveAndFlush(booking);
 
@@ -609,9 +631,9 @@ public class BookingResourceIT {
     public void cancelBooking() throws Exception {
         // Initialize the database
         booking.setBookingState(State.ACTIVE);
-        roomOccupancy.room(existingRoom);
+//        roomOccupancy.room(existingRoom);
         booking.customer(existingCustomer);
-        booking.addRooms(roomOccupancy);
+//        booking.addRoom(roomOccupancy);
 
         bookingRepository.saveAndFlush(booking);
 

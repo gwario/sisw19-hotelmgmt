@@ -48,6 +48,11 @@ public class RoomDTO implements Serializable {
         this.id = id;
     }
 
+    public RoomDTO id(Long id) {
+        this.id = id;
+        return this;
+    }
+
     public String getNumber() {
         return number;
     }

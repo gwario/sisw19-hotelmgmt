@@ -1,6 +1,8 @@
 package com.sisw19.hotelmgnt.service.dto;
+
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
+import javax.validation.Valid;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -36,13 +38,15 @@ public class BookingDTO implements Serializable {
     private State bookingState;
 
     @NotNull
-    private Integer cancellationNoticeNights; // optional, default set by business logic
+    @Min(value = 0)
+    private Integer cancellationNoticeNights;
 
     @NotNull
     private CustomerDTO customer;
 
     @NotNull
     @Size(min = 1)
+    @Valid
     private Set<RoomOccupancyDTO> rooms = new HashSet<>();
 
 

@@ -16,7 +16,6 @@
         "employee": "Employee",
         "vacation": "Vacation",
         "workload": "Workload",
-        "roomOccupancy": "Room Occupancy",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {
@@ -154,7 +153,8 @@
     "emailexists": "Email is already in use!",
     "idexists": "A new {{ entityName }} cannot already have an ID",
     "unique_field_exists": "Another {{ entityName }} with the same {{ fieldName }} already exists!",
-    "idnull": "Invalid ID"
+    "idnull": "Invalid ID",
+    "business": "Fehler in Geschäftsfall"
   },
   "footer": "This is your footer"
 }

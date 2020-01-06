@@ -4,6 +4,7 @@ import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
+import javax.validation.constraints.Size;
 
 /**
  * A DTO for the {@link com.sisw19.hotelmgnt.domain.RoomOccupancy} entity.
@@ -23,7 +24,8 @@ public class RoomOccupancyDTO implements Serializable {
     private Integer numberChildren;
 
     @NotNull
-    private Long roomId;
+    private RoomDTO room;
+
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -60,18 +62,14 @@ public class RoomOccupancyDTO implements Serializable {
         this.numberChildren = numberChildren;
     }
 
-    public Long getRoomId() {
-        return roomId;
+    public RoomDTO getRoom() {
+        return room;
     }
 
-    public RoomOccupancyDTO roomId(Long roomId) {
-        this.roomId = roomId;
-        return this;
+    public void setRoom(RoomDTO room) {
+        this.room = room;
     }
 
-    public void setRoomId(Long roomId) {
-        this.roomId = roomId;
-    }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 
     @Override
@@ -96,7 +94,7 @@ public class RoomOccupancyDTO implements Serializable {
             "id=" + getId() +
             ", numberAdults=" + getNumberAdults() +
             ", numberChildren=" + getNumberChildren() +
-            ", roomId=" + getRoomId() +
+            ", room=" + getRoom() +
             "}";
     }
 }

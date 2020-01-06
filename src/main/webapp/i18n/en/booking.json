@@ -29,9 +29,8 @@
       "cancellationDays": "Days",
       "bookingState": "State",
       "invoices": "Invoices",
-      "customers": "Guests",
-      "customer": "Guest",
-      "rooms": "Room"
+      "customer": "Customer",
+      "rooms": "Room Occupancy"
     }
   }
 }

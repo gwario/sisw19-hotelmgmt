@@ -13,6 +13,8 @@ import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.exception.BadRequestValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import com.sisw19.hotelmgnt.service.mapper.RoomOccupancyMapper;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -21,10 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -43,17 +42,20 @@ public class BookingService {
     private final RoomOccupancyRepository roomOccupancyRepository;
 
     private final BookingMapper bookingMapper;
+    private final RoomOccupancyMapper roomOccupancyMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
                           RoomRepository roomRepository,
                           RoomOccupancyRepository roomOccupancyRepository,
-                          BookingMapper bookingMapper) {
+                          BookingMapper bookingMapper,
+                          RoomOccupancyMapper roomOccupancyMapper) {
         this.bookingRepository = bookingRepository;
         this.customerRepository = customerRepository;
         this.roomRepository = roomRepository;
         this.roomOccupancyRepository = roomOccupancyRepository;
         this.bookingMapper = bookingMapper;
+        this.roomOccupancyMapper = roomOccupancyMapper;
     }
 
     /**
@@ -66,40 +68,79 @@ public class BookingService {
         log.debug("Request to save Booking : {}", bookingDTO);
         Booking booking = bookingMapper.toEntity(bookingDTO);
 
+        System.out.println("=Before fetch relations======================================================");
+        System.out.println(ToStringBuilder.reflectionToString(bookingDTO));
+        System.out.println("=============================================================================");
+        System.out.println(ToStringBuilder.reflectionToString(booking));
+        System.out.println("=============================================================================");
 
         fetchRelations(booking, bookingDTO);
+
+        System.out.println("=After fetch relations=======================================================");
+        System.out.println(ToStringBuilder.reflectionToString(bookingDTO));
+        System.out.println("=============================================================================");
+        System.out.println(ToStringBuilder.reflectionToString(booking));
+        System.out.println("=============================================================================");
+
+        createNewRelations(booking, bookingDTO);
+
+        System.out.println("=After create new relations==================================================");
+        System.out.println(ToStringBuilder.reflectionToString(bookingDTO));
+        System.out.println("=============================================================================");
+        System.out.println(ToStringBuilder.reflectionToString(booking));
+        System.out.println("=============================================================================");
+
         validate(booking, bookingDTO);
+
+        System.out.println("=After validate==============================================================");
+        System.out.println(ToStringBuilder.reflectionToString(bookingDTO));
+        System.out.println("=============================================================================");
+        System.out.println(ToStringBuilder.reflectionToString(booking));
+        System.out.println("=============================================================================");
 
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);
     }
 
+    private void createNewRelations(Booking booking, BookingDTO bookingDTO) {
+
+        List<RoomOccupancyDTO> bindingsToCreateDTO = bookingDTO.getRooms().stream()
+            .filter(r -> booking.getRooms().stream().noneMatch(dto -> r.getId().equals(dto.getId())))
+            .collect(Collectors.toList());
+
+        Set<RoomOccupancy> ros = bindingsToCreateDTO.stream().map(ro -> {
+            Room room = roomRepository.findById(ro.getRoom().getId()).orElseThrow();
+            RoomOccupancy tostore = roomOccupancyMapper.toEntity(ro);
+            tostore.setRoom(room);
+            return tostore;
+        }).collect(Collectors.toSet());
+        roomOccupancyRepository.saveAll(ros);
+
+        booking.addRooms(ros);
+    }
+
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
         Customer customer = customerRepository.findById(bookingDTO.getCustomer().getId())
             .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomer().getId()));
-        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomOccupancyDTO::getRoomId).collect(Collectors.toList()));
-        Map<Long, Room> roomMap = rooms.stream().collect(Collectors.toMap(Room::getId, room -> room));
+        List<RoomOccupancy> fetchedRoomOccupancies = roomOccupancyRepository.findAllById(bookingDTO.getRooms().stream().map(RoomOccupancyDTO::getId).collect(Collectors.toList()));
+        Set<RoomOccupancy> fetchedRoomOccupancySet = new HashSet<>();
+        fetchedRoomOccupancySet.addAll(fetchedRoomOccupancies);
 
+        booking.setRooms(fetchedRoomOccupancySet);
         booking.setCustomer(customer);
-
-        bookingDTO.getRooms()
-            .forEach(roomOccupancyDTO ->
-                booking.addRooms(new RoomOccupancy()
-                    .room(roomMap.get(roomOccupancyDTO.getRoomId()))
-                    .booking(booking)
-                    .numberAdults(roomOccupancyDTO.getNumberAdults())
-                    .numberChildren(roomOccupancyDTO.getNumberChildren())));
     }
 
     private void validate(Booking booking, BookingDTO bookingDTO) {
-        if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
-            throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
-        }
+//        if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
+//            throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
+//        }
         // TODO check room to be free during period
 
         // TODO calculate price automatically??
 
-        //TODO validate price of booking or remove price field
+        // TODO validate unique rooms
+        // TODO check rooms to be free during period
+        // TODO validate price of booking or remove price field
 
 
         booking.getRooms()
@@ -115,7 +156,7 @@ public class BookingService {
                 if (room.getMaxCapacity() < roomOccupancy.getNumberAdults() + roomOccupancy.getNumberChildren()) {
                     throw new BadRequestValidationException("Capacity ("+room.getMaxCapacity()+") of room "+room.getNumber()+" exceeded (with "+roomOccupancy.getNumberAdults()+" Ad, "+roomOccupancy.getNumberChildren()+" Ch)!","booking","capacity_exceeded");
                 }
-                });
+            });
 
         // validate endDate after startDate
         if(booking.getEndDate().isBefore(booking.getStartDate())) {
