@@ -11,6 +11,7 @@ import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
+import com.sisw19.hotelmgnt.service.exception.BadRequestValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -69,10 +70,6 @@ public class BookingService {
         fetchRelations(booking, bookingDTO);
         validate(booking, bookingDTO);
 
-        // TODO check room to be free during period
-
-        // TODO calculate price automatically??
-
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);
     }
@@ -98,25 +95,35 @@ public class BookingService {
         if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
             throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
+        // TODO check room to be free during period
+
+        // TODO calculate price automatically??
 
         //TODO validate price of booking or remove price field
 
-        // validate not exceeding room's max guest number
+
         booking.getRooms()
             .forEach(roomOccupancy -> {
                 Room room = roomOccupancy.getRoom();
+
+                // validate room exists
+                if(room == null || room.getId() == null || roomRepository.findById(room.getId()).isEmpty()) {
+                    throw new NoSuchElementException("Room does not exist!");
+                }
+
+                // validate not exceeding room's max guest number
                 if (room.getMaxCapacity() < roomOccupancy.getNumberAdults() + roomOccupancy.getNumberChildren()) {
-                    throw new IllegalArgumentException("Capacity ("+room.getMaxCapacity()+") of room "+room.getNumber()+" exceeded (with "+roomOccupancy.getNumberAdults()+" Ad, "+roomOccupancy.getNumberChildren()+" Ch)!");
+                    throw new BadRequestValidationException("Capacity ("+room.getMaxCapacity()+") of room "+room.getNumber()+" exceeded (with "+roomOccupancy.getNumberAdults()+" Ad, "+roomOccupancy.getNumberChildren()+" Ch)!","booking","capacity_exceeded");
                 }
                 });
 
         // validate endDate after startDate
         if(booking.getEndDate().isBefore(booking.getStartDate())) {
-            throw new IllegalArgumentException("End date is before start date!");
+            throw new BadRequestValidationException("End date is before start date!", "booking", "end_before_start");
         }
         // validate duration is at least one day
         if(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond() < 24*60*60) {
-            throw new IllegalArgumentException("Duration is less than a day!");
+            throw new BadRequestValidationException("Duration is less than a day!","booking","less_than_day");
         }
     }
 

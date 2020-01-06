@@ -35,6 +35,7 @@ public class BookingDTO implements Serializable {
     @NotNull
     private State bookingState;
 
+    @NotNull
     private Integer cancellationNoticeNights; // optional, default set by business logic
 
     @NotNull

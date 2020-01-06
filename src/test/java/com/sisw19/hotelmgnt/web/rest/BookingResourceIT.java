@@ -16,6 +16,7 @@ import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.service.mapper.CustomerMapper;
 import com.sisw19.hotelmgnt.service.mapper.RoomOccupancyMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
+import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -61,7 +62,7 @@ public class BookingResourceIT {
     private static final ZonedDateTime UPDATED_START_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
 
     private static final ZonedDateTime DEFAULT_END_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(172800000L), ZoneOffset.UTC);
-    private static final ZonedDateTime UPDATED_END_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
+    private static final ZonedDateTime UPDATED_END_DATE = ZonedDateTime.now(ZoneId.systemDefault()).plusDays(2).withNano(0);
 
     private static final Integer DEFAULT_CANCELLATION_NOTICE_NIGHTS = 0;
     private static final Integer UPDATED_CANCELLATION_NOTICE_NIGHTS = 1;
@@ -210,17 +211,13 @@ public class BookingResourceIT {
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
         bookingDTO.setCustomer(customerDTO);
+        roomOccupancy.room(existingRoom);
 
-        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(roomOccupancy);
-        System.out.println(roomOccupancyDTO);
-        roomOccupancyDTO.setRoomId(999L);
-        roomOccupancyDTO.setNumberAdults(1);
-
+        RoomOccupancyDTO roomOccupancyDTO = roomOccupancyMapper.toDto(RoomOccupancyResourceIT.createEntity(em));
+        roomOccupancyDTO.roomId(999L);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
-
-
 
         restBookingMockMvc.perform(post("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
@@ -374,11 +371,11 @@ public class BookingResourceIT {
     @Transactional
     public void checkEndDateAfterStartDate() throws Exception {
         int databaseSizeBeforeTest = bookingRepository.findAll().size();
-        // set the field null
-        booking.setEndDate(ZonedDateTime.now());
-        booking.setStartDate(ZonedDateTime.now().plusDays(1));
-
         // Create the Booking, which fails.
+
+        booking.setEndDate(ZonedDateTime.now());
+        booking.setStartDate(ZonedDateTime.now().plusDays(2));
+
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         CustomerDTO customerDTO = customerMapper.toDto(existingCustomer);
@@ -553,7 +550,6 @@ public class BookingResourceIT {
         assertThat(testBooking.getCustomer()).isNotNull();
         assertThat(testBooking.getCustomer().getId()).isEqualTo(existingCustomer.getId());
         assertThat(testBooking.getRooms().size()).isEqualTo(1);
-        assertThat(testBooking.getRooms().contains(existingRoom)).isTrue();
     }
 
     @Test
@@ -582,13 +578,6 @@ public class BookingResourceIT {
         CustomerDTO customer = new CustomerDTO();
         customer.setId(999L);
         bookingDTO.setCustomer(customer);
-//        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-//        roomOccupancyDTO.setRoomId(existingRoom.getId());
-//        roomOccupancyDTO.setNumberAdults(1);
-//        Set<RoomOccupancyDTO> rooms = new HashSet<>();
-//        rooms.add(roomOccupancyDTO);
-//        bookingDTO.setRooms(rooms);
-
 
         restBookingMockMvc.perform(put("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
