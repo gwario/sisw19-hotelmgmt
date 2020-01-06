@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRouteSnapshot, NavigationEnd, NavigationError, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRouteSnapshot, NavigationEnd, NavigationError } from '@angular/router';
 
 import { JhiLanguageHelper } from 'app/core/language/language.helper';
 import { AccountService } from 'app/core/auth/account.service';
@@ -12,12 +12,7 @@ import { InvoicePrintComponent } from 'app/entities/invoice/invoice-print/invoic
 export class JhiMainComponent implements OnInit {
   private isPrintView = false;
 
-  constructor(
-    private jhiLanguageHelper: JhiLanguageHelper,
-    private router: Router,
-    private accountService: AccountService,
-    private route: ActivatedRoute
-  ) {}
+  constructor(private jhiLanguageHelper: JhiLanguageHelper, private router: Router, private accountService: AccountService) {}
 
   private getPageTitle(routeSnapshot: ActivatedRouteSnapshot) {
     let title: string = routeSnapshot.data && routeSnapshot.data['pageTitle'] ? routeSnapshot.data['pageTitle'] : 'hotelManagementApp';

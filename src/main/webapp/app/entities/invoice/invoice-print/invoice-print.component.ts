@@ -10,11 +10,11 @@ export class InvoicePrintComponent implements OnInit, OnDestroy {
 
   rooms = ['101', '102'];
 
-  constructor() {}
-
-  ngOnInit() {
+  constructor() {
     InvoicePrintComponent.inPrint = true;
   }
+
+  ngOnInit() {}
 
   ngOnDestroy(): void {
     InvoicePrintComponent.inPrint = false;
