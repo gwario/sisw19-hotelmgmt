@@ -1,10 +1,12 @@
 package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.HotelManagementApp;
+import com.sisw19.hotelmgnt.domain.Booking;
+import com.sisw19.hotelmgnt.domain.Customer;
+import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.domain.RoomOccupancy;
 import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -60,6 +62,9 @@ public class RoomOccupancyResourceIT {
     private MockMvc restRoomOccupancyMockMvc;
 
     private RoomOccupancy roomOccupancy;
+    private Room room;
+    private Booking booking;
+    private Customer customer;
 
     @BeforeEach
     public void setup() {
@@ -101,12 +106,19 @@ public class RoomOccupancyResourceIT {
     @BeforeEach
     public void initTest() {
         roomOccupancy = createEntity(em);
+        room = RoomResourceIT.createEntity(em);
+        customer = CustomerResourceIT.createEntity(em);
+
+        em.persist(room);
+        em.persist(customer);
     }
 
     @Test
     @Transactional
     public void createRoomOccupancy() throws Exception {
         int databaseSizeBeforeCreate = roomOccupancyRepository.findAll().size();
+
+        roomOccupancy.room(room);
 
         // Create the RoomOccupancy
         restRoomOccupancyMockMvc.perform(post("/api/room-occupancies")
@@ -182,6 +194,7 @@ public class RoomOccupancyResourceIT {
     @Transactional
     public void getAllRoomOccupancies() throws Exception {
         // Initialize the database
+        roomOccupancy.room(room);
         roomOccupancyRepository.saveAndFlush(roomOccupancy);
 
         // Get all the roomOccupancyList
@@ -192,11 +205,12 @@ public class RoomOccupancyResourceIT {
             .andExpect(jsonPath("$.[*].numberAdults").value(hasItem(DEFAULT_NUMBER_ADULTS)))
             .andExpect(jsonPath("$.[*].numberChildren").value(hasItem(DEFAULT_NUMBER_CHILDREN)));
     }
-    
+
     @Test
     @Transactional
     public void getRoomOccupancy() throws Exception {
         // Initialize the database
+        roomOccupancy.room(room);
         roomOccupancyRepository.saveAndFlush(roomOccupancy);
 
         // Get the roomOccupancy
@@ -220,6 +234,7 @@ public class RoomOccupancyResourceIT {
     @Transactional
     public void updateRoomOccupancy() throws Exception {
         // Initialize the database
+        roomOccupancy.setRoom(room);
         roomOccupancyRepository.saveAndFlush(roomOccupancy);
 
         int databaseSizeBeforeUpdate = roomOccupancyRepository.findAll().size();
@@ -251,6 +266,10 @@ public class RoomOccupancyResourceIT {
         int databaseSizeBeforeUpdate = roomOccupancyRepository.findAll().size();
 
         // Create the RoomOccupancy
+        roomOccupancy.setNumberChildren(1);
+        roomOccupancy.setNumberAdults(1);
+        roomOccupancy.booking(booking);
+        roomOccupancy.room(room);
 
         // If the entity doesn't have an ID, it will throw BadRequestAlertException
         restRoomOccupancyMockMvc.perform(put("/api/room-occupancies")
@@ -267,6 +286,7 @@ public class RoomOccupancyResourceIT {
     @Transactional
     public void deleteRoomOccupancy() throws Exception {
         // Initialize the database
+        roomOccupancy.room(room);
         roomOccupancyRepository.saveAndFlush(roomOccupancy);
 
         int databaseSizeBeforeDelete = roomOccupancyRepository.findAll().size();

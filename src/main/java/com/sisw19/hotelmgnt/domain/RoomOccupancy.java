@@ -31,7 +31,7 @@ public class RoomOccupancy implements Serializable {
     @Column(name = "number_children", nullable = false)
     private Integer numberChildren;
 
-    @NotNull
+//    @NotNull
     @ManyToOne
 //    @JsonIgnoreProperties("rooms")
     private Booking booking;
