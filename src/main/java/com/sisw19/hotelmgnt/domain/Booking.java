@@ -167,12 +167,6 @@ public class Booking implements Serializable {
         return this;
     }
 
-    public Booking removeInvoice(Invoice invoice) {
-        this.invoices.remove(invoice);
-        invoice.setBooking(null);
-        return this;
-    }
-
     public void setInvoices(Set<Invoice> invoices) {
         this.invoices = invoices;
     }
@@ -207,12 +201,6 @@ public class Booking implements Serializable {
 
     public Booking addRooms(Set<RoomOccupancy> roomOccupancies) {
         roomOccupancies.forEach(this::addRoom);
-        return this;
-    }
-
-    public Booking removeRoom(RoomOccupancy roomOccupancy) {
-        this.rooms.remove(roomOccupancy);
-        roomOccupancy.setBooking(null);
         return this;
     }
 
