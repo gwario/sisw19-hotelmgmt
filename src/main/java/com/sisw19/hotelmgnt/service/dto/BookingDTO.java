@@ -1,7 +1,6 @@
 package com.sisw19.hotelmgnt.service.dto;
-import com.sisw19.hotelmgnt.domain.enumeration.State;
 
-import javax.validation.constraints.*;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Period;
@@ -9,6 +8,11 @@ import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import javax.validation.Valid;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 /**
  * A DTO for the {@link com.sisw19.hotelmgnt.domain.Booking} entity.
@@ -42,6 +46,7 @@ public class BookingDTO implements Serializable {
 
     @NotNull
     @Size(min = 1)
+    @Valid
     private Set<RoomOccupancyDTO> rooms = new HashSet<>();
 
 

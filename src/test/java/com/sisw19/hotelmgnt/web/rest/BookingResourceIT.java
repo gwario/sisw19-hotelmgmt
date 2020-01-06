@@ -1,5 +1,12 @@
 package com.sisw19.hotelmgnt.web.rest;
 
+import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
+import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Booking;
 import com.sisw19.hotelmgnt.domain.Customer;
@@ -13,6 +20,14 @@ import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javax.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -25,23 +40,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.Validator;
-
-import javax.persistence.EntityManager;
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
-import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
-import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.hasItem;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 /**
  * Integration tests for the {@link BookingResource} REST controller.
  */
@@ -54,11 +52,11 @@ public class BookingResourceIT {
     private static final BigDecimal DEFAULT_PRICE = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE = new BigDecimal(1);
 
-    private static final ZonedDateTime DEFAULT_START_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
-    private static final ZonedDateTime UPDATED_START_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
+    private static final ZonedDateTime DEFAULT_START_DATE = LocalDate.of(2020, 1, 1).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime UPDATED_START_DATE = LocalDate.of(2020, 2, 1).atStartOfDay(ZoneOffset.UTC);
 
-    private static final ZonedDateTime DEFAULT_END_DATE = ZonedDateTime.ofInstant(Instant.ofEpochMilli(0L), ZoneOffset.UTC);
-    private static final ZonedDateTime UPDATED_END_DATE = ZonedDateTime.now(ZoneId.systemDefault()).withNano(0);
+    private static final ZonedDateTime DEFAULT_END_DATE = LocalDate.of(2020, 1, 5).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime UPDATED_END_DATE = LocalDate.of(2020, 2, 5).atStartOfDay(ZoneOffset.UTC);
 
     private static final Integer DEFAULT_CANCELLATION_NOTICE_NIGHTS = 0;
     private static final Integer UPDATED_CANCELLATION_NOTICE_NIGHTS = 1;
@@ -166,10 +164,10 @@ public class BookingResourceIT {
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
         roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(0);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
-
 
         restBookingMockMvc.perform(post("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
@@ -190,31 +188,7 @@ public class BookingResourceIT {
         assertThat(testBooking.getCustomer()).isNotNull();
         assertThat(testBooking.getCustomer().getId()).isEqualTo(existingCustomer.getId());
         assertThat(testBooking.getRooms().size()).isEqualTo(1);
-//        assertThat(testBooking.getRooms().get(0).getId()).isEqualTo(existingRoom.getId());
-    }
-
-    @Test
-    @Transactional
-    public void createBookingWithNotExistingRoomReturns404() throws Exception {
-        // Create the Booking
-        BookingDTO bookingDTO = bookingMapper.toDto(booking);
-
-        CustomerDTO customer1 = new CustomerDTO();
-        customer1.setId(existingCustomer.getId());
-        bookingDTO.setCustomer(customer1);
-
-        RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
-        roomOccupancyDTO.setRoom(new RoomDTO().id(999L));
-        roomOccupancyDTO.setNumberAdults(1);
-        Set<RoomOccupancyDTO> rooms = new HashSet<>();
-        rooms.add(roomOccupancyDTO);
-        bookingDTO.setRooms(rooms);
-
-
-        restBookingMockMvc.perform(post("/api/bookings")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(bookingDTO)))
-            .andExpect(status().isNotFound());
+        assertThat(testBooking.getRooms().stream().findFirst().get().getRoom().getId()).isEqualTo(existingRoom.getId());
     }
 
     @Test
@@ -356,6 +330,7 @@ public class BookingResourceIT {
     @Transactional
     public void getAllBookings() throws Exception {
         // Initialize the database
+        booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);
 
         // Get all the bookingList
@@ -375,6 +350,7 @@ public class BookingResourceIT {
     @Transactional
     public void getBooking() throws Exception {
         // Initialize the database
+        booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);
 
         // Get the booking
@@ -402,6 +378,7 @@ public class BookingResourceIT {
     @Transactional
     public void updateBooking() throws Exception {
         // Initialize the database
+        booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);
 
         int databaseSizeBeforeUpdate = bookingRepository.findAll().size();
@@ -425,6 +402,7 @@ public class BookingResourceIT {
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
         roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(0);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
@@ -448,13 +426,14 @@ public class BookingResourceIT {
         assertThat(testBooking.getCustomer()).isNotNull();
         assertThat(testBooking.getCustomer().getId()).isEqualTo(existingCustomer.getId());
         assertThat(testBooking.getRooms().size()).isEqualTo(1);
-        assertThat(testBooking.getRooms().contains(existingRoom)).isTrue();
+        assertThat(testBooking.getRooms().stream().findFirst().get().getRoom().equals(existingRoom)).isTrue();
     }
 
     @Test
     @Transactional
     public void updateBookingWithNotExistingCustomerReturns404() throws Exception {
         // Initialize the database
+        booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);
 
         // Update the booking
@@ -473,13 +452,14 @@ public class BookingResourceIT {
         CustomerDTO customer2 = new CustomerDTO();
         customer2.setId(999L);
         bookingDTO.setCustomer(customer2);
+
         RoomOccupancyDTO roomOccupancyDTO = new RoomOccupancyDTO();
         roomOccupancyDTO.setRoom(new RoomDTO().id(existingRoom.getId()));
         roomOccupancyDTO.setNumberAdults(1);
+        roomOccupancyDTO.setNumberChildren(0);
         Set<RoomOccupancyDTO> rooms = new HashSet<>();
         rooms.add(roomOccupancyDTO);
         bookingDTO.setRooms(rooms);
-
 
         restBookingMockMvc.perform(put("/api/bookings")
             .contentType(TestUtil.APPLICATION_JSON_UTF8)
@@ -511,6 +491,7 @@ public class BookingResourceIT {
     public void cancelBooking() throws Exception {
         // Initialize the database
         booking.setBookingState(State.ACTIVE);
+        booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);
 
         assertThat(bookingRepository.getOne(booking.getId()).getBookingState()).isEqualTo(State.ACTIVE);

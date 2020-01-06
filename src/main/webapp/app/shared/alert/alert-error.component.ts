@@ -1,6 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { JhiEventManager, JhiAlert, JhiAlertService } from 'ng-jhipster';
+import { JhiAlert, JhiAlertService, JhiEventManager } from 'ng-jhipster';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -41,8 +41,8 @@ export class JhiAlertErrorComponent implements OnDestroy {
               entityKey = httpErrorResponse.headers.get(entry);
             }
           });
-          if (httpErrorResponse.error.type === 'business') {
-            this.addErrorAlert(httpErrorResponse.error.message, null, { msg: httpErrorResponse.error.title });
+          if (httpErrorResponse.error.errorKey === 'business') {
+            this.addErrorAlert('error.business', null, { msg: httpErrorResponse.error.title });
           } else if (errorHeader) {
             const entityName = translateService.instant('global.menu.entities.' + entityKey);
             this.addErrorAlert(errorHeader, errorHeader, { entityName });

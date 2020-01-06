@@ -7,13 +7,12 @@ import com.sisw19.hotelmgnt.domain.RoomOccupancy;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
-import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-import com.sisw19.hotelmgnt.service.dto.RoomOccupancyDTO;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
-import com.sisw19.hotelmgnt.web.rest.errors.ValidationException;
 import java.util.*;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -21,8 +20,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
-
-import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Booking}.
@@ -37,19 +34,16 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final CustomerRepository customerRepository;
     private final RoomRepository roomRepository;
-    private final RoomOccupancyRepository roomOccupancyRepository;
 
     private final BookingMapper bookingMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
                           RoomRepository roomRepository,
-                          RoomOccupancyRepository roomOccupancyRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
         this.customerRepository = customerRepository;
         this.roomRepository = roomRepository;
-        this.roomOccupancyRepository = roomOccupancyRepository;
         this.bookingMapper = bookingMapper;
     }
 
@@ -119,7 +113,7 @@ public class BookingService {
         }
 
         // TODO validate unique rooms
-        // TODO check room to be free during period
+        // TODO check rooms to be free during period
         // TODO validate price of booking or remove price field
 
         // validate not exceeding room's max guest number

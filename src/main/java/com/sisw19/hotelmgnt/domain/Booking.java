@@ -1,13 +1,16 @@
 package com.sisw19.hotelmgnt.domain;
-import com.sisw19.hotelmgnt.domain.enumeration.State;
 
-import javax.persistence.*;
-import javax.validation.constraints.*;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Set;
+import javax.persistence.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 
 /**
  * A Booking.
@@ -59,7 +62,6 @@ public class Booking implements Serializable {
     @NotNull
     private Customer customer;
 
-    @Size(min=1)
     @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<RoomOccupancy> rooms = new HashSet<>();
 
