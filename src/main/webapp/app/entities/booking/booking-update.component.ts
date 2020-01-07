@@ -36,15 +36,15 @@ export class BookingUpdateComponent implements OnInit {
   editForm = this.fb.group({
     id: [],
     discountPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
-    price: [null, [Validators.required, Validators.min(0)]],
+    price: [0, [Validators.required, Validators.min(0)]],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     durationNights: [null],
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
     customerId: [null, [Validators.required]],
-    occupancyNumberAdults: [0, [Validators.required, Validators.min(1), Validators.max(2)]],
-    occupancyNumberChildren: [0, [Validators.required, Validators.min(0), Validators.max(1)]],
+    occupancyNumberAdults: [1, [Validators.required, Validators.min(1), Validators.max(3)]],
+    occupancyNumberChildren: [0, [Validators.required, Validators.min(0), Validators.max(2)]],
     roomToAdd: []
   });
 
@@ -113,7 +113,7 @@ export class BookingUpdateComponent implements OnInit {
       ...new Booking(),
       id: this.editForm.get(['id']).value,
       discountPercent: this.editForm.get(['discountPercent']).value,
-      price: this.editForm.get(['price']).value,
+      price: 0,
       startDate:
         this.editForm.get(['startDate']).value != null ? moment(this.editForm.get(['startDate']).value, DATE_TIME_FORMAT) : undefined,
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
@@ -163,16 +163,43 @@ export class BookingUpdateComponent implements OnInit {
     if (!room || room === this.noRoom) return;
     this.roomToAdd = this.noRoom;
     this.roomOccupancies.push(new RoomOccupancy(null, 1, 0, room));
+    this.updatePricePreview();
+  }
+
+  onChangeOccupancy() {
+    if (this.editForm.valid && this.roomOccupancies.length > 0) {
+      this.updatePricePreview();
+    }
   }
 
   onRemoveOccupancy(occupancy: IRoomOccupancy) {
     const index = this.roomOccupancies.indexOf(occupancy, 0);
     if (index > -1) {
       this.roomOccupancies.splice(index, 1);
+      this.updatePricePreview();
     }
   }
 
   isOccupied(room: IRoom): boolean {
     return this.roomOccupancies.filter(r => r.room.id === room.id).length > 0;
+  }
+
+  updatePricePreview() {
+    const booking = this.createFromForm();
+    this.subscribeToPricePreviewResponse(this.bookingService.pricePreview(booking));
+  }
+
+  protected subscribeToPricePreviewResponse(result: Observable<HttpResponse<IBooking>>) {
+    result.subscribe(response => this.onPricePreviewSuccess(response), () => this.onPricePreviewError());
+  }
+
+  protected onPricePreviewSuccess(result: HttpResponse<IBooking>) {
+    this.isSaving = false;
+    this.updateForm(result.body);
+  }
+
+  protected onPricePreviewError() {
+    this.isSaving = false;
+    //this.onError("Failed to get price preview!")
   }
 }

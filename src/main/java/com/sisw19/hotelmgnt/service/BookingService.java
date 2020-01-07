@@ -1,9 +1,7 @@
 package com.sisw19.hotelmgnt.service;
 
-import com.sisw19.hotelmgnt.domain.Booking;
-import com.sisw19.hotelmgnt.domain.Customer;
-import com.sisw19.hotelmgnt.domain.Room;
-import com.sisw19.hotelmgnt.domain.RoomOccupancy;
+import com.sisw19.hotelmgnt.domain.*;
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
@@ -11,8 +9,6 @@ import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
-import java.util.*;
-import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -20,6 +16,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Booking}.
@@ -48,6 +49,157 @@ public class BookingService {
     }
 
     /**
+     * Returns the current price of the booking.
+     * The price is calculated as follows:
+     *
+     * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
+     * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
+     * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     * @param booking
+     * @return
+     */
+    private BigDecimal getPrice(Booking booking) {
+
+        //System.out.println("========================");
+        long bookingDurationDays = Duration.between(booking.getEndDate(), booking.getStartDate()).abs().toDays();
+        //System.out.println(String.format("===Duration: %d days================", bookingDurationDays));
+
+        BigDecimal roomsPrice = booking.getRooms().stream()
+            .map(roomOccupancy -> {
+                BigDecimal price = getPriceForOccupancy(roomOccupancy);
+                //System.out.println(String.format("===price per day: %f================", price));
+
+                price = price.multiply(BigDecimal.valueOf(bookingDurationDays));
+                //System.out.println(String.format("===price for days: %f================", price));
+
+                BigDecimal discountPercent = getDiscountPercentForDefects(roomOccupancy.getRoom());
+                //System.out.println(String.format("===discountPercent for days: %f================", discountPercent));
+
+                BigDecimal priceForRoom = subtractDiscount(price, discountPercent);
+                //System.out.println(String.format("===priceForRoom for days: %f================", priceForRoom));
+
+                return priceForRoom;
+            })
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal roomsPriceWithCustomerDiscount = subtractDiscount(roomsPrice, BigDecimal.valueOf(booking.getCustomer().getDiscountPercent()));
+        //System.out.println(String.format("===Customer discount: %f================", booking.getCustomer().getDiscountPercent()));
+        //System.out.println(String.format("===roomsPriceWithCustomerDiscount for days: %f================", roomsPriceWithCustomerDiscount));
+
+        BigDecimal roomsPriceWithCustomerAndBookingDiscount = subtractDiscount(roomsPriceWithCustomerDiscount, BigDecimal.valueOf(booking.getDiscountPercent()));
+        //System.out.println(String.format("===Booking discount: %f================", booking.getDiscountPercent()));
+        //System.out.println(String.format("===roomsPriceWithCustomerAndBookingDiscount for days: %f================", roomsPriceWithCustomerAndBookingDiscount));
+
+        //System.out.println("========================");
+        return roomsPriceWithCustomerAndBookingDiscount;
+    }
+
+    /**
+     * Returns the current price of the booking.
+     * The price is calculated as follows:
+     *
+     * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
+     * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
+     * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     *
+     * Uses {@link BookingService#getPrice(Booking)}
+     * @param bookingDTO the booking
+     * @return
+     */
+    private BigDecimal getPrice(BookingDTO bookingDTO) {
+            return getPrice(bookingMapper.toEntity(bookingDTO));
+    }
+
+    /**
+     * Returns the price with discount subtracted.
+     * @param price
+     * @param discountPercent
+     * @return
+     */
+    private BigDecimal subtractDiscount(BigDecimal price, BigDecimal discountPercent) {
+        BigDecimal discountAbsolute = price.multiply(discountPercent).divide(BigDecimal.valueOf(100));
+        return price.subtract(discountAbsolute);
+    }
+
+
+    /**
+     * Returns the sum of all discounts of the defects (with {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#NEW} and {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#IN_PROGRESS) of the room.
+     * @param room
+     * @return the descount in percent
+     */
+    private BigDecimal getDiscountPercentForDefects(Room room) {
+        return BigDecimal.valueOf(room.getDefects().stream()
+            .filter(defect -> defect.getDefectState() == DefectState.IN_PROGRESS || defect.getDefectState() == DefectState.NEW)
+            .map(Defect::getDiscountPercent)
+            .reduce(0.0, Double::sum));
+    }
+
+    /**
+     * Returns the actual price of the room depending on the occupancy.
+     * @param roomOccupancy
+     * @return
+     */
+    private BigDecimal getPriceForOccupancy(RoomOccupancy roomOccupancy) {
+
+        Integer numberAdults = roomOccupancy.getNumberAdults();
+        Integer numberChildren = roomOccupancy.getNumberChildren();
+        Room room = roomOccupancy.getRoom();
+
+        //System.out.println(String.format("===Occupancy Ad:%d Ch:%d================", numberAdults, numberChildren));
+
+        switch (numberAdults) {
+            case 1:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceOneAdult: %f================", room.getPriceOneAdult()));
+                        return room.getPriceOneAdult();
+                    case 1:
+                        //System.out.println(String.format("===Room price getPriceOneAdultOneChild: %f================", room.getPriceOneAdultOneChild()));
+                        return room.getPriceOneAdultOneChild();
+                    case 2:
+                        //System.out.println(String.format("===Room price getPriceOneAdultTwoChildren: %f================", room.getPriceOneAdultTwoChildren()));
+                        return room.getPriceOneAdultTwoChildren();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 1 adults, number of children has to be from the interval [0,2])!");
+                }
+            case 2:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceTwoAdults: %f================", room.getPriceTwoAdults()));
+                        return room.getPriceTwoAdults();
+                    case 1:
+                        //System.out.println(String.format("===Room price getPriceTwoAdultsOneChild: %f================", room.getPriceTwoAdultsOneChild()));
+                        return room.getPriceTwoAdultsOneChild();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 2 adults, number of children has to be from the interval [0,1])!");
+                }
+            case 3:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceThreeAdults: %f================", room.getPriceThreeAdults()));
+                        return room.getPriceThreeAdults();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 3 adults, number of children has to be 0)!");
+                }
+            default:
+                throw new IllegalArgumentException("Invalid room occupancy (number of adults has to be from the interval [1,3])!");
+        }
+    }
+
+    public BookingDTO setCurrentPrice(BookingDTO bookingDTO) {
+        log.debug("Request to set price preview on Booking : {}", bookingDTO);
+        Booking booking = bookingMapper.toEntity(bookingDTO);
+
+        fetchRelations(booking, bookingDTO);
+        validate(booking, bookingDTO);
+
+        //New booking, calculate price
+        booking.price(getPrice(booking));
+
+        return bookingMapper.toDto(booking);
+    }
+
+
+    /**
      * Save a booking.
      *
      * @param bookingDTO the entity to save.
@@ -57,11 +209,11 @@ public class BookingService {
         log.debug("Request to save Booking : {}", bookingDTO);
         Booking booking = bookingMapper.toEntity(bookingDTO);
 
-
         fetchRelations(booking, bookingDTO);
         validate(booking, bookingDTO);
 
-        // TODO calculate price automatically??
+        //New booking, calculate price
+        booking.price(getPrice(booking));
 
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);

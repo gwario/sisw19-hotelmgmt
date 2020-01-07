@@ -19,6 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -110,6 +111,20 @@ public class BookingResource {
         log.debug("REST request to get Booking : {}", id);
         Optional<BookingDTO> bookingDTO = bookingService.findOne(id);
         return ResponseUtil.wrapOrNotFound(bookingDTO);
+    }
+
+    /**
+     * {@code PUT  /bookings/price-preview} : Get the price of a booking ith the current configuration.
+     *
+     * @param bookingDTO the bookingDTO.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new bookingDTO, or with status {@code 400 (Bad Request)} if the booking has already an ID.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PutMapping("/bookings/price-preview")
+    public ResponseEntity<BookingDTO> getBookingPrice(@Valid @RequestBody BookingDTO bookingDTO) throws URISyntaxException {
+        log.debug("REST request to get price for Booking : {}", bookingDTO);
+        BookingDTO result = bookingService.setCurrentPrice(bookingDTO);
+        return ResponseEntity.ok(result);
     }
 
     /**

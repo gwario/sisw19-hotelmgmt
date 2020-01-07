@@ -14,7 +14,7 @@
                     <div class="form-group col-md-4">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
                         <div class="d-flex">
-                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"/>
+                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('startDate').invalid && (editForm.get('startDate').dirty || editForm.get('startDate').touched)">
                             <small class="form-text text-danger"
@@ -30,7 +30,7 @@
                     <div class="form-group col-md-4">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
                         <div class="d-flex">
-                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"/>
+                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('endDate').invalid && (editForm.get('endDate').dirty || editForm.get('endDate').touched)">
                             <small class="form-text text-danger"
@@ -85,7 +85,7 @@
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.discountPercent" for="field_discountPercent">Discount</label>
                         <div class="input-group">
                             <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
-                                   formControlName="discountPercent"/>
+                                   formControlName="discountPercent" (change)="onChangeOccupancy()"/>
                             <div class="input-group-append">
                                 <span class="input-group-text">%</span>
                             </div>
@@ -113,24 +113,10 @@
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.price" for="field_price">Price</label>
                         <div class="input-group">
                             <input type="number" class="form-control" name="price" id="field_price"
-                                   formControlName="price" />
+                                   disabled formControlName="price" />
                             <div class="input-group-append">
                                 <span class="input-group-text">€</span>
                             </div>
-                        </div>
-                        <div *ngIf="editForm.get('price').invalid && (editForm.get('price').dirty || editForm.get('price').touched)">
-                            <small class="form-text text-danger"
-                                   *ngIf="editForm.get('price').errors.required" jhiTranslate="entity.validation.required">
-                                This field is required.
-                            </small>
-                            <small class="form-text text-danger"
-                                   *ngIf="editForm.get('price').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
-                                This field should be at least 0.
-                            </small>
-                            <small class="form-text text-danger"
-                                   [hidden]="!editForm.get('price')?.errors?.number" jhiTranslate="entity.validation.number">
-                                This field should be a number.
-                            </small>
                         </div>
                     </div>
                 </div>
@@ -138,7 +124,7 @@
                 <div class="form-row mt-3">
                     <div class="form-group col-md-6">
                         <h6><label jhiTranslate="hotelManagementApp.booking.customer" for="field_customer">Customer</label></h6>
-                        <select class="form-control" id="field_customer" name="customer" formControlName="customerId">
+                        <select class="form-control" id="field_customer" name="customer" formControlName="customerId" (change)="onChangeOccupancy()">
                             <option [ngValue]="customerOption.id"  *ngFor="let customerOption of customers; trackBy: trackCustomerById">
                                 {{customerOption.id}} - {{customerOption.name}} <span *ngIf="!!customerOption.companyName">({{customerOption.companyName}})</span>
                             </option>
@@ -166,7 +152,7 @@
                                     </div>
                                     <input type="number" class="form-control" name="{{occupancy.room.number}}occupancyNumberAdults"
                                            id="field_{{occupancy.room.number}}occupancyNumberAdults" formControlName="occupancyNumberAdults"
-                                           [(ngModel)]="occupancy.numberAdults" />
+                                           [(ngModel)]="occupancy.numberAdults" (change)="onChangeOccupancy()" />
                                 </div>
                             </div>
                             <div class="form-group col-md-3">
@@ -176,7 +162,7 @@
                                     </div>
                                     <input type="number" class="form-control" name="{{occupancy.room.number}}occupancyNumberChildren"
                                            id="field_{{occupancy.room.number}}occupancyNumberChildren" formControlName="occupancyNumberChildren"
-                                           [(ngModel)]="occupancy.numberChildren" />
+                                           [(ngModel)]="occupancy.numberChildren" (change)="onChangeOccupancy()" />
                                 </div>
                             </div>
                             <div class="form-group col-md-2">
