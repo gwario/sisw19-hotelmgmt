@@ -1,5 +1,6 @@
 package com.sisw19.hotelmgnt.service.dto;
 import java.time.LocalDate;
+import javax.persistence.Table;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.util.Objects;
@@ -9,6 +10,7 @@ import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 /**
  * A DTO for the {@link com.sisw19.hotelmgnt.domain.Employee} entity.
  */
+
 public class EmployeeDTO implements Serializable {
 
     private Long id;
@@ -43,8 +45,6 @@ public class EmployeeDTO implements Serializable {
     @NotNull
     private String tel;
 
-    @NotNull
-    @Pattern(regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
     private String email;
 
     @NotNull

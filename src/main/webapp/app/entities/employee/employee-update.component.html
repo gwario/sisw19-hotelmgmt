@@ -131,21 +131,21 @@
                         </small>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label class="form-control-label" jhiTranslate="hotelManagementApp.employee.email" for="field_email">Email</label>
-                    <input type="text" class="form-control" name="email" id="field_email"
-                           formControlName="email"/>
-                    <div *ngIf="editForm.get('email').invalid && (editForm.get('email').dirty || editForm.get('email').touched)">
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('email').errors.required" jhiTranslate="entity.validation.required">
-                        This field is required.
-                        </small>
-                        <small class="form-text text-danger"
-                               *ngIf="editForm.get('email').errors.pattern" jhiTranslate="entity.validation.pattern" [translateValues]="{ pattern: 'Email' }">
-                            This field should follow pattern for "Email".
-                        </small>
-                    </div>
-                </div>
+                <!--                <div class="form-group">-->
+                <!--                    <label class="form-control-label" jhiTranslate="hotelManagementApp.employee.email" for="field_email">Email</label>-->
+                <!--                    <input type="text" class="form-control" name="email" id="field_email"-->
+                <!--                           formControlName="email"/>-->
+                <!--                    <div *ngIf="editForm.get('email').invalid && (editForm.get('email').dirty || editForm.get('email').touched)">-->
+                <!--                        <small class="form-text text-danger"-->
+                <!--                               *ngIf="editForm.get('email').errors.required" jhiTranslate="entity.validation.required">-->
+                <!--                        This field is required.-->
+                <!--                        </small>-->
+                <!--                        <small class="form-text text-danger"-->
+                <!--                               *ngIf="editForm.get('email').errors.pattern" jhiTranslate="entity.validation.pattern" [translateValues]="{ pattern: 'Email' }">-->
+                <!--                            This field should follow pattern for "Email".-->
+                <!--                        </small>-->
+                <!--                    </div>-->
+                <!--                </div>-->
                 <div class="form-group">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.employee.address" for="field_address">Address</label>
                     <input type="text" class="form-control" name="address" id="field_address"

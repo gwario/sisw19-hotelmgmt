@@ -22,6 +22,7 @@ import { accountState } from './account.route';
     PasswordResetInitComponent,
     PasswordResetFinishComponent,
     SettingsComponent
-  ]
+  ],
+  exports: [RegisterComponent]
 })
 export class HotelManagementAccountModule {}

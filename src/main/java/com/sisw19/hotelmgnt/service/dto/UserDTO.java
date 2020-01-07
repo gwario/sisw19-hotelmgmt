@@ -5,6 +5,7 @@ import com.sisw19.hotelmgnt.config.Constants;
 import com.sisw19.hotelmgnt.domain.Authority;
 import com.sisw19.hotelmgnt.domain.User;
 
+import javax.persistence.Id;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 

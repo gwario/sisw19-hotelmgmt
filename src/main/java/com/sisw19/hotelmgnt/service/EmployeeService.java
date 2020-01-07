@@ -53,6 +53,9 @@ public class EmployeeService {
     public EmployeeDTO save(EmployeeDTO employeeDTO) {
         log.debug("Request to save Employee : {}", employeeDTO);
         Employee employee = employeeMapper.toEntity(employeeDTO);
+        employee.setEmail("example@example.com");
+        employee = employeeRepository.save(employee);
+        employee.setEmail(employee.getUser().getEmail());
         employee = employeeRepository.save(employee);
         return employeeMapper.toDto(employee);
     }
@@ -69,7 +72,7 @@ public class EmployeeService {
         if (!SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
             log.debug("Not an admin. Will get only his subworkers");
             User user = getCurrentUser();
-            if (user == null){
+            if (user == null) {
                 return new PageImpl<EmployeeDTO>(new ArrayList<>());
             }
             return employeeRepository.findAllByBoss(user.getId(), pageable).map(employeeMapper::toDto);
@@ -82,7 +85,7 @@ public class EmployeeService {
 
     private User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if(authentication == null){
+        if (authentication == null) {
             return null;
         }
         User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);

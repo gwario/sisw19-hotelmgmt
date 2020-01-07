@@ -2,9 +2,11 @@ package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Employee;
 import com.sisw19.hotelmgnt.domain.User;
+import com.sisw19.hotelmgnt.domain.Vacation;
 import com.sisw19.hotelmgnt.domain.Workload;
 import com.sisw19.hotelmgnt.repository.EmployeeRepository;
 import com.sisw19.hotelmgnt.repository.UserRepository;
+import com.sisw19.hotelmgnt.repository.VacationRepository;
 import com.sisw19.hotelmgnt.repository.WorkloadRepository;
 import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
@@ -42,6 +44,7 @@ public class WorkloadService {
     private final Logger log = LoggerFactory.getLogger(WorkloadService.class);
 
     private final WorkloadRepository workloadRepository;
+    private final VacationRepository vacationRepository;
 
     private final EmployeeRepository employeeRepository;
 
@@ -49,8 +52,9 @@ public class WorkloadService {
 
     private final UserRepository userRepository;
 
-    public WorkloadService(WorkloadRepository workloadRepository, WorkloadMapper workloadMapper, EmployeeRepository employeeRepository, UserRepository userRepository) {
+    public WorkloadService(WorkloadRepository workloadRepository, VacationRepository vacationRepository, WorkloadMapper workloadMapper, EmployeeRepository employeeRepository, UserRepository userRepository) {
         this.workloadRepository = workloadRepository;
+        this.vacationRepository = vacationRepository;
         this.workloadMapper = workloadMapper;
         this.employeeRepository = employeeRepository;
         this.userRepository = userRepository;
@@ -116,29 +120,20 @@ public class WorkloadService {
 
         long work_hours = Duration.between(workload.getStartDate(), workload.getEndDate()).toMinutes();
         long break_length = 30;
-        if (work_hours > 60 * 9) {
-            break_length = 45;
-        }
-        if (!workload.getBreakIncluded()) {
-            break_length = 45;
-        }
+
         work_hours -= break_length;
-        if (work_hours > 60 * 10) {
+        if (work_hours > 60 * 12) {
             throw new ValidationException("You are not allowed to assign work longer than 10 hours.", "workload", "bad_time");
         }
 
-        ZonedDateTime last_year = ZonedDateTime.now().minusYears(1);
-        List<Workload> sundays = workloadRepository.getByDayOfWeek(workload.getEmployee().getId(), 0, last_year);
-        log.debug(sundays.toString());
-        log.debug(sundays.size() + "sundayys \n\n\n");
-        if (sundays.size() > 52 - 15) { // There must be at least 15 free sundays
-            throw new ValidationException("The employee must have at least 15 free sundays in a year", "workload", "bad_sundays");
-        }
-
         List<Workload> collistions = workloadRepository.getCollisions(workload.getEmployee().getId(), workload.getStartDate(), workload.getEndDate(), workload.getStartDate().minusHours(11), workload.getEndDate().plusHours(11));
+        List<Vacation> collistions_vacation = vacationRepository.getCollisions(workload.getEmployee().getId(), workload.getStartDate(), workload.getEndDate(), workload.getStartDate().minusHours(11), workload.getEndDate().plusHours(11));
 
         if (!collistions.isEmpty()) {
             throw new ValidationException("This workload is breaking the governmental rules. Look for the colliding workloads", "workload", "rule_broken");
+        }
+        if (!collistions_vacation.isEmpty()) {
+            throw new ValidationException("This workload collides with the vacation of the employee.", "workload", "rule_broken");
         }
 
         workload = workloadRepository.save(workload);

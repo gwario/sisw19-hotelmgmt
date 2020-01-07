@@ -50,6 +50,10 @@ export class EmployeeService {
     return this.http.delete<any>(`${this.resourceUrl}/${id}`, { observe: 'response' });
   }
 
+  createUser(account: any): Observable<any> {
+    return this.http.post(SERVER_API_URL + 'api/register', account);
+  }
+
   protected convertDateFromClient(employee: IEmployee): IEmployee {
     const copy: IEmployee = Object.assign({}, employee, {
       birthday: employee.birthday != null && employee.birthday.isValid() ? employee.birthday.format(DATE_FORMAT) : null
