@@ -24,15 +24,15 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings ;trackBy: trackId">
+            <tr *ngFor="let booking of bookings ;trackBy: trackId" [class.cancelled]="booking.invoice.invoiceState === 'CANCELLED'">
                 <td><a [routerLink]="['/invoice', booking.invoice.id, 'view' ]">{{booking.invoice.id}}</a></td>
                 <td><span>{{booking.id}}</span></td>
-                <td>{{booking.startDate}}</td>
-                <td>{{booking.endDate}}</td>
+                <td>{{booking.startDate | date:'short'}}</td>
+                <td>{{booking.endDate | date:'short'}}</td>
                 <td>{{booking.durationNights}}</td>
                 <td>{{booking.customer.name}}</td>
-                <td>{{booking.price}}</td>
-                <td>{{booking.invoice.invoiceDate | date:'medium'}}</td>
+                <td>{{booking.price | currency:'EUR'}}</td>
+                <td>{{booking.invoice.invoiceDate | date:'short'}}</td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"
@@ -47,7 +47,7 @@
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
                             <fa-icon [icon]="'times'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                            <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Cancel</span>
                         </button>
 
                         <button type="submit"
@@ -56,7 +56,7 @@
                                 queryParamsHandling="merge"
                                 class="btn btn-warning btn-sm">
                             <fa-icon [icon]="'print'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Drucken</span>
+                            <span class="d-none d-md-inline" jhiTranslate="entity.action.print">Drucken</span>
                         </button>
                     </div>
                 </td>

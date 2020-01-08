@@ -46,6 +46,12 @@ export class BookingService {
       .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
   }
 
+  findWithInvoiceId(id: number): Observable<EntityResponseType> {
+    return this.http
+      .get<IBooking>(`${this.resourceUrl}/invoice/${id}`, { observe: 'response' })
+      .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
+  }
+
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http

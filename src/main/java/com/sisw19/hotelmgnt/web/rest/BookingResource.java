@@ -149,6 +149,19 @@ public class BookingResource {
     }
 
     /**
+     * {@code GET  /bookings/invoice/:id} : get the "id" booking.
+     *
+     * @param id the id of the bookingDTO to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the bookingDTO, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/bookings/invoice/{id}")
+    public ResponseEntity<BookingDTO> getBookingWithInvoiceId(@PathVariable Long id) {
+        log.debug("REST request to get Booking with Invoice: {}", id);
+        Optional<BookingDTO> bookingDTO = bookingService.findOneWithInvoiceId(id);
+        return ResponseUtil.wrapOrNotFound(bookingDTO);
+    }
+
+    /**
      * {@code DELETE  /bookings/:id} : cancel the "id" booking.
      *
      * @param id the id of the bookingDTO to cancel.

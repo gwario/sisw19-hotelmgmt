@@ -19,7 +19,7 @@ public class InvoiceDTO implements Serializable {
     private State invoiceState;
 
 
-    private Long hotelId;
+    private HotelDTO hotel;
 
     public Long getId() {
         return id;
@@ -43,14 +43,6 @@ public class InvoiceDTO implements Serializable {
 
     public void setInvoiceState(State invoiceState) {
         this.invoiceState = invoiceState;
-    }
-
-    public Long getHotelId() {
-        return hotelId;
-    }
-
-    public void setHotelId(Long hotelId) {
-        this.hotelId = hotelId;
     }
 
     @Override
@@ -80,7 +72,15 @@ public class InvoiceDTO implements Serializable {
             "id=" + getId() +
             ", invoiceDate='" + getInvoiceDate() + "'" +
             ", invoiceState='" + getInvoiceState() + "'" +
-            ", hotel=" + getHotelId() +
+            ", hotel=" + getHotel().getId() +
             "}";
+    }
+
+    public HotelDTO getHotel() {
+        return hotel;
+    }
+
+    public void setHotel(HotelDTO hotel) {
+        this.hotel = hotel;
     }
 }

@@ -1,20 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { IInvoice } from 'app/shared/model/invoice.model';
+import { IBooking } from 'app/shared/model/booking.model';
 
 @Component({
   selector: 'jhi-invoice-detail',
-  templateUrl: './invoice-detail.component.html'
+  templateUrl: './invoice-detail.component.html',
+  styleUrls: ['./invoice-detail.component.scss']
 })
 export class InvoiceDetailComponent implements OnInit {
-  invoice: IInvoice;
+  booking: IBooking;
 
   constructor(protected activatedRoute: ActivatedRoute) {}
 
   ngOnInit() {
-    this.activatedRoute.data.subscribe(({ invoice }) => {
-      this.invoice = invoice;
+    this.activatedRoute.data.subscribe(({ booking }) => {
+      this.booking = booking;
     });
   }
 

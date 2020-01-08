@@ -16,7 +16,8 @@ import { IBooking } from 'app/shared/model/booking.model';
 
 @Component({
   selector: 'jhi-invoice',
-  templateUrl: './invoice.component.html'
+  templateUrl: './invoice.component.html',
+  styleUrls: ['./invoice.component.scss']
 })
 export class InvoiceComponent implements OnInit, OnDestroy {
   currentAccount: any;

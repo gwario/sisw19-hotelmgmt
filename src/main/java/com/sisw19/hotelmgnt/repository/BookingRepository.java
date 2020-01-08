@@ -10,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 
 /**
  * Spring Data  repository for the Booking entity.
@@ -24,4 +26,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<String> findExistingEvents();
 
     Page<Booking> findAllByInvoiceNotNull(Pageable pageable);
+
+    Optional<Booking> findByInvoice_Id(Long id);
 }

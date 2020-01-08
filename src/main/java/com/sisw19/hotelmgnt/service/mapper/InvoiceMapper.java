@@ -11,10 +11,8 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring", uses = {HotelMapper.class})
 public interface InvoiceMapper extends EntityMapper<InvoiceDTO, Invoice> {
 
-    @Mapping(source = "hotel.id", target = "hotelId")
     InvoiceDTO toDto(Invoice invoice);
 
-    @Mapping(source = "hotelId", target = "hotel")
     Invoice toEntity(InvoiceDTO invoiceDTO);
 
     default Invoice fromId(Long id) {

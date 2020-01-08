@@ -1,25 +1,71 @@
 <div class="row justify-content-center">
     <div class="col-8">
-        <div *ngIf="invoice">
-            <h2><span jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
+        <div *ngIf="booking.invoice">
+            <h2 class="d-inline mr-5"><span
+                jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{booking.invoice.id}}</h2>
+            <span class="mr-5">{{booking.invoice.invoiceState}}</span>
+            <button type="submit"
+                    [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
+                    replaceUrl="true"
+                    queryParamsHandling="merge"
+                    class="btn btn-warning btn-sm">
+                <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Drucken</span>
+            </button>
+            <button type="submit"
+                    [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
+                    replaceUrl="true"
+                    queryParamsHandling="merge"
+                    class="btn btn-danger btn-sm">
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+            </button>
             <hr>
             <jhi-alert-error></jhi-alert-error>
-            <dl class="row-md jh-entity-details">
-                <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span></dt>
-                <dd>
-                    <span>{{invoice.invoiceDate}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span></dt>
-                <dd>
-                    <span jhiTranslate="{{'hotelManagementApp.State.' + invoice.invoiceState}}">{{invoice.invoiceState}}</span>
-                </dd>
-                <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
-                <dd>
-                    <div *ngIf="invoice.hotelId">
-                        <a [routerLink]="['/hotel', invoice.hotelId, 'view']">{{invoice.hotelId}}</a>
-                    </div>
-                </dd>
-            </dl>
+            <div class="form-row space-between">
+                <dl class="row-md jh-entity-details">
+                    <dt><span jhiTranslate="hotelManagementApp.invoice.bookingId">Booking Id</span></dt>
+                    <dd>
+                        <span>{{booking.id}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.startDate">Start date</span></dt>
+                    <dd>
+                        <span>{{booking.startDate | date:'short'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.endDate">End date</span></dt>
+                    <dd>
+                        <span>{{booking.endDate | date:'short'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.stayDuration">Duration</span></dt>
+                    <dd>
+                        <span>{{booking.durationNights + ' ' + ('hotelManagementApp.booking.durationNights' | translate)}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span></dt>
+                    <dd>
+                        <span>{{booking.invoice.invoiceDate | date:'short'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
+                    <dd>
+                        <div *ngIf="booking.invoice.hotel">
+                            <a [routerLink]="['/hotel', booking.invoice.hotel.id, 'view']">{{booking.invoice.hotel.hotelAddress}}</a>
+                        </div>
+                    </dd>
+                </dl>
+                <dl class="row-md jh-entity-details">
+                    <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
+                    <dd *ngFor="let room of booking.rooms">
+                        <span>{{room.room.number + ' (' + room.numberAdults + ' ' + ('hotelManagementApp.roomOccupancy.numberAdults' | translate) + ', ' + room.numberChildren + ' ' + ('hotelManagementApp.roomOccupancy.numberChildren' | translate) + ')'}}</span>
+                    </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.price">Price</span></dt>
+                    <dd><span>{{booking.price | currency:'EUR'}}</span></dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span></dt>
+                    <dd><span>{{booking.discountPercent + '%'}}</span></dd>
+                </dl>
+                <dl class="row-md jh-entity-details">
+                    <dt><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span></dt>
+                    <dd><span>{{booking.customer.name}}</span></dd>
+                    <dt><span jhiTranslate="hotelManagementApp.customer.billingAddress">Billing Address</span></dt>
+                    <dd><span>{{booking.customer.billingAddress}}</span></dd>
+                </dl>
+            </div>
 
             <button type="submit"
                     (click)="previousState()"
@@ -28,7 +74,7 @@
             </button>
 
             <button type="button"
-                    [routerLink]="['/invoice', invoice.id, 'edit']"
+                    [routerLink]="['/invoice', booking.invoice.id, 'edit']"
                     class="btn btn-primary">
                 <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit"> Edit</span>
             </button>

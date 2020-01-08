@@ -8,6 +8,7 @@ import com.sisw19.hotelmgnt.repository.CustomerRepository;
 import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.InvoiceRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
+import com.sisw19.hotelmgnt.repository.*;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
@@ -41,6 +42,7 @@ public class BookingService {
     private final CustomerRepository customerRepository;
     private final RoomOccupancyRepository roomOccupancyRepository;
     private final RoomRepository roomRepository;
+    private final HotelRepository hotelRepository;
 
     private final BookingMapper bookingMapper;
 
@@ -49,12 +51,13 @@ public class BookingService {
                           RoomOccupancyRepository roomOccupancyRepository,
                           InvoiceRepository invoiceRepository,
                           RoomRepository roomRepository,
-                          BookingMapper bookingMapper) {
+                          HotelRepository hotelRepository, BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
         this.invoiceRepository = invoiceRepository;
         this.customerRepository = customerRepository;
         this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomRepository = roomRepository;
+        this.hotelRepository = hotelRepository;
         this.bookingMapper = bookingMapper;
     }
 
@@ -354,7 +357,6 @@ public class BookingService {
         return bookingRepository.findExistingEvents();
     }
 
-
     /**
      * Get one booking by id.
      *
@@ -395,11 +397,29 @@ public class BookingService {
     @Transactional
     public Long createInvoice(Long id) {
         Invoice invoice = Invoice.createInvoice();
+
+        // It would have been better to have a "Hotel" field for bookings...
+        Hotel hotel = this.hotelRepository.findAll().get(0);
+        invoice.setHotel(hotel);
         invoiceRepository.save(invoice);
 
         Booking booking = bookingRepository.findById(id).get();
         booking.setInvoice(invoice);
         bookingRepository.save(booking);
         return bookingRepository.findById(id).get().getInvoice().getId();
+    }
+
+    /**
+     * Get one booking by invoice id.
+     *
+     * @param id the id of the invoice entity.
+     * @return the entity.
+     */
+    @Transactional(readOnly = true)
+    public Optional<BookingDTO> findOneWithInvoiceId(Long id) {
+
+        log.debug("Request to get Booking : {}", id);
+        return bookingRepository.findByInvoice_Id(id)//findWithEagerRelationships(id)
+            .map(bookingMapper::toDto);
     }
 }

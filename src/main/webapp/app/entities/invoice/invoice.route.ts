@@ -5,27 +5,26 @@ import { JhiResolvePagingParams } from 'ng-jhipster';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access-service';
 import { Observable, of } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { Invoice } from 'app/shared/model/invoice.model';
-import { InvoiceService } from './invoice.service';
 import { InvoiceComponent } from './invoice.component';
 import { InvoiceDetailComponent } from './invoice-detail.component';
 import { InvoiceUpdateComponent } from './invoice-update.component';
 import { InvoiceDeletePopupComponent } from './invoice-delete-dialog.component';
-import { IInvoice } from 'app/shared/model/invoice.model';
+import { BookingService } from 'app/entities/booking/booking.service';
+import { Booking, IBooking } from 'app/shared/model/booking.model';
 
 @Injectable({ providedIn: 'root' })
-export class InvoiceResolve implements Resolve<IInvoice> {
-  constructor(private service: InvoiceService) {}
+export class BookingResolve implements Resolve<IBooking> {
+  constructor(private service: BookingService) {}
 
-  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<IInvoice> {
+  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<IBooking> {
     const id = route.params['id'];
     if (id) {
-      return this.service.find(id).pipe(
-        filter((response: HttpResponse<Invoice>) => response.ok),
-        map((invoice: HttpResponse<Invoice>) => invoice.body)
+      return this.service.findWithInvoiceId(id).pipe(
+        filter((response: HttpResponse<Booking>) => response.ok),
+        map((booking: HttpResponse<Booking>) => booking.body)
       );
     }
-    return of(new Invoice());
+    return of(new Booking());
   }
 }
 
@@ -47,7 +46,7 @@ export const invoiceRoute: Routes = [
     path: ':id/view',
     component: InvoiceDetailComponent,
     resolve: {
-      invoice: InvoiceResolve
+      booking: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],
@@ -59,7 +58,7 @@ export const invoiceRoute: Routes = [
     path: 'new',
     component: InvoiceUpdateComponent,
     resolve: {
-      invoice: InvoiceResolve
+      invoice: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],
@@ -71,7 +70,7 @@ export const invoiceRoute: Routes = [
     path: ':id/edit',
     component: InvoiceUpdateComponent,
     resolve: {
-      invoice: InvoiceResolve
+      invoice: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],
@@ -86,7 +85,7 @@ export const invoicePopupRoute: Routes = [
     path: ':id/delete',
     component: InvoiceDeletePopupComponent,
     resolve: {
-      invoice: InvoiceResolve
+      invoice: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],
