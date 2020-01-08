@@ -109,4 +109,11 @@ public class Invoice implements Serializable {
             ", invoiceState='" + getInvoiceState() + "'" +
             "}";
     }
+
+    public static Invoice createInvoice() {
+        Invoice invoice = new Invoice();
+        invoice.invoiceDate = ZonedDateTime.now();
+        invoice.invoiceState = State.ACTIVE;
+        return invoice;
+    }
 }

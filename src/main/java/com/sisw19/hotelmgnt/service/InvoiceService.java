@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -54,6 +55,7 @@ public class InvoiceService {
     @Transactional(readOnly = true)
     public Page<InvoiceDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Invoices");
+        Page<Invoice> invoices =  invoiceRepository.findAll(pageable);
         return invoiceRepository.findAll(pageable)
             .map(invoiceMapper::toDto);
     }

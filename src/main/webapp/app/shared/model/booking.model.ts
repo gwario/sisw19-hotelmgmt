@@ -14,7 +14,7 @@ export interface IBooking {
   cancellationNoticeNights?: number;
   bookingState?: State;
   event?: string;
-  invoices?: IInvoice[];
+  invoice?: IInvoice;
   customer?: ICustomer;
   rooms?: IRoomOccupancy[];
 }

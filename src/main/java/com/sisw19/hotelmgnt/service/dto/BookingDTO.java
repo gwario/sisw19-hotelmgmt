@@ -51,6 +51,7 @@ public class BookingDTO implements Serializable {
     @Valid
     private Set<RoomOccupancyDTO> rooms = new HashSet<>();
 
+    private InvoiceDTO invoice;
 
     public Long getId() {
         return id;
@@ -173,4 +174,11 @@ public class BookingDTO implements Serializable {
             "}";
     }
 
+    public InvoiceDTO getInvoice() {
+        return invoice;
+    }
+
+    public void setInvoice(InvoiceDTO invoice) {
+        this.invoice = invoice;
+    }
 }

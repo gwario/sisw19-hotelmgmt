@@ -1,61 +1,62 @@
 <div>
     <h2 id="page-heading">
         <span jhiTranslate="hotelManagementApp.invoice.home.title">Invoices</span>
-        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-invoice" [routerLink]="['/invoice/new']">
-            <fa-icon [icon]="'plus'"></fa-icon>
-            <span  jhiTranslate="hotelManagementApp.invoice.home.createLabel">
-            Create a new Invoice
-            </span>
-        </button>
     </h2>
     <jhi-alert-error></jhi-alert-error>
     <jhi-alert></jhi-alert>
     <br/>
-    <div class="alert alert-warning" *ngIf="invoices?.length === 0">
+    <div class="alert alert-warning" *ngIf="bookings?.length === 0">
         <span jhiTranslate="hotelManagementApp.invoice.home.notFound">No invoices found</span>
     </div>
-    <div class="table-responsive" *ngIf="invoices?.length > 0">
+    <div class="table-responsive" *ngIf="bookings?.length > 0">
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.invoice.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.invoice.bookingId">BookingId</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.startDate">StartDate</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.endDate">EndDate</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="invoiceDate"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="invoiceState"><span jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="hotelId"><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let invoice of invoices ;trackBy: trackId">
-                <td><a [routerLink]="['/invoice', invoice.id, 'view' ]">{{invoice.id}}</a></td>
-                <td>{{invoice.invoiceDate | date:'medium'}}</td>
-                <td jhiTranslate="{{'hotelManagementApp.State.' + invoice.invoiceState}}">{{invoice.invoiceState}}</td>
-                <td>
-                    <div *ngIf="invoice.hotelId">
-                        <a [routerLink]="['/hotel', invoice.hotelId , 'view' ]" >{{invoice.hotelId}}</a>
-                    </div>
-                </td>
+            <tr *ngFor="let booking of bookings ;trackBy: trackId">
+                <td><a [routerLink]="['/invoice', booking.invoice.id, 'view' ]">{{booking.invoice.id}}</a></td>
+                <td><span>{{booking.id}}</span></td>
+                <td>{{booking.startDate}}</td>
+                <td>{{booking.endDate}}</td>
+                <td>{{booking.durationNights}}</td>
+                <td>{{booking.customer.name}}</td>
+                <td>{{booking.price}}</td>
+                <td>{{booking.invoice.invoiceDate | date:'medium'}}</td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"
-                                [routerLink]="['/invoice', invoice.id, 'view' ]"
+                                [routerLink]="['/invoice', booking.invoice.id, 'view' ]"
                                 class="btn btn-info btn-sm">
                             <fa-icon [icon]="'eye'"></fa-icon>
                             <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
                         </button>
                         <button type="submit"
-                                [routerLink]="['/invoice', invoice.id, 'edit']"
-                                class="btn btn-primary btn-sm">
-                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
-                            <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
-                        </button>
-                        <button type="submit"
-                                [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/delete'} }]"
+                                [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
                             <fa-icon [icon]="'times'"></fa-icon>
                             <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                        </button>
+
+                        <button type="submit"
+                                [routerLink]="['/invoice',booking.invoice.id, '/print']"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-warning btn-sm">
+                            <fa-icon [icon]="'print'"></fa-icon>
+                            <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Drucken</span>
                         </button>
                     </div>
                 </td>
@@ -63,7 +64,7 @@
             </tbody>
         </table>
     </div>
-    <div [hidden]="invoices?.length === 0">
+    <div [hidden]="bookings?.length === 0">
         <div class="row justify-content-center">
             <jhi-item-count [page]="page" [total]="totalItems" [itemsPerPage]="itemsPerPage"></jhi-item-count>
         </div>

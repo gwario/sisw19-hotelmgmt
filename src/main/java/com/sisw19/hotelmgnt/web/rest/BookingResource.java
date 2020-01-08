@@ -90,7 +90,21 @@ public class BookingResource {
     @GetMapping("/bookings")
     public ResponseEntity<List<BookingDTO>> getAllBookings(Pageable pageable) {
         log.debug("REST request to get a page of Bookings");
-        Page<BookingDTO> page = bookingService.findAll(pageable);
+        Page<BookingDTO> page = bookingService.findAll(pageable, false);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /bookings} : get all the bookings containing invoices.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of bookings with invoices in body.
+     */
+    @GetMapping("/bookings/invoices")
+    public ResponseEntity<List<BookingDTO>> getAllBookingsWithInvoices(Pageable pageable) {
+        log.debug("REST request to get a page of Bookings");
+        Page<BookingDTO> page = bookingService.findAll(pageable, true);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
@@ -145,5 +159,12 @@ public class BookingResource {
         log.debug("REST request to cancel Booking : {}", id);
         bookingService.cancel(id);
         return ResponseEntity.noContent().headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString())).build();
+    }
+
+    @PostMapping("bookings/{id}/createInvoice")
+    public ResponseEntity<Long> createInvoice(@PathVariable Long id) {
+        log.debug("REST request to create Invoice for Booking: {}", id);
+        Long invoiceId = bookingService.createInvoice(id);
+        return ResponseEntity.ok().body(invoiceId);
     }
 }

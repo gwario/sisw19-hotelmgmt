@@ -6,15 +6,18 @@ import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
 import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
+import com.sisw19.hotelmgnt.repository.InvoiceRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -34,6 +37,7 @@ public class BookingService {
     private final Logger log = LoggerFactory.getLogger(BookingService.class);
 
     private final BookingRepository bookingRepository;
+    private final InvoiceRepository invoiceRepository;
     private final CustomerRepository customerRepository;
     private final RoomOccupancyRepository roomOccupancyRepository;
     private final RoomRepository roomRepository;
@@ -43,9 +47,11 @@ public class BookingService {
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
                           RoomOccupancyRepository roomOccupancyRepository,
+                          InvoiceRepository invoiceRepository,
                           RoomRepository roomRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
+        this.invoiceRepository = invoiceRepository;
         this.customerRepository = customerRepository;
         this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomRepository = roomRepository;
@@ -55,10 +61,11 @@ public class BookingService {
     /**
      * Returns the current price of the booking.
      * The price is calculated as follows:
-     *
+     * <p>
      * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
      * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
      * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     *
      * @param booking
      * @return
      */
@@ -100,21 +107,23 @@ public class BookingService {
     /**
      * Returns the current price of the booking.
      * The price is calculated as follows:
-     *
+     * <p>
      * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
      * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
      * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
-     *
+     * <p>
      * Uses {@link BookingService#getPrice(Booking)}
+     *
      * @param bookingDTO the booking
      * @return
      */
     private BigDecimal getPrice(BookingDTO bookingDTO) {
-            return getPrice(bookingMapper.toEntity(bookingDTO));
+        return getPrice(bookingMapper.toEntity(bookingDTO));
     }
 
     /**
      * Returns the price with discount subtracted.
+     *
      * @param price
      * @param discountPercent
      * @return
@@ -127,6 +136,7 @@ public class BookingService {
 
     /**
      * Returns the sum of all discounts of the defects (with {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#NEW} and {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#IN_PROGRESS) of the room.
+     *
      * @param room
      * @return the descount in percent
      */
@@ -139,6 +149,7 @@ public class BookingService {
 
     /**
      * Returns the actual price of the room depending on the occupancy.
+     *
      * @param roomOccupancy
      * @return
      */
@@ -234,7 +245,7 @@ public class BookingService {
         Set<RoomOccupancy> roomsToPersist;
 
         // delete any existing roomOccupancies that have been removed
-        roomsToPersist= booking.getRooms().stream()
+        roomsToPersist = booking.getRooms().stream()
             .filter(r -> bookingDTO.getRooms().stream().noneMatch(dto -> r.getId().equals(dto.getId())))
             .collect(Collectors.toSet());
 
@@ -320,8 +331,14 @@ public class BookingService {
      * @return the list of entities.
      */
     @Transactional(readOnly = true)
-    public Page<BookingDTO> findAll(Pageable pageable) {
+    public Page<BookingDTO> findAll(Pageable pageable, boolean onlyWithInvoices) {
         log.debug("Request to get all Bookings");
+        if (onlyWithInvoices) {
+            log.debug("Request to get all Bookings with invoices");
+            Page<Booking> b = bookingRepository.findAllByInvoiceNotNull(pageable);
+            return bookingRepository.findAllByInvoiceNotNull(pageable)
+                .map(bookingMapper::toDto);
+        }
         return bookingRepository.findAll(pageable)
             .map(bookingMapper::toDto);
     }
@@ -368,5 +385,21 @@ public class BookingService {
 
         booking.setBookingState(State.CANCELLED);
         bookingRepository.save(booking);
+    }
+
+    /**
+     * Create Invoice for Booking
+     *
+     * @param id the id of the booking
+     */
+    @Transactional
+    public Long createInvoice(Long id) {
+        Invoice invoice = Invoice.createInvoice();
+        invoiceRepository.save(invoice);
+
+        Booking booking = bookingRepository.findById(id).get();
+        booking.setInvoice(invoice);
+        bookingRepository.save(booking);
+        return bookingRepository.findById(id).get().getInvoice().getId();
     }
 }
