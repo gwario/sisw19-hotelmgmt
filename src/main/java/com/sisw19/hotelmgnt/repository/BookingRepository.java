@@ -25,7 +25,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         "ORDER BY b.event asc")
     List<String> findExistingEvents();
 
-    Page<Booking> findAllByInvoiceNotNull(Pageable pageable);
+    Page<Booking> findAllByInvoicesNotEmpty(Pageable pageable);
 
-    Optional<Booking> findByInvoice_Id(Long id);
+    Optional<Booking> findByInvoices_Id(Long id);
 }

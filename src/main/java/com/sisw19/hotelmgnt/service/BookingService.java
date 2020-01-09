@@ -338,8 +338,8 @@ public class BookingService {
         log.debug("Request to get all Bookings");
         if (onlyWithInvoices) {
             log.debug("Request to get all Bookings with invoices");
-            Page<Booking> b = bookingRepository.findAllByInvoiceNotNull(pageable);
-            return bookingRepository.findAllByInvoiceNotNull(pageable)
+            Page<Booking> b = bookingRepository.findAllByInvoicesNotEmpty(pageable);
+            return bookingRepository.findAllByInvoicesNotEmpty(pageable)
                 .map(bookingMapper::toDto);
         }
         return bookingRepository.findAll(pageable)
@@ -407,9 +407,11 @@ public class BookingService {
         //TODO: CALCULATE AND SAVE CORRECT PRICES
 
         invoiceRepository.save(invoice);
-        booking.setInvoice(invoice);
+        booking.getInvoices().add(invoice);
         bookingRepository.save(booking);
-        return bookingRepository.findById(id).get().getInvoice().getId();
+        List<Invoice> invoices = bookingRepository.findById(id).get().getInvoices();
+
+        return invoices.get(invoices.size() -1).getId();
     }
 
     /**
@@ -422,7 +424,7 @@ public class BookingService {
     public Optional<BookingDTO> findOneWithInvoiceId(Long id) {
 
         log.debug("Request to get Booking : {}", id);
-        return bookingRepository.findByInvoice_Id(id)//findWithEagerRelationships(id)
+        return bookingRepository.findByInvoices_Id(id)//findWithEagerRelationships(id)
             .map(bookingMapper::toDto);
     }
 }
