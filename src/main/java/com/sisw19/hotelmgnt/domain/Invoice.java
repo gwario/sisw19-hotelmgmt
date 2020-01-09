@@ -1,12 +1,13 @@
 package com.sisw19.hotelmgnt.domain;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import javax.persistence.*;
 import javax.validation.constraints.*;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
+import java.util.List;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
@@ -33,10 +34,8 @@ public class Invoice implements Serializable {
     @Column(name = "invoice_state", nullable = false)
     private State invoiceState;
 
-    @NotNull
-    @DecimalMin(value = "0")
-    @Column(name = "price", precision = 21, scale = 2, nullable = false)
-    private BigDecimal price;
+    @Embedded
+    private List<InvoicePrice> prices;
 
     @ManyToOne
     @JsonIgnoreProperties("invoices")
@@ -77,19 +76,6 @@ public class Invoice implements Serializable {
         this.invoiceState = invoiceState;
     }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public Invoice price(BigDecimal price) {
-        this.price = price;
-        return this;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
     public Hotel getHotel() {
         return hotel;
     }
@@ -126,7 +112,6 @@ public class Invoice implements Serializable {
             "id=" + getId() +
             ", invoiceDate='" + getInvoiceDate() + "'" +
             ", invoiceState='" + getInvoiceState() + "'" +
-            ", price=" + getPrice() +
             "}";
     }
 
@@ -135,5 +120,13 @@ public class Invoice implements Serializable {
         invoice.invoiceDate = ZonedDateTime.now();
         invoice.invoiceState = State.ACTIVE;
         return invoice;
+    }
+
+    public List<InvoicePrice> getPrices() {
+        return prices;
+    }
+
+    public void setPrices(List<InvoicePrice> prices) {
+        this.prices = prices;
     }
 }

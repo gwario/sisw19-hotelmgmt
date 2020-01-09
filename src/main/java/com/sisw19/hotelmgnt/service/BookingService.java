@@ -401,9 +401,12 @@ public class BookingService {
         // It would have been better to have a "Hotel" field for bookings...
         Hotel hotel = this.hotelRepository.findAll().get(0);
         invoice.setHotel(hotel);
-        invoiceRepository.save(invoice);
 
         Booking booking = bookingRepository.findById(id).get();
+
+        //TODO: CALCULATE AND SAVE CORRECT PRICES
+
+        invoiceRepository.save(invoice);
         booking.setInvoice(invoice);
         bookingRepository.save(booking);
         return bookingRepository.findById(id).get().getInvoice().getId();
