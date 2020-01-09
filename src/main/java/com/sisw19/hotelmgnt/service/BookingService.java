@@ -212,7 +212,7 @@ public class BookingService {
         fetchRelations(booking, bookingDTO);
         validate(booking, bookingDTO);
 
-        //New booking, calculate price
+        //recalculate price
         booking.price(getPrice(booking));
 
         booking = bookingRepository.save(booking);
