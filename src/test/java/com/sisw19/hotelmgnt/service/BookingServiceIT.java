@@ -7,6 +7,7 @@ import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,6 +25,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Integration tests for {@link UserService}.
@@ -37,6 +39,9 @@ public class BookingServiceIT {
     private static final BigDecimal DEFAULT_PRICE = new BigDecimal(0);
     private static final ZonedDateTime DEFAULT_START_DATE = LocalDate.of(2020, 1, 1).atStartOfDay(ZoneOffset.UTC);
     private static final ZonedDateTime DEFAULT_END_DATE = LocalDate.of(2020, 1, 5).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime OVERLAPPING_START_DATE = LocalDate.of(2020, 1, 3).atStartOfDay(ZoneOffset.UTC);
+    private static final ZonedDateTime OVERLAPPING_END_DATE = LocalDate.of(2020, 1, 6).atStartOfDay(ZoneOffset.UTC);
+
     private static final Integer DEFAULT_CANCELLATION_NOTICE_NIGHTS = 0;
     private static final State DEFAULT_BOOKING_STATE = State.ACTIVE;
 
@@ -570,5 +575,234 @@ public class BookingServiceIT {
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         assertThat(bookingService.setCurrentPrice(bookingDTO).getPrice()).isCloseTo(BigDecimal.valueOf(9*4+9*4), Percentage.withPercentage(0.001));
+    }
+
+    @Test
+    public void duplicateRoomInBookingShouldThrowException() throws Exception {
+        System.out.println("===duplicateRoomInBookingShouldThrowException=====================");
+
+        // Initialize the database
+        Booking booking = createBookingEntity(em);
+        booking.setDiscountPercent(0.0);
+
+        customer.setDiscountPercent(0.0);
+        booking.setCustomer(customer);
+
+        RoomOccupancy roomOccupancy1 = new RoomOccupancy();
+        roomOccupancy1.setNumberAdults(1);
+        roomOccupancy1.setNumberChildren(0);
+        roomOccupancy1.setRoom(room1);
+        roomOccupancy1.setBooking(booking);
+
+        RoomOccupancy roomOccupancy2 = new RoomOccupancy();
+        roomOccupancy2.setNumberAdults(2);
+        roomOccupancy2.setNumberChildren(1);
+        roomOccupancy2.setRoom(room1);
+        roomOccupancy2.setBooking(booking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(roomOccupancy1);
+        rooms.add(roomOccupancy2);
+        booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
+        BookingDTO bookingDTO = bookingMapper.toDto(booking);
+
+        ValidationException ex = assertThrows(ValidationException.class, () -> bookingService.save(bookingDTO));
+        assertThat(ex.getTitle()).isEqualTo("Booking contains the same room multiple times!");
+        assertThat(ex.getEntityName()).isEqualTo("RoomOccupancy");
+        assertThat(ex.getErrorKey()).isEqualTo("business");
+    }
+
+    @Test
+    public void occupiedRoomInBookingShouldThrowException() throws Exception {
+        System.out.println("===occupiedRoomInBookingShouldThrowException=====================");
+
+        // Initialize the database
+        Booking existingBooking = createBookingEntity(em);
+        existingBooking.setDiscountPercent(0.0);
+
+        customer.setDiscountPercent(0.0);
+        existingBooking.setCustomer(customer);
+
+        RoomOccupancy existingRoomOccupancy = new RoomOccupancy();
+        existingRoomOccupancy.setNumberAdults(1);
+        existingRoomOccupancy.setNumberChildren(0);
+        existingRoomOccupancy.setRoom(room1);
+        existingRoomOccupancy.setBooking(existingBooking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(existingRoomOccupancy);
+        existingBooking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(existingBooking);
+        em.flush();
+
+        //Try to use same room in another overlapping booking
+        Booking newBooking = createBookingEntity(em);
+        newBooking.setStartDate(OVERLAPPING_START_DATE);
+        newBooking.setEndDate(OVERLAPPING_END_DATE);
+        newBooking.setDiscountPercent(0.0);
+
+        customer.setDiscountPercent(0.0);
+        newBooking.setCustomer(customer);
+
+        RoomOccupancy newRoomOccupancy = new RoomOccupancy();
+        newRoomOccupancy.setNumberAdults(1);
+        newRoomOccupancy.setNumberChildren(0);
+        newRoomOccupancy.setRoom(room1);
+        newRoomOccupancy.setBooking(newBooking);
+
+        Set<RoomOccupancy> newRooms = new HashSet<>();
+        newRooms.add(newRoomOccupancy);
+        newBooking.setRooms(newRooms);
+
+        BookingDTO bookingDTO = bookingMapper.toDto(newBooking);
+
+        ValidationException ex = assertThrows(ValidationException.class, () -> bookingService.save(bookingDTO));
+        assertThat(ex.getTitle()).isEqualTo("Booking contains unavailable rooms!");
+        assertThat(ex.getEntityName()).isEqualTo("RoomOccupancy");
+        assertThat(ex.getErrorKey()).isEqualTo("business");
+    }
+
+    @Test
+    public void endDateBeforeStartDateShouldThrowException() throws Exception {
+        System.out.println("===endDateBeforeStartDateShouldThrowException=====================");
+
+        // Initialize database
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
+
+        Booking booking = createBookingEntity(em);
+        booking.setStartDate(DEFAULT_END_DATE);
+        booking.setEndDate(DEFAULT_START_DATE);
+        booking.setDiscountPercent(0.0);
+
+        customer.setDiscountPercent(0.0);
+        booking.setCustomer(customer);
+
+        RoomOccupancy existingRoomOccupancy = new RoomOccupancy();
+        existingRoomOccupancy.setNumberAdults(1);
+        existingRoomOccupancy.setNumberChildren(0);
+        existingRoomOccupancy.setRoom(room1);
+        existingRoomOccupancy.setBooking(booking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(existingRoomOccupancy);
+        booking.setRooms(rooms);
+
+        BookingDTO bookingDTO = bookingMapper.toDto(booking);
+
+        ValidationException ex = assertThrows(ValidationException.class, () -> bookingService.save(bookingDTO));
+        assertThat(ex.getTitle()).isEqualTo("End date is before start date!");
+        assertThat(ex.getEntityName()).isEqualTo("Booking");
+        assertThat(ex.getErrorKey()).isEqualTo("business");
+    }
+
+    @Test
+    public void durationShorterThanOneDayShouldThrowException() throws Exception {
+        System.out.println("===durationShorterThanOneDayShouldThrowException=====================");
+
+        // Initialize database
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
+
+        Booking booking = createBookingEntity(em);
+        booking.setStartDate(LocalDate.of(2020, 1, 1).atStartOfDay(ZoneOffset.UTC));
+        booking.setEndDate(LocalDate.of(2020, 1, 2).atStartOfDay(ZoneOffset.UTC).minusHours(5));
+        booking.setDiscountPercent(0.0);
+
+        customer.setDiscountPercent(0.0);
+        booking.setCustomer(customer);
+
+        RoomOccupancy existingRoomOccupancy = new RoomOccupancy();
+        existingRoomOccupancy.setNumberAdults(1);
+        existingRoomOccupancy.setNumberChildren(0);
+        existingRoomOccupancy.setRoom(room1);
+        existingRoomOccupancy.setBooking(booking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(existingRoomOccupancy);
+        booking.setRooms(rooms);
+
+        BookingDTO bookingDTO = bookingMapper.toDto(booking);
+
+        ValidationException ex = assertThrows(ValidationException.class, () -> bookingService.save(bookingDTO));
+        assertThat(ex.getTitle()).isEqualTo("Duration is less than a day!");
+        assertThat(ex.getEntityName()).isEqualTo("Booking");
+        assertThat(ex.getErrorKey()).isEqualTo("business");
+    }
+
+    @Test
+    public void cancelAfterEndOfCancellationPeriodShouldThrowException() throws Exception {
+        System.out.println("===cancelAfterEndOfCancellationPeriodShouldThrowException=====================");
+
+        // Initialize database
+        em.persist(customer);
+        em.persist(room1);
+
+        Booking booking = createBookingEntity(em);
+        booking.setStartDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusDays(1)); //starts in one day
+        booking.setEndDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusWeeks(2)); //ends in 2 weeks
+        booking.setCancellationNoticeNights(2); //cancellation only possible until 2 days before start (until yesterday)
+
+        booking.setCustomer(customer);
+        RoomOccupancy existingRoomOccupancy = new RoomOccupancy();
+        existingRoomOccupancy.setNumberAdults(1);
+        existingRoomOccupancy.setNumberChildren(0);
+        existingRoomOccupancy.setRoom(room1);
+        existingRoomOccupancy.setBooking(booking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(existingRoomOccupancy);
+        booking.setRooms(rooms);
+
+        em.persist(booking);
+        em.flush();
+
+
+
+        ValidationException ex = assertThrows(ValidationException.class, () -> bookingService.cancel(booking.getId()));
+        assertThat(ex.getTitle()).isEqualTo("Cancellation not possible anymore!");
+        assertThat(ex.getEntityName()).isEqualTo("Booking");
+        assertThat(ex.getErrorKey()).isEqualTo("business");
+    }
+
+    @Test
+    public void cancelWithinCancellationPeriodShouldSucceed() throws Exception {
+        System.out.println("===cancelWithinCancellationPeriodShouldSucceed=====================");
+
+        // Initialize database
+        em.persist(customer);
+        em.persist(room1);
+
+        Booking booking = createBookingEntity(em);
+        booking.setStartDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusWeeks(1)); //starts in one week
+        booking.setEndDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusWeeks(2)); //ends in 2 weeks
+        booking.setCancellationNoticeNights(2); //cancellation only possible until 2 days before start
+        booking.setCustomer(customer);
+        RoomOccupancy existingRoomOccupancy = new RoomOccupancy();
+        existingRoomOccupancy.setNumberAdults(1);
+        existingRoomOccupancy.setNumberChildren(0);
+        existingRoomOccupancy.setRoom(room1);
+        existingRoomOccupancy.setBooking(booking);
+
+        Set<RoomOccupancy> rooms = new HashSet<>();
+        rooms.add(existingRoomOccupancy);
+        booking.setRooms(rooms);
+
+        em.persist(booking);
+        em.flush();
+
+        bookingService.cancel(booking.getId());
     }
 }

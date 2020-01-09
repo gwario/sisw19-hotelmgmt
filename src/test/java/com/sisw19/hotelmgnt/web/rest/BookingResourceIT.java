@@ -492,6 +492,9 @@ public class BookingResourceIT {
     @Transactional
     public void cancelBooking() throws Exception {
         // Initialize the database
+        booking.setStartDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusDays(2)); //starts in 2 days
+        booking.setEndDate(LocalDate.now().atStartOfDay(ZoneOffset.UTC).plusWeeks(1)); //ends in 1 weeks
+        booking.setCancellationNoticeNights(1); //cancellation only possible until 1 days before start
         booking.setBookingState(State.ACTIVE);
         booking.setCustomer(existingCustomer);
         bookingRepository.saveAndFlush(booking);

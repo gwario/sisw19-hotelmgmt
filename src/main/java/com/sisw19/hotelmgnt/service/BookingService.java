@@ -5,6 +5,7 @@ import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
+import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
@@ -19,6 +20,7 @@ import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -34,16 +36,19 @@ public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final CustomerRepository customerRepository;
+    private final RoomOccupancyRepository roomOccupancyRepository;
     private final RoomRepository roomRepository;
 
     private final BookingMapper bookingMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
+                          RoomOccupancyRepository roomOccupancyRepository,
                           RoomRepository roomRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
         this.customerRepository = customerRepository;
+        this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomRepository = roomRepository;
         this.bookingMapper = bookingMapper;
     }
@@ -264,9 +269,21 @@ public class BookingService {
             throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
 
-        // TODO validate unique rooms
-        // TODO check rooms to be free during period
-        // TODO validate price of booking or remove price field
+        // validate unique rooms
+        Set<Long> roomIds = new HashSet<>();
+        boolean noDuplicateRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).map(roomIds::add).allMatch(roomWasNew -> roomWasNew);
+        if (!noDuplicateRoomIds) {
+            throw new ValidationException("Booking contains the same room multiple times!", "RoomOccupancy", "business");
+        }
+
+        // check rooms to be free during period
+        List<Room> occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
+        List<Long> occupiedRoomIds = occupiedRooms.stream().map(Room::getId).collect(Collectors.toList());
+        List<Long> alreadyOccupiedRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).filter(occupiedRoomIds::contains).collect(Collectors.toList());
+        if (!alreadyOccupiedRoomIds.isEmpty()) {
+            throw new ValidationException("Booking contains unavailable rooms!", "RoomOccupancy", "business");
+        }
+        // validate price of booking or remove price field -> price is always (re)calculated on create or update in the backend
 
         // validate not exceeding room's max guest number
         booking.getRooms()
@@ -277,13 +294,17 @@ public class BookingService {
                 }
             });
 
+//        System.out.println("=====Start: "+booking.getStartDate()+"=========");
+//        System.out.println("=====End: "+booking.getEndDate()+"=========");
+//        System.out.println("=====AbsDiffSec: "+Math.abs(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond())+"=========");
+//        System.out.flush();
         // validate endDate after startDate
         if (booking.getEndDate().isBefore(booking.getStartDate())) {
-            throw new ValidationException("End date is before start date", "Booking", "business");
+            throw new ValidationException("End date is before start date!", "Booking", "business");
         }
         // validate duration is at least one day
-        if (booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond() < 24 * 60 * 60) {
-            throw new ValidationException("Duration is less than a day", "Booking", "business");
+        if (Math.abs(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond()) < 24 * 60 * 60) {
+            throw new ValidationException("Duration is less than a day!", "Booking", "business");
         }
     }
 
@@ -324,7 +345,10 @@ public class BookingService {
         Booking booking = bookingRepository.findById(id)
             .orElseThrow(() -> new NoSuchElementException("Booking " + id));
 
-        // TODO check cancellation notice period respected
+        // check cancellation notice period respected
+        if (ZonedDateTime.now().isAfter(booking.getStartDate().minusDays(booking.getCancellationNoticeNights()))) {
+            throw new ValidationException("Cancellation not possible anymore!", "Booking", "business");
+        }
 
         booking.setBookingState(State.CANCELLED);
         bookingRepository.save(booking);
