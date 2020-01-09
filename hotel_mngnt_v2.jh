@@ -44,7 +44,8 @@ entity Booking {
 @dto(mapstruct)
 entity Invoice {
    	invoiceDate ZonedDateTime required,
-    invoiceState State required
+    invoiceState State required,
+    price BigDecimal required min(0)
 }
 
 enum State {

@@ -2,6 +2,7 @@ package com.sisw19.hotelmgnt.service.dto;
 import java.time.ZonedDateTime;
 import javax.validation.constraints.*;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Objects;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
@@ -18,6 +19,9 @@ public class InvoiceDTO implements Serializable {
     @NotNull
     private State invoiceState;
 
+    @NotNull
+    @DecimalMin(value = "0")
+    private BigDecimal price;
 
     private HotelDTO hotel;
 
@@ -43,6 +47,14 @@ public class InvoiceDTO implements Serializable {
 
     public void setInvoiceState(State invoiceState) {
         this.invoiceState = invoiceState;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 
     @Override
@@ -72,7 +84,7 @@ public class InvoiceDTO implements Serializable {
             "id=" + getId() +
             ", invoiceDate='" + getInvoiceDate() + "'" +
             ", invoiceState='" + getInvoiceState() + "'" +
-            ", hotel=" + getHotel().getId() +
+            ", price=" + getPrice() +
             "}";
     }
 
