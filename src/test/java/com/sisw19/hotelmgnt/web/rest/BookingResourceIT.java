@@ -28,6 +28,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.persistence.EntityManager;
+
+import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -179,7 +181,7 @@ public class BookingResourceIT {
         assertThat(bookingList).hasSize(databaseSizeBeforeCreate + 1);
         Booking testBooking = bookingList.get(bookingList.size() - 1);
         assertThat(testBooking.getDiscountPercent()).isEqualTo(DEFAULT_DISCOUNT_PERCENT);
-        assertThat(testBooking.getPrice()).isEqualTo(DEFAULT_PRICE);
+        assertThat(testBooking.getPrice()).isCloseTo(DEFAULT_PRICE, Percentage.withPercentage(0.0001));
         assertThat(testBooking.getStartDate()).isEqualTo(DEFAULT_START_DATE);
         assertThat(testBooking.getEndDate()).isEqualTo(DEFAULT_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(DEFAULT_CANCELLATION_NOTICE_NIGHTS);
@@ -417,7 +419,7 @@ public class BookingResourceIT {
         assertThat(bookingList).hasSize(databaseSizeBeforeUpdate);
         Booking testBooking = bookingList.get(bookingList.size() - 1);
         assertThat(testBooking.getDiscountPercent()).isEqualTo(UPDATED_DISCOUNT_PERCENT);
-        assertThat(testBooking.getPrice()).isEqualTo(UPDATED_PRICE);
+        assertThat(testBooking.getPrice()).isCloseTo(UPDATED_PRICE, Percentage.withPercentage(0.0001));
         assertThat(testBooking.getStartDate()).isEqualTo(UPDATED_START_DATE);
         assertThat(testBooking.getEndDate()).isEqualTo(UPDATED_END_DATE);
         assertThat(testBooking.getCancellationNoticeNights()).isEqualTo(UPDATED_CANCELLATION_NOTICE_NIGHTS);

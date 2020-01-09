@@ -5,6 +5,7 @@ import com.sisw19.hotelmgnt.domain.*;
 import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
+import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import org.assertj.core.data.Percentage;
@@ -54,7 +55,7 @@ public class BookingServiceIT {
 
     /* Room */
     private static final String DEFAULT_NUMBER = "01";
-    private static final Integer DEFAULT_MAX_CAPACITY = 1;
+    private static final Integer DEFAULT_MAX_CAPACITY = 3;
     private static final BigDecimal DEFAULT_PRICE_ONE_ADULT = new BigDecimal(10);
     private static final BigDecimal DEFAULT_PRICE_TWO_ADULTS = new BigDecimal(20);
     private static final BigDecimal DEFAULT_PRICE_THREE_ADULTS = new BigDecimal(30);
@@ -75,6 +76,9 @@ public class BookingServiceIT {
 
     @Autowired
     private BookingService bookingService;
+
+    @Autowired
+    private BookingRepository bookingRepository;
 
     private Customer customer;
     private Room room1;
@@ -160,7 +164,9 @@ public class BookingServiceIT {
     public void init() {
         customer = createCustomerEntity(em);
         room1 = createRoomEntity(em);
+        room1.setNumber("01");
         room2 = createRoomEntity(em);
+        room2.setNumber("02");
         defect1 = createDefectEntity(em);
         defect2 = createDefectEntity(em);
         defect3 = createDefectEntity(em);
@@ -194,6 +200,10 @@ public class BookingServiceIT {
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
 
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         assertThat(bookingService.setCurrentPrice(bookingDTO).getPrice()).isCloseTo(BigDecimal.valueOf(10*4), Percentage.withPercentage(0.001));
@@ -225,6 +235,10 @@ public class BookingServiceIT {
         Set<RoomOccupancy> rooms = new HashSet<>();
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
@@ -258,6 +272,10 @@ public class BookingServiceIT {
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
 
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         assertThat(bookingService.setCurrentPrice(bookingDTO).getPrice()).isCloseTo(BigDecimal.valueOf(10*4-4), Percentage.withPercentage(0.001));
@@ -290,6 +308,10 @@ public class BookingServiceIT {
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
 
+        em.persist(customer);
+        em.persist(room1);
+        em.flush();
+
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
         assertThat(bookingService.setCurrentPrice(bookingDTO).getPrice()).isCloseTo(BigDecimal.valueOf(10*4-4-(10*4-4)*0.1), Percentage.withPercentage(0.001));
@@ -317,6 +339,7 @@ public class BookingServiceIT {
         room1.setPriceThreeAdults(BigDecimal.valueOf(0.0));
         defect1.setDefectState(DefectState.NEW);
         defect1.discountPercent(10.0);
+        defect1.setRoom(room1);
         room1.addDefects(defect1);
         roomOccupancy.setRoom(room1);
         roomOccupancy.setBooking(booking);
@@ -324,6 +347,11 @@ public class BookingServiceIT {
         Set<RoomOccupancy> rooms = new HashSet<>();
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(defect1);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
@@ -352,6 +380,7 @@ public class BookingServiceIT {
         room1.setPriceThreeAdults(BigDecimal.valueOf(0.0));
         defect1.setDefectState(DefectState.IN_PROGRESS);
         defect1.discountPercent(10.0);
+        defect1.setRoom(room1);
         room1.addDefects(defect1);
         roomOccupancy.setRoom(room1);
         roomOccupancy.setBooking(booking);
@@ -359,6 +388,11 @@ public class BookingServiceIT {
         Set<RoomOccupancy> rooms = new HashSet<>();
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(defect1);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
@@ -387,6 +421,7 @@ public class BookingServiceIT {
         room1.setPriceThreeAdults(BigDecimal.valueOf(99.0));
         defect1.setDefectState(DefectState.RESOLVED);
         defect1.discountPercent(10.0);
+        defect1.setRoom(room1);
         room1.addDefects(defect1);
         roomOccupancy.setRoom(room1);
         roomOccupancy.setBooking(booking);
@@ -394,6 +429,11 @@ public class BookingServiceIT {
         Set<RoomOccupancy> rooms = new HashSet<>();
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(defect1);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
@@ -423,14 +463,17 @@ public class BookingServiceIT {
 
         defect1.setDefectState(DefectState.NEW);
         defect1.discountPercent(3.0);
+        defect1.setRoom(room1);
         room1.addDefects(defect1);
 
         defect2.setDefectState(DefectState.IN_PROGRESS);
         defect2.discountPercent(3.0);
+        defect2.setRoom(room1);
         room1.addDefects(defect2);
 
         defect3.setDefectState(DefectState.NEW);
         defect3.discountPercent(4.0);
+        defect3.setRoom(room1);
         room1.addDefects(defect3);
 
         roomOccupancy.setRoom(room1);
@@ -439,6 +482,13 @@ public class BookingServiceIT {
         Set<RoomOccupancy> rooms = new HashSet<>();
         rooms.add(roomOccupancy);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(defect1);
+        em.persist(defect2);
+        em.persist(defect3);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
@@ -468,10 +518,12 @@ public class BookingServiceIT {
 
         defect1.setDefectState(DefectState.NEW);
         defect1.discountPercent(7.0);
+        defect1.setRoom(room1);
         room1.addDefects(defect1);
 
         defect2.setDefectState(DefectState.IN_PROGRESS);
         defect2.discountPercent(3.0);
+        defect2.setRoom(room1);
         room1.addDefects(defect2);
 
         roomOccupancy1.setRoom(room1);
@@ -490,10 +542,12 @@ public class BookingServiceIT {
 
         defect3.setDefectState(DefectState.NEW);
         defect3.discountPercent(5.0);
+        defect3.setRoom(room2);
         room2.addDefects(defect3);
 
         defect4.setDefectState(DefectState.NEW);
         defect4.discountPercent(5.0);
+        defect4.setRoom(room2);
         room2.addDefects(defect4);
 
         roomOccupancy2.setRoom(room2);
@@ -503,6 +557,15 @@ public class BookingServiceIT {
         rooms.add(roomOccupancy1);
         rooms.add(roomOccupancy2);
         booking.setRooms(rooms);
+
+        em.persist(customer);
+        em.persist(room1);
+        em.persist(room2);
+        em.persist(defect1);
+        em.persist(defect2);
+        em.persist(defect3);
+        em.persist(defect4);
+        em.flush();
 
         BookingDTO bookingDTO = bookingMapper.toDto(booking);
 
