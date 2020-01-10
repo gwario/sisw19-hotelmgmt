@@ -28,6 +28,12 @@
     ],
     "relationships": [
         {
+            "relationshipName": "booking",
+            "otherEntityName": "booking",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        },
+        {
             "relationshipType": "many-to-one",
             "otherEntityName": "hotel",
             "otherEntityRelationshipName": "invoice",

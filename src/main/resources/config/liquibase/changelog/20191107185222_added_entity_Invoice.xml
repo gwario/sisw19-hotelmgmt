@@ -24,6 +24,9 @@
             <column name="price" type="decimal(21,2)">
                 <constraints nullable="false" />
             </column>
+            <column name="booking_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
             <column name="hotel_id" type="bigint">
                 <constraints nullable="true" />
             </column>

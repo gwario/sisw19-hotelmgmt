@@ -122,13 +122,13 @@ relationship OneToMany {
 	Hotel to Invoice{hotel},
     Room{defects} to Defect,
     Employee to Employee{boss},
-    Employee{vacations} to Vacation
+    Employee{vacations} to Vacation,
+    Booking{invoice} to Invoice
 }
 
 relationship OneToOne {
 	Customer{user} to User,
-    Employee{user} to User,
-    Booking{invoice} to Invoice
+    Employee{user} to User
 }
 
 paginate * with pagination

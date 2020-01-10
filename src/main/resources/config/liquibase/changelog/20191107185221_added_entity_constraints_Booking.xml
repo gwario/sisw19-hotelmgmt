@@ -8,12 +8,6 @@
     -->
     <changeSet id="20191107185221-2" author="jhipster">
         
-        <addForeignKeyConstraint baseColumnNames="invoice_id"
-                                 baseTableName="booking"
-                                 constraintName="fk_booking_invoice_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="invoice"/>
-
         <addForeignKeyConstraint baseColumnNames="customer_id"
                                  baseTableName="booking"
                                  constraintName="fk_booking_customer_id"
