@@ -63,26 +63,27 @@ public class InvoiceResource {
             .body(result);
     }
 
-    /**
-     * {@code PUT  /invoices} : Updates an existing invoice.
-     *
-     * @param invoiceDTO the invoiceDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated invoiceDTO,
-     * or with status {@code 400 (Bad Request)} if the invoiceDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the invoiceDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
-    @PutMapping("/invoices")
-    public ResponseEntity<InvoiceDTO> updateInvoice(@Valid @RequestBody InvoiceDTO invoiceDTO) throws URISyntaxException {
-        log.debug("REST request to update Invoice : {}", invoiceDTO);
-        if (invoiceDTO.getId() == null) {
-            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
-        }
-        InvoiceDTO result = invoiceService.save(invoiceDTO);
-        return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, invoiceDTO.getId().toString()))
-            .body(result);
-    }
+    //Should not be possible
+//    /**
+//     * {@code PUT  /invoices} : Updates an existing invoice.
+//     *
+//     * @param invoiceDTO the invoiceDTO to update.
+//     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated invoiceDTO,
+//     * or with status {@code 400 (Bad Request)} if the invoiceDTO is not valid,
+//     * or with status {@code 500 (Internal Server Error)} if the invoiceDTO couldn't be updated.
+//     * @throws URISyntaxException if the Location URI syntax is incorrect.
+//     */
+//    @PutMapping("/invoices")
+//    public ResponseEntity<InvoiceDTO> updateInvoice(@Valid @RequestBody InvoiceDTO invoiceDTO) throws URISyntaxException {
+//        log.debug("REST request to update Invoice : {}", invoiceDTO);
+//        if (invoiceDTO.getId() == null) {
+//            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+//        }
+//        InvoiceDTO result = invoiceService.save(invoiceDTO);
+//        return ResponseEntity.ok()
+//            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, invoiceDTO.getId().toString()))
+//            .body(result);
+//    }
 
     /**
      * {@code GET  /invoices} : get all the invoices.
