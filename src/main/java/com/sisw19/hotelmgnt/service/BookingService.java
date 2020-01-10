@@ -425,6 +425,32 @@ public class BookingService {
         List<BillPosition> bill = getDetailedPrice(booking);
         List<InvoicePrice> prices = bill.stream().map(billPosition -> {
             InvoicePrice price = new InvoicePrice();
+            price.setDiscountPercent(billPosition.getDiscountPercent() == null ? new BigDecimal(0) : billPosition.getDiscountPercent());
+            price.setPrice(billPosition.value);
+            if (billPosition.getRoom() != null) {
+                price.setRoomNumber(billPosition.getRoom().getRoom().getNumber());
+            }
+            else {
+                price.setRoomNumber("");
+            }
+            switch (billPosition.getPositionKey()) {
+                case RoomCost:
+                    String note = "";
+                    RoomOccupancy room = billPosition.getRoom();
+                    if (room.getNumberAdults() == 1) {
+                        note += "EZ";
+                    }
+                    if (room.getNumberAdults() == 2) {
+                        note += "DZ";
+                    }
+                    if (room.getNumberChildren() == 1) {
+                        note += "+Kind";
+                    }
+                    price.setNote(note);
+                    break;
+                default:
+                    price.setNote(billPosition.getPositionKey().getKey());
+            }
 
             //TODO @Thomas: change invoice price or convert to invoice price
             // bill from mockup:
