@@ -1,5 +1,4 @@
 import { IDefect } from 'app/shared/model/defect.model';
-import { IBooking } from 'app/shared/model/booking.model';
 
 export interface IRoom {
   id?: number;
@@ -12,7 +11,6 @@ export interface IRoom {
   priceTwoAdultsOneChild?: number;
   priceOneAdultTwoChildren?: number;
   defects?: IDefect[];
-  bookings?: IBooking[];
 }
 
 export class Room implements IRoom {
@@ -26,7 +24,6 @@ export class Room implements IRoom {
     public priceOneAdultOneChild?: number,
     public priceTwoAdultsOneChild?: number,
     public priceOneAdultTwoChildren?: number,
-    public defects?: IDefect[],
-    public bookings?: IBooking[]
+    public defects?: IDefect[]
   ) {}
 }

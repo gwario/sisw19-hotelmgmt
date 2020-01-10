@@ -36,19 +36,17 @@
                 </dl>
 
                 <dl class="col-md-6 jh-entity-details">
-                    <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span></dt>
                     <dd>
-                        <span *ngFor="let r of booking.rooms; let last = last">
-                            <a [routerLink]="['/room', r?.id, 'view' ]">
-                                {{r.number}}<br/>
-                            </a>
+                        <span *ngIf="booking.customer">
+                            <a [routerLink]="['/customer', booking.customer.id, 'view']">{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!booking.customer.companyName">({{booking.customer.companyName}})</span></a>
                         </span>
                     </dd>
-                    <dt><span jhiTranslate="hotelManagementApp.booking.customers">Customers</span></dt>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
                     <dd>
-                        <span *ngFor="let c of booking.customers; let last = last">
-                            <a [routerLink]="['/customer', c?.id, 'view' ]">
-                                {{c.id}} - {{c.name}} <span *ngIf="!!c.companyName">({{c.companyName}})</span><br/>
+                        <span *ngFor="let room of booking.rooms; let last = last">
+                            <a [routerLink]="['/room', room?.room.id, 'view' ]">
+                                {{room.room.number}} ({{room.numberAdults}} <span jhiTranslate="hotelManagementApp.roomOccupancy.numberAdults">Adults</span>, {{room.numberChildren}} <span jhiTranslate="hotelManagementApp.roomOccupancy.numberChildren">Children</span>)<br/>
                             </a>
                         </span>
                     </dd>

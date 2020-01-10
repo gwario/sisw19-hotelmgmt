@@ -1,8 +1,8 @@
 import { Moment } from 'moment';
 import { IInvoice } from 'app/shared/model/invoice.model';
-import { ICustomer } from 'app/shared/model/customer.model';
-import { IRoom } from 'app/shared/model/room.model';
+import { IRoomOccupancy } from 'app/shared/model/room-occupancy.model';
 import { State } from 'app/shared/model/enumerations/state.model';
+import { ICustomer } from 'app/shared/model/customer.model';
 
 export interface IBooking {
   id?: number;
@@ -14,8 +14,8 @@ export interface IBooking {
   cancellationNoticeNights?: number;
   bookingState?: State;
   invoices?: IInvoice[];
-  customers?: ICustomer[];
-  rooms?: IRoom[];
+  customer?: ICustomer;
+  rooms?: IRoomOccupancy[];
 }
 
 export class Booking implements IBooking {
@@ -29,7 +29,7 @@ export class Booking implements IBooking {
     public cancellationNoticeNights?: number,
     public bookingState?: State,
     public invoices?: IInvoice[],
-    public customers?: ICustomer[],
-    public rooms?: IRoom[]
+    public customer?: ICustomer,
+    public rooms?: IRoomOccupancy[]
   ) {}
 }

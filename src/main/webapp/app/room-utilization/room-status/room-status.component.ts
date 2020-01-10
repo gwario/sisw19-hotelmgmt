@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { IRoom } from 'app/shared/model/room.model';
 import { IRoomBooked } from 'app/shared/model/room-booked.model';
 
 @Component({

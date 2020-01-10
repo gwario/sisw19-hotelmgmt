@@ -102,9 +102,18 @@ enum VacationStatus {
     REQUESTED, ACCEPTED, DECLINED
 }
 
-relationship ManyToMany {
-	Customer to Booking{customer},
-    Room to Booking{room}
+entity RoomOccupancy {
+    numberAdults Integer required min(1) max(3),
+    numberChildren Integer required min(0) max(2),
+}
+
+relationship ManyToOne {
+    RoomOccupancy{booking} to Booking{rooms}
+    RoomOccupancy{room} to Room
+}
+
+relationship ManyToOne {
+    Booking{customer} to Customer
 }
 
 

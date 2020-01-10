@@ -1,31 +1,28 @@
 package com.sisw19.hotelmgnt.service;
 
-import com.sisw19.hotelmgnt.domain.Booking;
-import com.sisw19.hotelmgnt.domain.Customer;
-import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.*;
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
+import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
-import com.sisw19.hotelmgnt.service.dto.RoomDTO;
+import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 import org.springframework.validation.annotation.Validated;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.ZonedDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Booking}.
@@ -39,63 +36,277 @@ public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final CustomerRepository customerRepository;
+    private final RoomOccupancyRepository roomOccupancyRepository;
     private final RoomRepository roomRepository;
 
     private final BookingMapper bookingMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
+                          RoomOccupancyRepository roomOccupancyRepository,
                           RoomRepository roomRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
         this.customerRepository = customerRepository;
+        this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomRepository = roomRepository;
         this.bookingMapper = bookingMapper;
     }
 
     /**
+     * Returns the current price of the booking.
+     * The price is calculated as follows:
+     *
+     * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
+     * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
+     * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     * @param booking
+     * @return
+     */
+    private BigDecimal getPrice(Booking booking) {
+
+        //System.out.println("========================");
+        long bookingDurationDays = Duration.between(booking.getEndDate(), booking.getStartDate()).abs().toDays();
+        //System.out.println(String.format("===Duration: %d days================", bookingDurationDays));
+
+        BigDecimal roomsPrice = booking.getRooms().stream()
+            .map(roomOccupancy -> {
+                BigDecimal price = getPriceForOccupancy(roomOccupancy);
+                //System.out.println(String.format("===price per day: %f================", price));
+
+                price = price.multiply(BigDecimal.valueOf(bookingDurationDays));
+                //System.out.println(String.format("===price for days: %f================", price));
+
+                BigDecimal discountPercent = getDiscountPercentForDefects(roomOccupancy.getRoom());
+                //System.out.println(String.format("===discountPercent for days: %f================", discountPercent));
+
+                BigDecimal priceForRoom = subtractDiscount(price, discountPercent);
+                //System.out.println(String.format("===priceForRoom for days: %f================", priceForRoom));
+
+                return priceForRoom;
+            })
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal roomsPriceWithCustomerDiscount = subtractDiscount(roomsPrice, BigDecimal.valueOf(booking.getCustomer().getDiscountPercent()));
+        //System.out.println(String.format("===Customer discount: %f================", booking.getCustomer().getDiscountPercent()));
+        //System.out.println(String.format("===roomsPriceWithCustomerDiscount for days: %f================", roomsPriceWithCustomerDiscount));
+
+        BigDecimal roomsPriceWithCustomerAndBookingDiscount = subtractDiscount(roomsPriceWithCustomerDiscount, BigDecimal.valueOf(booking.getDiscountPercent()));
+        //System.out.println(String.format("===Booking discount: %f================", booking.getDiscountPercent()));
+        //System.out.println(String.format("===roomsPriceWithCustomerAndBookingDiscount for days: %f================", roomsPriceWithCustomerAndBookingDiscount));
+
+        //System.out.println("========================");
+        return roomsPriceWithCustomerAndBookingDiscount;
+    }
+
+    /**
+     * Returns the current price of the booking.
+     * The price is calculated as follows:
+     *
+     * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
+     * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
+     * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     *
+     * Uses {@link BookingService#getPrice(Booking)}
+     * @param bookingDTO the booking
+     * @return
+     */
+    private BigDecimal getPrice(BookingDTO bookingDTO) {
+            return getPrice(bookingMapper.toEntity(bookingDTO));
+    }
+
+    /**
+     * Returns the price with discount subtracted.
+     * @param price
+     * @param discountPercent
+     * @return
+     */
+    private BigDecimal subtractDiscount(BigDecimal price, BigDecimal discountPercent) {
+        BigDecimal discountAbsolute = price.multiply(discountPercent).divide(BigDecimal.valueOf(100));
+        return price.subtract(discountAbsolute);
+    }
+
+
+    /**
+     * Returns the sum of all discounts of the defects (with {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#NEW} and {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#IN_PROGRESS) of the room.
+     * @param room
+     * @return the descount in percent
+     */
+    private BigDecimal getDiscountPercentForDefects(Room room) {
+        return BigDecimal.valueOf(room.getDefects().stream()
+            .filter(defect -> defect.getDefectState() == DefectState.IN_PROGRESS || defect.getDefectState() == DefectState.NEW)
+            .map(Defect::getDiscountPercent)
+            .reduce(0.0, Double::sum));
+    }
+
+    /**
+     * Returns the actual price of the room depending on the occupancy.
+     * @param roomOccupancy
+     * @return
+     */
+    private BigDecimal getPriceForOccupancy(RoomOccupancy roomOccupancy) {
+
+        Integer numberAdults = roomOccupancy.getNumberAdults();
+        Integer numberChildren = roomOccupancy.getNumberChildren();
+        Room room = roomOccupancy.getRoom();
+
+        //System.out.println(String.format("===Occupancy Ad:%d Ch:%d================", numberAdults, numberChildren));
+
+        switch (numberAdults) {
+            case 1:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceOneAdult: %f================", room.getPriceOneAdult()));
+                        return room.getPriceOneAdult();
+                    case 1:
+                        //System.out.println(String.format("===Room price getPriceOneAdultOneChild: %f================", room.getPriceOneAdultOneChild()));
+                        return room.getPriceOneAdultOneChild();
+                    case 2:
+                        //System.out.println(String.format("===Room price getPriceOneAdultTwoChildren: %f================", room.getPriceOneAdultTwoChildren()));
+                        return room.getPriceOneAdultTwoChildren();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 1 adults, number of children has to be from the interval [0,2])!");
+                }
+            case 2:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceTwoAdults: %f================", room.getPriceTwoAdults()));
+                        return room.getPriceTwoAdults();
+                    case 1:
+                        //System.out.println(String.format("===Room price getPriceTwoAdultsOneChild: %f================", room.getPriceTwoAdultsOneChild()));
+                        return room.getPriceTwoAdultsOneChild();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 2 adults, number of children has to be from the interval [0,1])!");
+                }
+            case 3:
+                switch (numberChildren) {
+                    case 0:
+                        //System.out.println(String.format("===Room price getPriceThreeAdults: %f================", room.getPriceThreeAdults()));
+                        return room.getPriceThreeAdults();
+                    default:
+                        throw new IllegalArgumentException("Invalid room occupancy (for 3 adults, number of children has to be 0)!");
+                }
+            default:
+                throw new IllegalArgumentException("Invalid room occupancy (number of adults has to be from the interval [1,3])!");
+        }
+    }
+
+    public BookingDTO setCurrentPrice(BookingDTO bookingDTO) {
+        log.debug("Request to set price preview on Booking : {}", bookingDTO);
+        Booking booking = bookingMapper.toEntity(bookingDTO);
+
+        fetchRelations(booking, bookingDTO);
+        validate(booking, bookingDTO);
+
+        //New booking, calculate price
+        booking.price(getPrice(booking));
+
+        return bookingMapper.toDto(booking);
+    }
+
+
+    /**
      * Save a booking.
      *
-     * @param dto the entity to save.
+     * @param bookingDTO the entity to save.
      * @return the persisted entity.
      */
-    public BookingDTO save(@Valid BookingDTO dto) {
-        log.debug("Request to save Booking : {}", dto);
-        Booking booking = bookingMapper.toEntity(dto);
+    public BookingDTO save(BookingDTO bookingDTO) {
+        log.debug("Request to save Booking : {}", bookingDTO);
+        Booking booking = bookingMapper.toEntity(bookingDTO);
 
-        fetchRelations(booking, dto);
-        validate(booking, dto);
+        fetchRelations(booking, bookingDTO);
+        validate(booking, bookingDTO);
 
-        // TODO check room to be free during period
-
-        // TODO calculate price automatically??
+        //recalculate price
+        booking.price(getPrice(booking));
 
         booking = bookingRepository.save(booking);
         return bookingMapper.toDto(booking);
     }
 
     private void fetchRelations(Booking booking, BookingDTO bookingDTO) {
-        List<Customer> customers = customerRepository.findAllById(bookingDTO.getCustomers().stream().map(CustomerDTO::getId).collect(Collectors.toList()));
-        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(RoomDTO::getId).collect(Collectors.toList()));
+        Customer customer = customerRepository.findById(bookingDTO.getCustomer().getId())
+            .orElseThrow(() -> new NoSuchElementException("Customer " + bookingDTO.getCustomer().getId()));
+        List<Room> rooms = roomRepository.findAllById(bookingDTO.getRooms().stream().map(r -> r.getRoom().getId()).collect(Collectors.toList()));
+        Map<Long, Room> roomMap = rooms.stream().collect(Collectors.toMap(Room::getId, room -> room));
 
-        booking.setCustomers(customers);
-        booking.setRooms(rooms);
+        booking.setCustomer(customer);
+
+        Set<RoomOccupancy> roomsToPersist;
+
+        // delete any existing roomOccupancies that have been removed
+        roomsToPersist= booking.getRooms().stream()
+            .filter(r -> bookingDTO.getRooms().stream().noneMatch(dto -> r.getId().equals(dto.getId())))
+            .collect(Collectors.toSet());
+
+        // map new roomOccupancies
+        bookingDTO.getRooms().stream()
+            .filter(r -> r.getId() == null)
+            .forEach(roomOccupancyDTO ->
+                roomsToPersist.add(new RoomOccupancy()
+                    .room(roomMap.get(roomOccupancyDTO.getRoom().getId()))
+                    .booking(booking)
+                    .numberAdults(roomOccupancyDTO.getNumberAdults())
+                    .numberChildren(roomOccupancyDTO.getNumberChildren())));
+
+        // update existing roomOccupancies
+        bookingDTO.getRooms().stream()
+            .filter(r -> r.getId() != null)
+            .forEach(roomOccupancyDTO ->
+                roomsToPersist.add(new RoomOccupancy()
+                    .id(roomOccupancyDTO.getId())
+                    .room(roomMap.get(roomOccupancyDTO.getRoom().getId()))
+                    .booking(booking)
+                    .numberAdults(roomOccupancyDTO.getNumberAdults())
+                    .numberChildren(roomOccupancyDTO.getNumberChildren())));
+
+        booking.getRooms().clear();
+        booking.addRooms(roomsToPersist);
     }
 
     private void validate(Booking booking, BookingDTO bookingDTO) {
-        if (bookingDTO.getCustomers().size() != booking.getCustomers().size()) {
-            throw new NoSuchElementException("Invalid Customer");
-        }
         if (bookingDTO.getRooms().size() != booking.getRooms().size()) {
-            throw new NoSuchElementException("Invalid Room");
+            throw new NoSuchElementException("Number of submitted rooms and valid rooms does not match!");
         }
 
-        // TODO validate at least one adult
-        // TODO validate not exceeding room's max guest number
-        // TODO validate endDate after startDate
+        // validate unique rooms
+        Set<Long> roomIds = new HashSet<>();
+        boolean noDuplicateRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).map(roomIds::add).allMatch(roomWasNew -> roomWasNew);
+        if (!noDuplicateRoomIds) {
+            throw new ValidationException("Booking contains the same room multiple times!", "RoomOccupancy", "business");
+        }
+
+        // check rooms to be free during period
+        List<Room> occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
+        List<Long> occupiedRoomIds = occupiedRooms.stream().map(Room::getId).collect(Collectors.toList());
+        List<Long> alreadyOccupiedRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).filter(occupiedRoomIds::contains).collect(Collectors.toList());
+        if (!alreadyOccupiedRoomIds.isEmpty()) {
+            throw new ValidationException("Booking contains unavailable rooms!", "RoomOccupancy", "business");
+        }
+        // validate price of booking or remove price field -> price is always (re)calculated on create or update in the backend
+
+        // validate not exceeding room's max guest number
+        booking.getRooms()
+            .forEach(roomOccupancy -> {
+                Room room = roomOccupancy.getRoom();
+                if (room.getMaxCapacity() < roomOccupancy.getNumberAdults() + roomOccupancy.getNumberChildren()) {
+                    throw new ValidationException("Exceeding capacity (" + room.getMaxCapacity() + ") of room " + room.getNumber(), "RoomOccupancy", "business");
+                }
+            });
+
+//        System.out.println("=====Start: "+booking.getStartDate()+"=========");
+//        System.out.println("=====End: "+booking.getEndDate()+"=========");
+//        System.out.println("=====AbsDiffSec: "+Math.abs(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond())+"=========");
+//        System.out.flush();
+        // validate endDate after startDate
+        if (booking.getEndDate().isBefore(booking.getStartDate())) {
+            throw new ValidationException("End date is before start date!", "Booking", "business");
+        }
+        // validate duration is at least one day
+        if (Math.abs(booking.getEndDate().toEpochSecond() - booking.getStartDate().toEpochSecond()) < 24 * 60 * 60) {
+            throw new ValidationException("Duration is less than a day!", "Booking", "business");
+        }
     }
-
-
 
     /**
      * Get all the bookings.
@@ -120,7 +331,7 @@ public class BookingService {
     @Transactional(readOnly = true)
     public Optional<BookingDTO> findOne(Long id) {
         log.debug("Request to get Booking : {}", id);
-        return bookingRepository.findById(id)
+        return bookingRepository.findById(id)//findWithEagerRelationships(id)
             .map(bookingMapper::toDto);
     }
 
@@ -134,7 +345,10 @@ public class BookingService {
         Booking booking = bookingRepository.findById(id)
             .orElseThrow(() -> new NoSuchElementException("Booking " + id));
 
-        // TODO check cancellation notice period respected
+        // check cancellation notice period respected
+        if (ZonedDateTime.now().isAfter(booking.getStartDate().minusDays(booking.getCancellationNoticeNights()))) {
+            throw new ValidationException("Cancellation not possible anymore!", "Booking", "business");
+        }
 
         booking.setBookingState(State.CANCELLED);
         bookingRepository.save(booking);

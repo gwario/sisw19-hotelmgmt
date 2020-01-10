@@ -1,8 +1,5 @@
 package com.sisw19.hotelmgnt.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.util.ArrayList;
-import java.util.List;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 
@@ -63,9 +60,6 @@ public class Room implements Serializable {
 
     @OneToMany(mappedBy = "room")
     private Set<Defect> defects = new HashSet<>();
-
-    @ManyToMany(mappedBy = "rooms")
-    private List<Booking> bookings = new ArrayList<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
@@ -203,19 +197,6 @@ public class Room implements Serializable {
 
     public void setDefects(Set<Defect> defects) {
         this.defects = defects;
-    }
-
-    public List<Booking> getBookings() {
-        return bookings;
-    }
-
-    public Room bookings(List<Booking> bookings) {
-        this.bookings = bookings;
-        return this;
-    }
-
-    public void setBookings(List<Booking> bookings) {
-        this.bookings = bookings;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 

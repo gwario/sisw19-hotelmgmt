@@ -2,8 +2,6 @@ package com.sisw19.hotelmgnt.service.dto;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.Objects;
 
 /**
@@ -48,6 +46,11 @@ public class RoomDTO implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public RoomDTO id(Long id) {
+        this.id = id;
+        return this;
     }
 
     public String getNumber() {

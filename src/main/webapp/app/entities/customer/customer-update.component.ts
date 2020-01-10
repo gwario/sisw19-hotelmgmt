@@ -12,8 +12,6 @@ import { ICustomer, Customer } from 'app/shared/model/customer.model';
 import { CustomerService } from './customer.service';
 import { IUser } from 'app/core/user/user.model';
 import { UserService } from 'app/core/user/user.service';
-import { IBooking } from 'app/shared/model/booking.model';
-import { BookingService } from 'app/entities/booking/booking.service';
 
 @Component({
   selector: 'jhi-customer-update',
@@ -23,8 +21,6 @@ export class CustomerUpdateComponent implements OnInit {
   isSaving: boolean;
 
   users: IUser[];
-
-  bookings: IBooking[];
   birthdayDp: any;
 
   editForm = this.fb.group({
@@ -40,15 +36,13 @@ export class CustomerUpdateComponent implements OnInit {
     tel: [null, [Validators.required]],
     email: [null, [Validators.required, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
     billingAddress: [null, [Validators.required]],
-    userId: [],
-    bookings: []
+    userId: []
   });
 
   constructor(
     protected jhiAlertService: JhiAlertService,
     protected customerService: CustomerService,
     protected userService: UserService,
-    protected bookingService: BookingService,
     protected activatedRoute: ActivatedRoute,
     private fb: FormBuilder
   ) {}
@@ -65,13 +59,6 @@ export class CustomerUpdateComponent implements OnInit {
         map((response: HttpResponse<IUser[]>) => response.body)
       )
       .subscribe((res: IUser[]) => (this.users = res), (res: HttpErrorResponse) => this.onError(res.message));
-    this.bookingService
-      .query()
-      .pipe(
-        filter((mayBeOk: HttpResponse<IBooking[]>) => mayBeOk.ok),
-        map((response: HttpResponse<IBooking[]>) => response.body)
-      )
-      .subscribe((res: IBooking[]) => (this.bookings = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(customer: ICustomer) {
@@ -88,8 +75,7 @@ export class CustomerUpdateComponent implements OnInit {
       tel: customer.tel,
       email: customer.email,
       billingAddress: customer.billingAddress,
-      userId: customer.userId,
-      bookings: customer.bookings
+      userId: customer.userId
     });
   }
 
@@ -122,8 +108,7 @@ export class CustomerUpdateComponent implements OnInit {
       tel: this.editForm.get(['tel']).value,
       email: this.editForm.get(['email']).value,
       billingAddress: this.editForm.get(['billingAddress']).value,
-      userId: this.editForm.get(['userId']).value,
-      bookings: this.editForm.get(['bookings']).value
+      userId: this.editForm.get(['userId']).value
     };
   }
 
@@ -139,27 +124,11 @@ export class CustomerUpdateComponent implements OnInit {
   protected onSaveError() {
     this.isSaving = false;
   }
-
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
   }
 
   trackUserById(index: number, item: IUser) {
     return item.id;
-  }
-
-  trackBookingById(index: number, item: IBooking) {
-    return item.id;
-  }
-
-  getSelected(selectedVals: any[], option: any) {
-    if (selectedVals) {
-      for (let i = 0; i < selectedVals.length; i++) {
-        if (option.id === selectedVals[i].id) {
-          return selectedVals[i];
-        }
-      }
-    }
-    return option;
   }
 }

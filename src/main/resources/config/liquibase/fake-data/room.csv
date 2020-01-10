@@ -1,7 +1,7 @@
 id;number;max_capacity;price_one_adult;price_two_adults;price_three_adults;price_one_adult_one_child;price_two_adults_one_child;price_one_adult_two_children
 1;100;2;10;20;;15;;
-2;101;1;10;;;15;;
-3;102;1;10;;;15;;
+2;101;1;10;;;;;
+3;102;1;10;;;;;
 4;103;3;10;20;30;15;40;50
 5;201;3;10;20;30;15;40;50
 6;202;3;10;20;30;15;40;50

@@ -39,6 +39,13 @@ export class BookingService {
       .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
   }
 
+  pricePreview(booking: IBooking): Observable<EntityResponseType> {
+    const copy = this.convertDateFromClient(booking);
+    return this.http
+      .put<IBooking>(`${this.resourceUrl}/price-preview`, copy, { observe: 'response' })
+      .pipe(map((res: EntityResponseType) => this.convertDateFromServer(res)));
+  }
+
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http

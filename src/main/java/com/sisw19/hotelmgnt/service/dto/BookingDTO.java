@@ -1,13 +1,18 @@
 package com.sisw19.hotelmgnt.service.dto;
-import java.time.Period;
-import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import javax.validation.constraints.*;
+
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Period;
+import java.time.ZonedDateTime;
+import java.util.HashSet;
 import java.util.Objects;
-import com.sisw19.hotelmgnt.domain.enumeration.State;
+import java.util.Set;
+import javax.validation.Valid;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 /**
  * A DTO for the {@link com.sisw19.hotelmgnt.domain.Booking} entity.
@@ -36,14 +41,13 @@ public class BookingDTO implements Serializable {
 
     private Integer cancellationNoticeNights; // optional, default set by business logic
 
+    @NotNull
+    private CustomerDTO customer;
 
     @NotNull
     @Size(min = 1)
-    private List<RoomDTO> rooms = new ArrayList<>();
-
-    @NotNull
-    @Size(min = 1)
-    private List<CustomerDTO> customers = new ArrayList<>();
+    @Valid
+    private Set<RoomOccupancyDTO> rooms = new HashSet<>();
 
 
     public Long getId() {
@@ -108,21 +112,22 @@ public class BookingDTO implements Serializable {
         return period.getDays();
     }
 
-    public List<RoomDTO> getRooms() {
+    public CustomerDTO getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(CustomerDTO customer) {
+        this.customer = customer;
+    }
+
+    public Set<RoomOccupancyDTO> getRooms() {
         return rooms;
     }
 
-    public void setRooms(List<RoomDTO> rooms) {
+    public void setRooms(Set<RoomOccupancyDTO> rooms) {
         this.rooms = rooms;
     }
 
-    public List<CustomerDTO> getCustomers() {
-        return customers;
-    }
-
-    public void setCustomers(List<CustomerDTO> customers) {
-        this.customers = customers;
-    }
 
     @Override
     public boolean equals(Object o) {
@@ -157,5 +162,4 @@ public class BookingDTO implements Serializable {
             ", bookingState='" + getBookingState() + "'" +
             "}";
     }
-
 }

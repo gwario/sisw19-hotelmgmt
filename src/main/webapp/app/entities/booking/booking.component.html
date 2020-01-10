@@ -22,14 +22,14 @@
                 <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">From</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">To</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="durationNights"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="customers"><span jhiTranslate="hotelManagementApp.booking.customers">Customers</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col"  jhiSortBy="customer"><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="rooms"><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
                 <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings; trackBy: trackId" [class.cancelled]="booking.bookingState === 'CANCELLED'">
+            <tr *ngFor="let booking of bookings ;trackBy: trackId" [class.cancelled]="booking.bookingState === 'CANCELLED'">
                 <td>
                     <span><a [routerLink]="['/booking', booking.id, 'view' ]">{{booking.id}}</a></span>
                 </td>
@@ -43,15 +43,13 @@
                     <span>{{booking.durationNights}}</span>
                 </td>
                 <td>
-                    <span *ngFor="let customer of booking.customers;">
-                        {{customer.id}} - {{customer.name}}
-                        <span *ngIf="!!customer.companyName">({{customer.companyName}})</span>
-                        <br/>
+                    <span *ngIf="booking.customer">
+                        <a [routerLink]="['/customer', booking.customer.id , 'view' ]" >{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!booking.customer.companyName">({{booking.customer.companyName}})</span></a>
                     </span>
                 </td>
                 <td>
                     <span *ngFor="let room of booking.rooms;">
-                        {{room.number}}
+                        {{room.room.number}}
                     </span>
                 </td>
                 <td>
