@@ -1,18 +1,18 @@
 <div class="row justify-content-center">
     <div class="col-8">
-        <div *ngIf="booking.invoice">
+        <div *ngIf="invoice">
             <h2 class="d-inline mr-5"><span
-                jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{booking.invoice.id}}</h2>
-            <span class="mr-5">{{booking.invoice.invoiceState}}</span>
+                jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
+            <span class="mr-5">{{invoice.invoiceState}}</span>
             <button type="submit"
-                    [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
+                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/delete'} }]"
                     replaceUrl="true"
                     queryParamsHandling="merge"
                     class="btn btn-warning btn-sm">
                 <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Drucken</span>
             </button>
             <button type="submit"
-                    [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
+                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/delete'} }]"
                     replaceUrl="true"
                     queryParamsHandling="merge"
                     class="btn btn-danger btn-sm">
@@ -40,12 +40,12 @@
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span></dt>
                     <dd>
-                        <span>{{booking.invoice.invoiceDate | date:'short'}}</span>
+                        <span>{{invoice.invoiceDate | date:'short'}}</span>
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
                     <dd>
-                        <div *ngIf="booking.invoice.hotel">
-                            <a [routerLink]="['/hotel', booking.invoice.hotel.id, 'view']">{{booking.invoice.hotel.hotelAddress}}</a>
+                        <div *ngIf="invoice.hotel">
+                            <a [routerLink]="['/hotel', invoice.hotel.id, 'view']">{{invoice.hotel.hotelAddress}}</a>
                         </div>
                     </dd>
                 </dl>
@@ -74,7 +74,7 @@
             </button>
 
             <button type="button"
-                    [routerLink]="['/invoice', booking.invoice.id, 'edit']"
+                    [routerLink]="['/invoice', invoice.id, 'edit']"
                     class="btn btn-primary">
                 <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit"> Edit</span>
             </button>

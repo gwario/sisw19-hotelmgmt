@@ -24,25 +24,25 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings ;trackBy: trackId" [class.cancelled]="booking.invoice.invoiceState === 'CANCELLED'">
-                <td><a [routerLink]="['/invoice', booking.invoice.id, 'view' ]">{{booking.invoice.id}}</a></td>
+            <tr *ngFor="let booking of bookings ;trackBy: trackId" [class.cancelled]="getLastInvoice(booking.invoices).invoiceState === 'CANCELLED'">
+                <td><a [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]">{{getLastInvoice(booking.invoices).id}}</a></td>
                 <td><span>{{booking.id}}</span></td>
                 <td>{{booking.startDate | date:'short'}}</td>
                 <td>{{booking.endDate | date:'short'}}</td>
                 <td>{{booking.durationNights}}</td>
                 <td>{{booking.customer.name}}</td>
                 <td>{{booking.price | currency:'EUR'}}</td>
-                <td>{{booking.invoice.invoiceDate | date:'short'}}</td>
+                <td>{{booking.invoices[booking.invoices.length-1].invoiceDate | date:'short'}}</td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"
-                                [routerLink]="['/invoice', booking.invoice.id, 'view' ]"
+                                [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]"
                                 class="btn btn-info btn-sm">
                             <fa-icon [icon]="'eye'"></fa-icon>
                             <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
                         </button>
                         <button type="submit"
-                                [routerLink]="['/invoice', { outlets: { popup: booking.invoice.id + '/delete'} }]"
+                                [routerLink]="['/invoice', { outlets: { popup: getLastInvoice(booking.invoices).id + '/delete'} }]"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-danger btn-sm">
@@ -51,7 +51,7 @@
                         </button>
 
                         <button type="submit"
-                                [routerLink]="['/invoice',booking.invoice.id, '/print']"
+                                [routerLink]="['/invoice',getLastInvoice(booking.invoices).id, '/print']"
                                 replaceUrl="true"
                                 queryParamsHandling="merge"
                                 class="btn btn-warning btn-sm">

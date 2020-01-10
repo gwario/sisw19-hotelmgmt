@@ -6,7 +6,7 @@ import { Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { JhiEventManager, JhiParseLinks } from 'ng-jhipster';
 
-import { IInvoice } from 'app/shared/model/invoice.model';
+import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
 import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
@@ -123,5 +123,9 @@ export class InvoiceComponent implements OnInit, OnDestroy {
     this.links = this.parseLinks.parse(headers.get('link'));
     this.totalItems = parseInt(headers.get('X-Total-Count'), 10);
     this.bookings = data;
+  }
+
+  getLastInvoice(invoices: Invoice[]): Invoice {
+    return invoices[invoices.length - 1];
   }
 }
