@@ -7,6 +7,7 @@ import javax.validation.constraints.*;
 
 import java.io.Serializable;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
@@ -34,15 +35,15 @@ public class Invoice implements Serializable {
     @Column(name = "invoice_state", nullable = false)
     private State invoiceState;
 
-    @Embedded
-    private List<InvoicePrice> prices;
+    @ElementCollection
+    private List<InvoicePrice> prices = new ArrayList<>();
 
     @ManyToOne
-    @JsonIgnoreProperties("invoices")
     private Hotel hotel;
 
     @NotNull
     @ManyToOne
+    @JsonIgnoreProperties("invoices")
     private Booking booking;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
@@ -132,5 +133,13 @@ public class Invoice implements Serializable {
 
     public void setPrices(List<InvoicePrice> prices) {
         this.prices = prices;
+    }
+
+    public Booking getBooking() {
+        return booking;
+    }
+
+    public void setBooking(Booking booking) {
+        this.booking = booking;
     }
 }
