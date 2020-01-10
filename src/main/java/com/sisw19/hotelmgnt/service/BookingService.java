@@ -97,19 +97,17 @@ public class BookingService {
 
         List<BillPosition> bill = new ArrayList<>();
 
-        //System.out.println("========================");
         long bookingDurationDays = Duration.between(booking.getEndDate(), booking.getStartDate()).abs().toDays();
-        //System.out.println(String.format("===Duration: %d days================", bookingDurationDays));
 
         BigDecimal roomsPrice = booking.getRooms().stream()
             .map(roomOccupancy -> {
                 BigDecimal price = getPriceForOccupancy(roomOccupancy);
                 price = price.multiply(BigDecimal.valueOf(bookingDurationDays));
-                bill.add(new BillPosition(roomOccupancy.getRoom(), BillPosition.PositionKey.RoomCost, price));
+                bill.add(new BillPosition(roomOccupancy, BillPosition.PositionKey.RoomCost, price));
 
                 BigDecimal discountDefectsPercent = getDiscountPercentForDefects(roomOccupancy.getRoom());
                 BigDecimal discountDefectsAbsolute = getAbsoluteDiscount(price, discountDefectsPercent);
-                bill.add(new BillPosition(roomOccupancy.getRoom(), BillPosition.PositionKey.DiscountDefects, discountDefectsAbsolute.negate(), discountDefectsPercent));
+                bill.add(new BillPosition(roomOccupancy, BillPosition.PositionKey.DiscountDefects, discountDefectsAbsolute.negate(), discountDefectsPercent));
 
                 price = price.subtract(discountDefectsAbsolute);
                 return price;
@@ -428,7 +426,23 @@ public class BookingService {
         List<InvoicePrice> prices = bill.stream().map(billPosition -> {
             InvoicePrice price = new InvoicePrice();
 
-            //TODO change invoice price or convert to invoice price
+            //TODO @Thomas: change invoice price or convert to invoice price
+            // bill from mockup:
+//            Zimmer, Anreise,    Abreise,    Nächte, Preis,      Note
+//            101,    13.11.19,   17.11.19,   4,      240.00€,    EZ+Kind
+//                                                    -24.00€,    10% Mangelrabatt
+//            221,    13.11.19,   17.11.19,   4,      200.00€,    DZ
+//                                                    -30.00€,    15% Mangelrabatt
+//                                                    386.00€,    Zwischensumme
+//                                                    -57.90€,    5% Kundenrabatt
+//                                                    328.10€,    Zwischensumme
+//                                                    -32.81€,    10% Reservierungsrabatt
+//                                                    295.29€,    Endbetrag
+//            Anreise/Abreise in Booking
+//            zimmr und belegung (für note) in BillPosition::getRoom
+//            preis in BillPosition::getValue
+//            discount % in BillPosition::getDiscountPercent
+//            indikator für belegung, mangelrabatt, zwischensumme, kundenrabatt, reservierungsrabatt oder endbetrag in BillPosition::getPositionKey
 
             return price;
         }).collect(Collectors.toList());
@@ -488,8 +502,8 @@ public class BookingService {
                 return key;
             }
         }
-        /** room reference might be null if booking discount/sum or customer discount/sum */
-        private Room room;
+        /** room and occupancy reference might be null if booking discount/sum or customer discount/sum */
+        private RoomOccupancy room;
         /** the value which is supposed to be added or subtracted, depending on its sign */
         private BigDecimal value;
 
@@ -499,7 +513,7 @@ public class BookingService {
         /** the position key identifies the type of the position (might be used in the frontend for translation) */
         private PositionKey positionKey;
 
-        public Room getRoom() {
+        public RoomOccupancy getRoom() {
             return room;
         }
 
@@ -519,7 +533,7 @@ public class BookingService {
 
         }
 
-        public BillPosition(Room room, PositionKey positionKey, BigDecimal value) {
+        public BillPosition(RoomOccupancy room, PositionKey positionKey, BigDecimal value) {
             assert positionKey.equals(PositionKey.RoomCost);
             this.room = room;
             this.positionKey = positionKey;
@@ -527,7 +541,7 @@ public class BookingService {
             this.discountPercent = null;
         }
 
-        public BillPosition(Room room, PositionKey positionKey, BigDecimal value, BigDecimal discountPercent) {
+        public BillPosition(RoomOccupancy room, PositionKey positionKey, BigDecimal value, BigDecimal discountPercent) {
             assert positionKey.equals(PositionKey.DiscountDefects);
             this.room = room;
             this.positionKey = positionKey;
