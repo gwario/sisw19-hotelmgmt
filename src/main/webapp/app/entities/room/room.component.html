@@ -23,7 +23,7 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+<!--            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
             <th scope="col"  jhiSortBy="number"><span jhiTranslate="hotelManagementApp.room.number">Number</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="maxCapacity"><span jhiTranslate="hotelManagementApp.room.maxCapacity">Max Capacity</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="priceOneAdult"><span jhiTranslate="hotelManagementApp.room.priceOneAdult">Price One Adult</span> <fa-icon [icon]="'sort'"></fa-icon></th>
@@ -37,8 +37,8 @@
             </thead>
             <tbody>
             <tr *ngFor="let room of rooms ;trackBy: trackId">
-                <td><a [routerLink]="['/room', room.id, 'view' ]">{{room.id}}</a></td>
-                <td>{{room.number}}</td>
+<!--                <td><a [routerLink]="['/room', room.id, 'view' ]">{{room.id}}</a></td>-->
+                <td><a [routerLink]="['/room', room.id, 'view' ]">{{room.number}}</a></td>
                 <td>{{room.maxCapacity}}</td>
                 <td>{{room.priceOneAdult}}</td>
                 <td>{{room.priceTwoAdults}}</td>
