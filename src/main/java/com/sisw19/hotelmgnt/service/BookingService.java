@@ -277,7 +277,13 @@ public class BookingService {
         }
 
         // check rooms to be free during period
-        List<Room> occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
+        List<Room> occupiedRooms;
+        if (booking.getId() != null) {
+            //exclude this booking for update operations
+            occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithStateExcludeBooking(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE, booking.getId());
+        } else {
+            occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
+        }
         List<Long> occupiedRoomIds = occupiedRooms.stream().map(Room::getId).collect(Collectors.toList());
         List<Long> alreadyOccupiedRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).filter(occupiedRoomIds::contains).collect(Collectors.toList());
         if (!alreadyOccupiedRoomIds.isEmpty()) {
