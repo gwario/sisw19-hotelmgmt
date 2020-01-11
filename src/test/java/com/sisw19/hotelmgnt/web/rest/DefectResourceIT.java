@@ -500,7 +500,7 @@ public class DefectResourceIT {
     public void getAllDefectsByRoomIsEqualToSomething() throws Exception {
         // Initialize the database
         Room room = RoomResourceIT.createEntity(em);
-        room.setNumber("new54");
+        room.setNumber("99999");
         em.persist(room);
         em.flush();
         defect.setRoom(room);
