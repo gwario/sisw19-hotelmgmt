@@ -3,7 +3,6 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import * as moment from 'moment';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { DATE_FORMAT } from 'app/shared/constants/input.constants';
 import { map } from 'rxjs/operators';
 
 import { SERVER_API_URL } from 'app/app.constants';
@@ -55,6 +54,10 @@ export class BookingService {
 
   cancel(id: number): Observable<HttpResponse<any>> {
     return this.http.delete<any>(`${this.resourceUrl}/${id}`, { observe: 'response' });
+  }
+
+  getEvents(): Observable<HttpResponse<String[]>> {
+    return this.http.get<String[]>(`${this.resourceUrl}/events`, { observe: 'response' });
   }
 
   protected convertDateFromClient(booking: IBooking): IBooking {

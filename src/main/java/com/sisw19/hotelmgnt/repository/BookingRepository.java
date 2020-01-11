@@ -14,7 +14,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
-    @Query("SELECT b.event FROM Booking b WHERE b.bookingState='ACTIVE' and b.endDate >= CURRENT_TIME")
-    List<String> findAllFutureEvents();
+    @Query("SELECT distinct(b.event) FROM Booking b " +
+        "WHERE b.event is not null and b.bookingState='ACTIVE' and b.endDate >= CURRENT_TIME " +
+        "order by b.event asc")
+    List<String> findExistingEvents();
 
 }

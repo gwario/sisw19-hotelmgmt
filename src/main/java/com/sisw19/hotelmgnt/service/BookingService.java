@@ -328,7 +328,7 @@ public class BookingService {
     @Transactional(readOnly = true)
     public List<String> getEvents() {
         log.debug("Request to get all booking events");
-        return bookingRepository.findAllFutureEvents();
+        return bookingRepository.findExistingEvents();
     }
 
 

@@ -28,6 +28,7 @@ export class BookingUpdateComponent implements OnInit {
   // used to populate dropdowns
   customers: ICustomer[];
   availableRooms: IRoom[];
+  events: String[];
 
   roomOccupancies: IRoomOccupancy[] = [];
   noRoom: IRoom = new Room(-1);
@@ -77,6 +78,13 @@ export class BookingUpdateComponent implements OnInit {
         map((response: HttpResponse<IRoom[]>) => response.body)
       )
       .subscribe((res: IRoom[]) => (this.availableRooms = res), (res: HttpErrorResponse) => this.onError(res.message));
+    this.bookingService
+      .getEvents()
+      .pipe(
+        filter((mayBeOk: HttpResponse<String[]>) => mayBeOk.ok),
+        map((response: HttpResponse<String[]>) => response.body)
+      )
+      .subscribe((res: String[]) => (this.events = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(booking: IBooking) {
