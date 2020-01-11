@@ -39,6 +39,8 @@ public class BookingDTO implements Serializable {
     @NotNull
     private State bookingState;
 
+    private String event;
+
     private Integer cancellationNoticeNights; // optional, default set by business logic
 
     @NotNull
@@ -106,6 +108,14 @@ public class BookingDTO implements Serializable {
         this.bookingState = bookingState;
     }
 
+    public String getEvent() {
+        return event;
+    }
+
+    public void setEvent(String event) {
+        this.event = event;
+    }
+
     public Integer getDurationNights() {
         if (this.startDate == null || this.endDate == null) return null;
         Period period = Period.between(this.startDate.toLocalDate(), this.endDate.toLocalDate());
@@ -162,4 +172,5 @@ public class BookingDTO implements Serializable {
             ", bookingState='" + getBookingState() + "'" +
             "}";
     }
+
 }

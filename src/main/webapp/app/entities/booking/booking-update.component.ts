@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -9,7 +9,7 @@ import { filter, map } from 'rxjs/operators';
 import * as moment from 'moment';
 import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 import { JhiAlertService } from 'ng-jhipster';
-import { IBooking, Booking } from 'app/shared/model/booking.model';
+import { Booking, IBooking } from 'app/shared/model/booking.model';
 import { BookingService } from './booking.service';
 import { ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
@@ -28,6 +28,7 @@ export class BookingUpdateComponent implements OnInit {
   // used to populate dropdowns
   customers: ICustomer[];
   availableRooms: IRoom[];
+  events: String[];
 
   roomOccupancies: IRoomOccupancy[] = [];
   noRoom: IRoom = new Room(-1);
@@ -42,6 +43,7 @@ export class BookingUpdateComponent implements OnInit {
     durationNights: [null],
     cancellationNoticeNights: [7, [Validators.required, Validators.min(0)]],
     bookingState: [State.ACTIVE],
+    event: [null],
     customerId: [null, [Validators.required]],
     occupancyNumberAdults: [1, [Validators.required, Validators.min(1), Validators.max(3)]],
     occupancyNumberChildren: [0, [Validators.required, Validators.min(0), Validators.max(2)]],
@@ -76,6 +78,13 @@ export class BookingUpdateComponent implements OnInit {
         map((response: HttpResponse<IRoom[]>) => response.body)
       )
       .subscribe((res: IRoom[]) => (this.availableRooms = res), (res: HttpErrorResponse) => this.onError(res.message));
+    this.bookingService
+      .getEvents()
+      .pipe(
+        filter((mayBeOk: HttpResponse<String[]>) => mayBeOk.ok),
+        map((response: HttpResponse<String[]>) => response.body)
+      )
+      .subscribe((res: String[]) => (this.events = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(booking: IBooking) {
@@ -88,6 +97,7 @@ export class BookingUpdateComponent implements OnInit {
       cancellationNoticeNights: booking.cancellationNoticeNights,
       durationNights: booking.durationNights,
       bookingState: booking.bookingState,
+      event: booking.event,
       customer: booking.customer,
       customerId: booking.customer.id
     });
@@ -119,6 +129,7 @@ export class BookingUpdateComponent implements OnInit {
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       cancellationNoticeNights: this.editForm.get(['cancellationNoticeNights']).value,
       bookingState: this.editForm.get(['bookingState']).value,
+      event: this.editForm.get(['event']).value,
       customer: { id: this.editForm.get(['customerId']).value },
       rooms: this.roomOccupancies
     };

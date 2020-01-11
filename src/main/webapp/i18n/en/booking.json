@@ -28,6 +28,7 @@
       "cancellationNoticeNights": "Cancellation Notice",
       "cancellationDays": "Days",
       "bookingState": "State",
+      "event": "Event",
       "invoices": "Invoices",
       "customer": "Customer",
       "rooms": "Room Occupancy"

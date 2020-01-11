@@ -1,7 +1,9 @@
 package com.sisw19.hotelmgnt.repository;
 
 import com.sisw19.hotelmgnt.domain.Booking;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 
@@ -11,5 +13,10 @@ import org.springframework.stereotype.Repository;
 @SuppressWarnings("unused")
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long> {
+
+    @Query("SELECT distinct(b.event) FROM Booking b " +
+        "WHERE b.event is not null and b.bookingState='ACTIVE' and b.endDate >= CURRENT_TIME " +
+        "order by b.event asc")
+    List<String> findExistingEvents();
 
 }
