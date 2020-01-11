@@ -14,11 +14,17 @@
     <div class="alert alert-warning" *ngIf="customers?.length === 0">
         <span jhiTranslate="hotelManagementApp.customer.home.notFound">No customers found</span>
     </div>
+    <form name="searchForm" role="form" novalidate [formGroup]="searchForm">
+        <div class="form-group">
+            <input type="text" name="term" class="form-control"  formControlName="term" placeholder="{{'hotelManagementApp.customer.search.placeholder' | translate}}" (input)="onChangeSearchTerm()"/>
+        </div>
+    </form>
     <div class="table-responsive" *ngIf="customers?.length > 0">
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
             <th scope="col"  jhiSortBy="name"><span jhiTranslate="hotelManagementApp.customer.name">Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th scope="col"  jhiSortBy="companyName"><span jhiTranslate="hotelManagementApp.customer.companyName">Company Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="birthday"><span jhiTranslate="hotelManagementApp.customer.birthday">Birthday</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.customer.gender">Gender</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="email"><span jhiTranslate="hotelManagementApp.customer.email">Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
@@ -28,6 +34,7 @@
             <tbody>
             <tr *ngFor="let customer of customers ;trackBy: trackId">
                 <td>{{customer.name}}</td>
+                <td>{{customer.companyName}}</td>
                 <td>{{customer.birthday | date:'mediumDate'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.Gender.' + customer.gender}}">{{customer.gender}}</td>
                 <td>{{customer.email}}</td>

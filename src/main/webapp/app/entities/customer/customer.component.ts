@@ -11,6 +11,9 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { CustomerService } from './customer.service';
+import { FormBuilder, FormControl } from '@angular/forms';
+import { Moment } from 'moment';
+import { Gender } from 'app/shared/model/enumerations/gender.model';
 
 @Component({
   selector: 'jhi-customer',
@@ -31,13 +34,18 @@ export class CustomerComponent implements OnInit, OnDestroy {
   previousPage: any;
   reverse: any;
 
+  searchForm = this.fb.group({
+    term: ['']
+  });
+
   constructor(
     protected customerService: CustomerService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
     protected router: Router,
-    protected eventManager: JhiEventManager
+    protected eventManager: JhiEventManager,
+    private fb: FormBuilder
   ) {
     this.itemsPerPage = ITEMS_PER_PAGE;
     this.routeData = this.activatedRoute.data.subscribe(data => {
@@ -48,14 +56,31 @@ export class CustomerComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll() {
-    this.customerService
-      .query({
-        page: this.page - 1,
-        size: this.itemsPerPage,
-        sort: this.sort()
-      })
-      .subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
+  // loadAll() {
+  //   this.customerService
+  //     .query({
+  //       page: this.page - 1,
+  //       size: this.itemsPerPage,
+  //       sort: this.sort()
+  //     })
+  //     .subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
+  // }
+
+  loadAll(searchTerm?: string) {
+    const query = {
+      page: this.page - 1,
+      size: this.itemsPerPage,
+      sort: this.sort()
+    };
+
+    if (searchTerm != null) {
+      query['companyName.contains'] = searchTerm;
+      query['notes.contains'] = searchTerm;
+      query['name.contains'] = searchTerm;
+      query['email.contains'] = searchTerm;
+      query['billingAddress.contains'] = searchTerm;
+    }
+    this.customerService.query(query).subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -94,6 +119,15 @@ export class CustomerComponent implements OnInit, OnDestroy {
       this.currentAccount = account;
     });
     this.registerChangeInCustomers();
+  }
+
+  onChangeSearchTerm() {
+    const searchTerm = this.searchForm.get(['term']).value;
+    if (searchTerm.length > 0) {
+      this.loadAll(searchTerm);
+    } else {
+      this.loadAll();
+    }
   }
 
   ngOnDestroy() {

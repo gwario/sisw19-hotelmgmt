@@ -1,6 +1,9 @@
 {
   "hotelManagementApp": {
     "customer": {
+      "search": {
+        "placeholder": "Search term"
+      },
       "home": {
         "title": "Customers",
         "createLabel": "Create a new Customer",
