@@ -3,14 +3,14 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Defect;
 import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.repository.DefectRepository;
+import com.sisw19.hotelmgnt.repository.RoomRepository;
+import com.sisw19.hotelmgnt.service.DefectQueryService;
 import com.sisw19.hotelmgnt.service.DefectService;
 import com.sisw19.hotelmgnt.service.dto.DefectDTO;
 import com.sisw19.hotelmgnt.service.mapper.DefectMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
-import com.sisw19.hotelmgnt.service.dto.DefectCriteria;
-import com.sisw19.hotelmgnt.service.DefectQueryService;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -32,8 +32,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
-import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 /**
  * Integration tests for the {@link DefectResource} REST controller.
  */
@@ -52,6 +50,9 @@ public class DefectResourceIT {
 
     @Autowired
     private DefectRepository defectRepository;
+
+    @Autowired
+    private RoomRepository roomRepository;
 
     @Autowired
     private DefectMapper defectMapper;
@@ -123,6 +124,9 @@ public class DefectResourceIT {
     @BeforeEach
     public void initTest() {
         defect = createEntity(em);
+        Room room = RoomResourceIT.createEntity(em);
+        roomRepository.save(room);
+        defect.setRoom(room);
     }
 
     @Test
@@ -239,7 +243,7 @@ public class DefectResourceIT {
             .andExpect(jsonPath("$.[*].defectState").value(hasItem(DEFAULT_DEFECT_STATE.toString())))
             .andExpect(jsonPath("$.[*].discountPercent").value(hasItem(DEFAULT_DISCOUNT_PERCENT.doubleValue())));
     }
-    
+
     @Test
     @Transactional
     public void getDefect() throws Exception {
@@ -495,8 +499,8 @@ public class DefectResourceIT {
     @Transactional
     public void getAllDefectsByRoomIsEqualToSomething() throws Exception {
         // Initialize the database
-        defectRepository.saveAndFlush(defect);
         Room room = RoomResourceIT.createEntity(em);
+        room.setNumber("new54");
         em.persist(room);
         em.flush();
         defect.setRoom(room);
