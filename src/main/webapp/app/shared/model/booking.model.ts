@@ -13,6 +13,7 @@ export interface IBooking {
   durationNights?: number;
   cancellationNoticeNights?: number;
   bookingState?: State;
+  event?: string;
   invoices?: IInvoice[];
   customer?: ICustomer;
   rooms?: IRoomOccupancy[];
@@ -28,6 +29,7 @@ export class Booking implements IBooking {
     public durationNights?: number,
     public cancellationNoticeNights?: number,
     public bookingState?: State,
+    public event?: string,
     public invoices?: IInvoice[],
     public customer?: ICustomer,
     public rooms?: IRoomOccupancy[]

@@ -55,6 +55,9 @@ public class Booking implements Serializable {
     @Column(name = "booking_state", nullable = false)
     private State bookingState;
 
+    @Column(name = "event", nullable = true)
+    private String event;
+
     @OneToMany(mappedBy = "booking")
     private Set<Invoice> invoices = new HashSet<>();
 
@@ -148,6 +151,14 @@ public class Booking implements Serializable {
         return this;
     }
 
+    public String getEvent() {
+        return event;
+    }
+
+    public void setEvent(String event) {
+        this.event = event;
+    }
+
     public void setBookingState(State bookingState) {
         this.bookingState = bookingState;
     }
@@ -237,4 +248,5 @@ public class Booking implements Serializable {
             ", bookingState='" + getBookingState() + "'" +
             "}";
     }
+
 }

@@ -42,6 +42,10 @@
                             <a [routerLink]="['/customer', booking.customer.id, 'view']">{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!booking.customer.companyName">({{booking.customer.companyName}})</span></a>
                         </span>
                     </dd>
+                    <dt><span jhiTranslate="hotelManagementApp.booking.event">Event</span></dt>
+                    <dd>
+                        <span>{{booking.event}}</span>
+                    </dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
                     <dd>
                         <span *ngFor="let room of booking.rooms; let last = last">

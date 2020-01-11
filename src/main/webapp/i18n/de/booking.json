@@ -28,6 +28,7 @@
       "cancellationNoticeNights": "Stornofrist",
       "cancellationDays": "Tage",
       "bookingState": "Status",
+      "event": "Event",
       "invoices": "Rechnungen",
       "customer": "Kunde",
       "rooms": "Zimmerbelegung"
