@@ -1,21 +1,20 @@
-import {Injectable} from '@angular/core';
-import {HttpResponse} from '@angular/common/http';
-import {Resolve, ActivatedRouteSnapshot, RouterStateSnapshot, Routes} from '@angular/router';
-import {JhiResolvePagingParams} from 'ng-jhipster';
-import {UserRouteAccessService} from 'app/core/auth/user-route-access-service';
-import {Observable, of} from 'rxjs';
-import {filter, map} from 'rxjs/operators';
-import {InvoiceComponent} from './invoice.component';
-import {InvoiceDetailComponent} from './invoice-detail.component';
-import {InvoiceDeletePopupComponent} from './invoice-delete-dialog.component';
-import {BookingService} from 'app/entities/booking/booking.service';
-import {Booking, IBooking} from 'app/shared/model/booking.model';
-import {InvoicePrintComponent} from 'app/entities/invoice/invoice-print/invoice-print.component';
+import { Injectable } from '@angular/core';
+import { HttpResponse } from '@angular/common/http';
+import { Resolve, ActivatedRouteSnapshot, RouterStateSnapshot, Routes } from '@angular/router';
+import { JhiResolvePagingParams } from 'ng-jhipster';
+import { UserRouteAccessService } from 'app/core/auth/user-route-access-service';
+import { Observable, of } from 'rxjs';
+import { filter, map } from 'rxjs/operators';
+import { InvoiceComponent } from './invoice.component';
+import { InvoiceDetailComponent } from './invoice-detail.component';
+import { InvoiceDeletePopupComponent } from './invoice-delete-dialog.component';
+import { BookingService } from 'app/entities/booking/booking.service';
+import { Booking, IBooking } from 'app/shared/model/booking.model';
+import { InvoicePrintComponent } from 'app/entities/invoice/invoice-print/invoice-print.component';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class BookingResolve implements Resolve<IBooking> {
-  constructor(private service: BookingService) {
-  }
+  constructor(private service: BookingService) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<IBooking> {
     const id = route.params['id'];
@@ -59,7 +58,7 @@ export const invoiceRoute: Routes = [
     path: ':id/print',
     component: InvoicePrintComponent,
     resolve: {
-      invoice: BookingResolve
+      booking: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],

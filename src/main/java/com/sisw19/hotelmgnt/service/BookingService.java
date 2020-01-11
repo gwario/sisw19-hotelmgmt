@@ -112,7 +112,7 @@ public class BookingService {
 
         BigDecimal discountCustomerPercent = BigDecimal.valueOf(booking.getCustomer().getDiscountPercent());
         BigDecimal discountCustomerAbsolute = getAbsoluteDiscount(roomsPrice, discountCustomerPercent);
-        bill.add(new BillPosition(BillPosition.PositionKey.DiscountCustomer, discountCustomerAbsolute, discountCustomerPercent));
+        bill.add(new BillPosition(BillPosition.PositionKey.DiscountCustomer, discountCustomerAbsolute.negate(), discountCustomerPercent));
 
         BigDecimal roomsPriceWithCustomerDiscount = roomsPrice.subtract(discountCustomerAbsolute);
         bill.add(new BillPosition(BillPosition.PositionKey.SumIntermediate, roomsPriceWithCustomerDiscount));
@@ -120,7 +120,7 @@ public class BookingService {
 
         BigDecimal discountBookingPercent = BigDecimal.valueOf(booking.getDiscountPercent());
         BigDecimal discountBookingAbsolute = getAbsoluteDiscount(roomsPriceWithCustomerDiscount, discountBookingPercent);
-        bill.add(new BillPosition(BillPosition.PositionKey.DiscountBooking, discountBookingAbsolute, discountBookingPercent));
+        bill.add(new BillPosition(BillPosition.PositionKey.DiscountBooking, discountBookingAbsolute.negate(), discountBookingPercent));
 
         BigDecimal roomsPriceWithCustomerAndBookingDiscount = roomsPriceWithCustomerDiscount.subtract(discountBookingAbsolute);
         bill.add(new BillPosition(BillPosition.PositionKey.SumFinal, roomsPriceWithCustomerAndBookingDiscount));

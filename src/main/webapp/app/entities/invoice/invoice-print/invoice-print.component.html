@@ -1,47 +1,50 @@
 <div class="page">
     <div class="page-content">
         <div class="header">
-            <div class="customer">
-                <div>Herr Max Mustermann</div>
-                <div>Musterstraße 1/2/3</div>
-                <div>1110 Wien</div>
-                <div>Österreich</div>
+            <div
+                class="customer new-line">{{getGenderText() + ' ' + booking.customer.name + '\n'}}{{formatBillingAddress()}}
             </div>
-            <div class="hotel">
+            <div class="hotel new-line">
                 <img class="logo" src="../../../../content/images/Logo.png">
-                <div>Hotel zum Goldenen Löwen</div>
-                <div>Hotelstraße 12, 1010 Wien</div>
+                {{invoice.hotel.hotelAddress}}
             </div>
         </div>
         <div class="body">
-            <div class="text-right">10.10.2020</div>
-            <div class="bold">Rechnung #1</div>
-            <div>Sehr geehrter Herr Mustermann,</div>
-            <div>vielen Dank für Ihren Aufenthalt im Hotel Zum Goldenen Löwen. Wir hoffen, Sie haben den Aufenthalt
-                genossen und würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.
+            <div class="text-right">{{invoice.invoiceDate | date:'short'}}</div>
+            <div class="bold">{{('hotelManagementApp.invoice.detail.title' | translate) + ' #' + invoice.id}}</div>
+            <div
+                [innerHTML]="'hotelManagementApp.invoice.print.salutation' | translate:{gender:getGenderText(), customer:booking.customer.name}">
             </div>
+            <div [innerHTML]="'hotelManagementApp.invoice.print.text' | translate"></div>
 
             <div class="table-responsive">
                 <table class="table table-striped" aria-describedby="page-heading">
                     <thead>
                     <tr>
-                        <th scope="col"><span jhiTranslate="global.field.id">ID</span></th>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span>
-                        </th>
-                        <th scope="col"><span
-                            jhiTranslate="hotelManagementApp.invoice.invoiceState">Invoice State</span></th>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.booking">Booking</span></th>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></th>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.roomOccupancy.room">Room</span></th>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
+                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.price">Price</span>
                         <th scope="col"></th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let room of rooms">
-                        <td>{{room}}</td>
-                        <td>13.11.2019</td>
-                        <td>13.11.2019</td>
-                        <td>4</td>
-                        <td>110€</td>
+                    <tr *ngFor="let price of filteredPrices()">
+                        <ng-container *ngIf="shouldShowRoomInfo(price.roomNumber); else emptyData">
+                            <td>{{price.roomNumber}}</td>
+                            <td>{{booking.startDate | date:'shortDate'}}</td>
+                            <td>{{booking.endDate | date:'shortDate'}}</td>
+                            <td>{{booking.durationNights}}</td>
+                        </ng-container>
+                        <ng-template #emptyData>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </ng-template>
+                        <td class="text-right">{{price.price | currency:'EUR'}}</td>
+                        <td>{{price.discountPercent !== 0 ? price.discountPercent + '% ' + getNoteTranslation(price.note) : getNoteTranslation(price.note)}}</td>
                     </tr>
                     </tbody>
                 </table>
