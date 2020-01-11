@@ -7,6 +7,7 @@ import { HotelManagementTestModule } from '../../../test.module';
 import { RoomComponent } from 'app/entities/room/room.component';
 import { RoomService } from 'app/entities/room/room.service';
 import { Room } from 'app/shared/model/room.model';
+import { FormBuilder } from '@angular/forms';
 
 describe('Component Tests', () => {
   describe('Room Management Component', () => {
@@ -19,6 +20,7 @@ describe('Component Tests', () => {
         imports: [HotelManagementTestModule],
         declarations: [RoomComponent],
         providers: [
+          FormBuilder,
           {
             provide: ActivatedRoute,
             useValue: {
