@@ -5,14 +5,14 @@ import { ActivatedRoute, Data } from '@angular/router';
 
 import { HotelManagementTestModule } from '../../../test.module';
 import { InvoiceComponent } from 'app/entities/invoice/invoice.component';
-import { InvoiceService } from 'app/entities/invoice/invoice.service';
-import { Invoice } from 'app/shared/model/invoice.model';
+import { BookingService } from 'app/entities/booking/booking.service';
+import { Booking } from 'app/shared/model/booking.model';
 
 describe('Component Tests', () => {
   describe('Invoice Management Component', () => {
     let comp: InvoiceComponent;
     let fixture: ComponentFixture<InvoiceComponent>;
-    let service: InvoiceService;
+    let service: BookingService;
 
     beforeEach(() => {
       TestBed.configureTestingModule({
@@ -41,16 +41,16 @@ describe('Component Tests', () => {
 
       fixture = TestBed.createComponent(InvoiceComponent);
       comp = fixture.componentInstance;
-      service = fixture.debugElement.injector.get(InvoiceService);
+      service = fixture.debugElement.injector.get(BookingService);
     });
 
     it('Should call load all on init', () => {
       // GIVEN
       const headers = new HttpHeaders().append('link', 'link;link');
-      spyOn(service, 'query').and.returnValue(
+      spyOn(service, 'queryWithInvoice').and.returnValue(
         of(
           new HttpResponse({
-            body: [new Invoice(123)],
+            body: [new Booking(123)],
             headers
           })
         )
@@ -60,17 +60,17 @@ describe('Component Tests', () => {
       comp.ngOnInit();
 
       // THEN
-      expect(service.query).toHaveBeenCalled();
-      expect(comp.invoices[0]).toEqual(jasmine.objectContaining({ id: 123 }));
+      expect(service.queryWithInvoice).toHaveBeenCalled();
+      expect(comp.bookings[0]).toEqual(jasmine.objectContaining({ id: 123 }));
     });
 
     it('should load a page', () => {
       // GIVEN
       const headers = new HttpHeaders().append('link', 'link;link');
-      spyOn(service, 'query').and.returnValue(
+      spyOn(service, 'queryWithInvoice').and.returnValue(
         of(
           new HttpResponse({
-            body: [new Invoice(123)],
+            body: [new Booking(123)],
             headers
           })
         )
@@ -80,27 +80,27 @@ describe('Component Tests', () => {
       comp.loadPage(1);
 
       // THEN
-      expect(service.query).toHaveBeenCalled();
-      expect(comp.invoices[0]).toEqual(jasmine.objectContaining({ id: 123 }));
+      expect(service.queryWithInvoice).toHaveBeenCalled();
+      expect(comp.bookings[0]).toEqual(jasmine.objectContaining({ id: 123 }));
     });
 
     it('should not load a page is the page is the same as the previous page', () => {
-      spyOn(service, 'query').and.callThrough();
+      spyOn(service, 'queryWithInvoice').and.callThrough();
 
       // WHEN
       comp.loadPage(0);
 
       // THEN
-      expect(service.query).toHaveBeenCalledTimes(0);
+      expect(service.queryWithInvoice).toHaveBeenCalledTimes(0);
     });
 
     it('should re-initialize the page', () => {
       // GIVEN
       const headers = new HttpHeaders().append('link', 'link;link');
-      spyOn(service, 'query').and.returnValue(
+      spyOn(service, 'queryWithInvoice').and.returnValue(
         of(
           new HttpResponse({
-            body: [new Invoice(123)],
+            body: [new Booking(123)],
             headers
           })
         )
@@ -112,8 +112,8 @@ describe('Component Tests', () => {
 
       // THEN
       expect(comp.page).toEqual(0);
-      expect(service.query).toHaveBeenCalledTimes(2);
-      expect(comp.invoices[0]).toEqual(jasmine.objectContaining({ id: 123 }));
+      expect(service.queryWithInvoice).toHaveBeenCalledTimes(2);
+      expect(comp.bookings[0]).toEqual(jasmine.objectContaining({ id: 123 }));
     });
     it('should calculate the sort attribute for an id', () => {
       // WHEN

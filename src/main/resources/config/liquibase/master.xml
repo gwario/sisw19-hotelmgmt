@@ -14,27 +14,41 @@
     <property name="uuidType" value="uuid" dbms="h2, postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185219_added_entity_Customer.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185219_added_entity_Customer.xml"
+             relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185220_added_entity_Room.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185221_added_entity_Booking.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185222_added_entity_Invoice.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185223_added_entity_Hotel.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191107185224_added_entity_Defect.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185225_added_entity_Employee.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185226_added_entity_Vacation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185225_added_entity_Employee.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185226_added_entity_Vacation.xml"
+             relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191118185226_added_entity_Workload.xml"
              relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20200104213048_added_entity_RoomOccupancy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20200104213048_added_entity_RoomOccupancy.xml"
+             relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
-    <include file="config/liquibase/changelog/20191107185219_added_entity_constraints_Customer.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185220_added_entity_constraints_Room.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185221_added_entity_constraints_Booking.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185222_added_entity_constraints_Invoice.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185224_added_entity_constraints_Defect.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185225_added_entity_constraints_Employee.xml" relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20191107185226_added_entity_constraints_Vacation.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185219_added_entity_constraints_Customer.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185220_added_entity_constraints_Room.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185221_added_entity_constraints_Booking.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185222_added_entity_constraints_Invoice.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185224_added_entity_constraints_Defect.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185225_added_entity_constraints_Employee.xml"
+             relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185226_added_entity_constraints_Vacation.xml"
+             relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20191118185226_added_entity_constraints_Workload.xml"
              relativeToChangelogFile="false"/>
-    <include file="config/liquibase/changelog/20200104213048_added_entity_constraints_RoomOccupancy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20200104213048_added_entity_constraints_RoomOccupancy.xml"
+             relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20200110174035_changelog_modified_invoices.xml"
+             relativeToChangelogFile="false"/>
 </databaseChangeLog>

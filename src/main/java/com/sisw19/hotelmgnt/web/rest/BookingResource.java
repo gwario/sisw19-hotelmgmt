@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -90,7 +91,21 @@ public class BookingResource {
     @GetMapping("/bookings")
     public ResponseEntity<List<BookingDTO>> getAllBookings(Pageable pageable) {
         log.debug("REST request to get a page of Bookings");
-        Page<BookingDTO> page = bookingService.findAll(pageable);
+        Page<BookingDTO> page = bookingService.findAll(pageable, false);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+     * {@code GET  /bookings} : get all the bookings containing invoices.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of bookings with invoices in body.
+     */
+    @GetMapping("/bookings/invoices")
+    public ResponseEntity<List<BookingDTO>> getAllBookingsWithInvoices(Pageable pageable) {
+        log.debug("REST request to get a page of Bookings");
+        Page<BookingDTO> page = bookingService.findAll(pageable, true);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
@@ -135,6 +150,19 @@ public class BookingResource {
     }
 
     /**
+     * {@code GET  /bookings/invoice/:id} : get the "id" invoice from booking.
+     *
+     * @param id the id of the bookingDTO to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the bookingDTO, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/bookings/invoice/{id}")
+    public ResponseEntity<BookingDTO> getBookingWithInvoiceId(@PathVariable Long id) {
+        log.debug("REST request to get Booking with Invoice: {}", id);
+        Optional<BookingDTO> bookingDTO = bookingService.findOneWithInvoiceId(id);
+        return ResponseUtil.wrapOrNotFound(bookingDTO);
+    }
+
+    /**
      * {@code DELETE  /bookings/:id} : cancel the "id" booking.
      *
      * @param id the id of the bookingDTO to cancel.
@@ -145,5 +173,12 @@ public class BookingResource {
         log.debug("REST request to cancel Booking : {}", id);
         bookingService.cancel(id);
         return ResponseEntity.noContent().headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString())).build();
+    }
+
+    @PostMapping("bookings/{id}/createInvoice")
+    public ResponseEntity<Long> createInvoice(@PathVariable Long id) {
+        log.debug("REST request to create Invoice for Booking: {}", id);
+        Long invoiceId = bookingService.createInvoice(id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(invoiceId);
     }
 }

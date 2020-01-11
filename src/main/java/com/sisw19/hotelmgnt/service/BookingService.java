@@ -6,15 +6,19 @@ import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
 import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
+import com.sisw19.hotelmgnt.repository.InvoiceRepository;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
+import com.sisw19.hotelmgnt.repository.*;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -34,21 +38,27 @@ public class BookingService {
     private final Logger log = LoggerFactory.getLogger(BookingService.class);
 
     private final BookingRepository bookingRepository;
+    private final InvoiceRepository invoiceRepository;
     private final CustomerRepository customerRepository;
     private final RoomOccupancyRepository roomOccupancyRepository;
     private final RoomRepository roomRepository;
+    private final HotelRepository hotelRepository;
 
     private final BookingMapper bookingMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
                           RoomOccupancyRepository roomOccupancyRepository,
+                          InvoiceRepository invoiceRepository,
                           RoomRepository roomRepository,
+                          HotelRepository hotelRepository,
                           BookingMapper bookingMapper) {
         this.bookingRepository = bookingRepository;
+        this.invoiceRepository = invoiceRepository;
         this.customerRepository = customerRepository;
         this.roomOccupancyRepository = roomOccupancyRepository;
         this.roomRepository = roomRepository;
+        this.hotelRepository = hotelRepository;
         this.bookingMapper = bookingMapper;
     }
 
@@ -63,38 +73,59 @@ public class BookingService {
      * @return
      */
     private BigDecimal getPrice(Booking booking) {
+        List<BillPosition> bill = getDetailedPrice(booking);
+        return bill.get(bill.size() - 1).value;
+    }
 
-        //System.out.println("========================");
+    /**
+     * Returns the current price of the booking.
+     * The price is calculated as follows:
+     *
+     * Discounts can come from the customer, from defects on rooms and via the reservation (discount code).
+     * First the price for each room is multiplied by the booking duration, then the sum of the discounts from defects is calculated and subtracted.
+     * The results over all rooms are added and the customer discount is subtracted. Then the booking discount is subtracted.
+     * @param booking
+     * @return list of bill positions. The last item contains the overall costs/the price.
+     */
+    private List<BillPosition> getDetailedPrice(Booking booking) {
+
+        List<BillPosition> bill = new ArrayList<>();
+
         long bookingDurationDays = Duration.between(booking.getEndDate(), booking.getStartDate()).abs().toDays();
-        //System.out.println(String.format("===Duration: %d days================", bookingDurationDays));
 
         BigDecimal roomsPrice = booking.getRooms().stream()
             .map(roomOccupancy -> {
                 BigDecimal price = getPriceForOccupancy(roomOccupancy);
-                //System.out.println(String.format("===price per day: %f================", price));
-
                 price = price.multiply(BigDecimal.valueOf(bookingDurationDays));
-                //System.out.println(String.format("===price for days: %f================", price));
+                bill.add(new BillPosition(roomOccupancy, BillPosition.PositionKey.RoomCost, price));
 
-                BigDecimal discountPercent = getDiscountPercentForDefects(roomOccupancy.getRoom());
-                //System.out.println(String.format("===discountPercent for days: %f================", discountPercent));
+                BigDecimal discountDefectsPercent = getDiscountPercentForDefects(roomOccupancy.getRoom());
+                BigDecimal discountDefectsAbsolute = getAbsoluteDiscount(price, discountDefectsPercent);
+                bill.add(new BillPosition(roomOccupancy, BillPosition.PositionKey.DiscountDefects, discountDefectsAbsolute.negate(), discountDefectsPercent));
 
-                BigDecimal priceForRoom = subtractDiscount(price, discountPercent);
-                //System.out.println(String.format("===priceForRoom for days: %f================", priceForRoom));
-
-                return priceForRoom;
+                price = price.subtract(discountDefectsAbsolute);
+                return price;
             })
             .reduce(BigDecimal.ZERO, BigDecimal::add);
-        BigDecimal roomsPriceWithCustomerDiscount = subtractDiscount(roomsPrice, BigDecimal.valueOf(booking.getCustomer().getDiscountPercent()));
-        //System.out.println(String.format("===Customer discount: %f================", booking.getCustomer().getDiscountPercent()));
-        //System.out.println(String.format("===roomsPriceWithCustomerDiscount for days: %f================", roomsPriceWithCustomerDiscount));
 
-        BigDecimal roomsPriceWithCustomerAndBookingDiscount = subtractDiscount(roomsPriceWithCustomerDiscount, BigDecimal.valueOf(booking.getDiscountPercent()));
-        //System.out.println(String.format("===Booking discount: %f================", booking.getDiscountPercent()));
-        //System.out.println(String.format("===roomsPriceWithCustomerAndBookingDiscount for days: %f================", roomsPriceWithCustomerAndBookingDiscount));
+        bill.add(new BillPosition(BillPosition.PositionKey.SumIntermediate, roomsPrice));
 
-        //System.out.println("========================");
-        return roomsPriceWithCustomerAndBookingDiscount;
+        BigDecimal discountCustomerPercent = BigDecimal.valueOf(booking.getCustomer().getDiscountPercent());
+        BigDecimal discountCustomerAbsolute = getAbsoluteDiscount(roomsPrice, discountCustomerPercent);
+        bill.add(new BillPosition(BillPosition.PositionKey.DiscountCustomer, discountCustomerAbsolute, discountCustomerPercent));
+
+        BigDecimal roomsPriceWithCustomerDiscount = roomsPrice.subtract(discountCustomerAbsolute);
+        bill.add(new BillPosition(BillPosition.PositionKey.SumIntermediate, roomsPriceWithCustomerDiscount));
+
+
+        BigDecimal discountBookingPercent = BigDecimal.valueOf(booking.getDiscountPercent());
+        BigDecimal discountBookingAbsolute = getAbsoluteDiscount(roomsPriceWithCustomerDiscount, discountBookingPercent);
+        bill.add(new BillPosition(BillPosition.PositionKey.DiscountBooking, discountBookingAbsolute, discountBookingPercent));
+
+        BigDecimal roomsPriceWithCustomerAndBookingDiscount = roomsPriceWithCustomerDiscount.subtract(discountBookingAbsolute);
+        bill.add(new BillPosition(BillPosition.PositionKey.SumFinal, roomsPriceWithCustomerAndBookingDiscount));
+
+        return bill;
     }
 
     /**
@@ -114,19 +145,19 @@ public class BookingService {
     }
 
     /**
-     * Returns the price with discount subtracted.
+     * Returns the absolute value of a discount.
      * @param price
      * @param discountPercent
      * @return
      */
-    private BigDecimal subtractDiscount(BigDecimal price, BigDecimal discountPercent) {
-        BigDecimal discountAbsolute = price.multiply(discountPercent).divide(BigDecimal.valueOf(100));
-        return price.subtract(discountAbsolute);
+    private BigDecimal getAbsoluteDiscount(BigDecimal price, BigDecimal discountPercent) {
+        return price.multiply(discountPercent).divide(BigDecimal.valueOf(100));
     }
 
 
     /**
      * Returns the sum of all discounts of the defects (with {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#NEW} and {@link com.sisw19.hotelmgnt.domain.enumeration.DefectState#IN_PROGRESS) of the room.
+     *
      * @param room
      * @return the descount in percent
      */
@@ -139,6 +170,7 @@ public class BookingService {
 
     /**
      * Returns the actual price of the room depending on the occupancy.
+     *
      * @param roomOccupancy
      * @return
      */
@@ -234,7 +266,7 @@ public class BookingService {
         Set<RoomOccupancy> roomsToPersist;
 
         // delete any existing roomOccupancies that have been removed
-        roomsToPersist= booking.getRooms().stream()
+        roomsToPersist = booking.getRooms().stream()
             .filter(r -> bookingDTO.getRooms().stream().noneMatch(dto -> r.getId().equals(dto.getId())))
             .collect(Collectors.toSet());
 
@@ -276,13 +308,7 @@ public class BookingService {
         }
 
         // check rooms to be free during period
-        List<Room> occupiedRooms;
-        if (booking.getId() != null) {
-            //exclude this booking for update operations
-            occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithStateExcludeBooking(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE, booking.getId());
-        } else {
-            occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
-        }
+        List<Room> occupiedRooms = roomOccupancyRepository.findAllOccupiedRoomsInRangeWithState(0, booking.getStartDate(), booking.getEndDate(), State.ACTIVE);
         List<Long> occupiedRoomIds = occupiedRooms.stream().map(Room::getId).collect(Collectors.toList());
         List<Long> alreadyOccupiedRoomIds = booking.getRooms().stream().map(RoomOccupancy::getRoom).map(Room::getId).filter(occupiedRoomIds::contains).collect(Collectors.toList());
         if (!alreadyOccupiedRoomIds.isEmpty()) {
@@ -320,8 +346,14 @@ public class BookingService {
      * @return the list of entities.
      */
     @Transactional(readOnly = true)
-    public Page<BookingDTO> findAll(Pageable pageable) {
+    public Page<BookingDTO> findAll(Pageable pageable, boolean onlyWithInvoices) {
         log.debug("Request to get all Bookings");
+        if (onlyWithInvoices) {
+            log.debug("Request to get all Bookings with invoices");
+            Page<Booking> b = bookingRepository.findAllByInvoicesNotEmpty(pageable);
+            return bookingRepository.findAllByInvoicesNotEmpty(pageable)
+                .map(bookingMapper::toDto);
+        }
         return bookingRepository.findAll(pageable)
             .map(bookingMapper::toDto);
     }
@@ -336,7 +368,6 @@ public class BookingService {
         log.debug("Request to get all booking events");
         return bookingRepository.findExistingEvents();
     }
-
 
     /**
      * Get one booking by id.
@@ -368,5 +399,179 @@ public class BookingService {
 
         booking.setBookingState(State.CANCELLED);
         bookingRepository.save(booking);
+    }
+
+    /**
+     * Create Invoice for Booking
+     *
+     * @param id the id of the booking
+     */
+    @Transactional
+    public Long createInvoice(Long id) {
+        Invoice invoice = Invoice.createInvoice();
+
+        // It would have been better to have a "Hotel" field for bookings...
+        Hotel hotel = this.hotelRepository.findAll().get(0);
+        invoice.setHotel(hotel);
+
+        Booking booking = bookingRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Booking " + id));
+
+        List<BillPosition> bill = getDetailedPrice(booking);
+        List<InvoicePrice> prices = bill.stream().map(billPosition -> {
+            InvoicePrice price = new InvoicePrice();
+            price.setDiscountPercent(billPosition.getDiscountPercent() == null ? new BigDecimal(0) : billPosition.getDiscountPercent());
+            price.setPrice(billPosition.value);
+            if (billPosition.getRoom() != null) {
+                price.setRoomNumber(billPosition.getRoom().getRoom().getNumber());
+            }
+            else {
+                price.setRoomNumber("");
+            }
+            switch (billPosition.getPositionKey()) {
+                case RoomCost:
+                    String note = "";
+                    RoomOccupancy room = billPosition.getRoom();
+                    if (room.getNumberAdults() == 1) {
+                        note += "EZ";
+                    }
+                    if (room.getNumberAdults() == 2) {
+                        note += "DZ";
+                    }
+                    if (room.getNumberChildren() == 1) {
+                        note += "+Kind";
+                    }
+                    price.setNote(note);
+                    break;
+                default:
+                    price.setNote(billPosition.getPositionKey().getKey());
+            }
+
+            return price;
+        }).collect(Collectors.toList());
+
+        invoice.setPrices(prices);
+        invoice.setBooking(booking);
+        List<Invoice> invoices = booking.getInvoices();
+
+        // Set previous invoice to 'CANCELLED' state
+        if (!invoices.isEmpty()) {
+            invoices.get(invoices.size() - 1).setInvoiceState(State.CANCELLED);
+        }
+        invoices.add(invoice);
+
+        invoiceRepository.save(invoice);
+        bookingRepository.save(booking);
+        invoices = bookingRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Booking " + id)).getInvoices();
+
+        return invoices.get(invoices.size() - 1).getId();
+    }
+
+    /**
+     * Get one booking by invoice id.
+     *
+     * @param id the id of the invoice entity.
+     * @return the entity.
+     */
+    @Transactional(readOnly = true)
+    public Optional<BookingDTO> findOneWithInvoiceId(Long id) {
+
+        log.debug("Request to get Booking : {}", id);
+        return bookingRepository.findByInvoices_Id(id)//findWithEagerRelationships(id)
+            .map(bookingMapper::toDto);
+    }
+
+    /**
+     * Holds a single position of the bill/invoice
+     */
+    static class BillPosition {
+        /**
+         * the position key identifies the type of the position (might be used in the frontend for translation)
+         */
+        enum PositionKey {
+            /** room_cost: room price (per night) * duration of stay (one item for every room) */
+            RoomCost("room_cost"),
+            /** discount_defects: value of sum of defects (one item for every room) (negative or zero) */
+            DiscountDefects("discount_defects"),
+            /** discount_customer: value of the customer discount (negative or zero) */
+            DiscountCustomer("discount_customer"),
+            /** discount_booking: value of the booking discount (negative or zero) */
+            DiscountBooking("discount_booking"),
+            /** sum_int: intermediary sum (one item after all rooms and one after the customer discount) */
+            SumIntermediate("sum_int"),
+            /** * sum_fin: the final costs. (only one item at the very end of the bill) */
+            SumFinal("sum_fin");
+
+            private String key;
+
+            PositionKey(String key) {
+                this.key = key;
+            }
+
+            public String getKey() {
+                return key;
+            }
+        }
+        /** room and occupancy reference might be null if booking discount/sum or customer discount/sum */
+        private RoomOccupancy room;
+        /** the value which is supposed to be added or subtracted, depending on its sign */
+        private BigDecimal value;
+
+        /** the discount percentage, might null in case of price or sum */
+        private BigDecimal discountPercent;
+
+        /** the position key identifies the type of the position (might be used in the frontend for translation) */
+        private PositionKey positionKey;
+
+        public RoomOccupancy getRoom() {
+            return room;
+        }
+
+        public BigDecimal getValue() {
+            return value;
+        }
+
+        public PositionKey getPositionKey() {
+            return positionKey;
+        }
+
+        public BigDecimal getDiscountPercent() {
+            return discountPercent;
+        }
+
+        private BillPosition() {
+
+        }
+
+        public BillPosition(RoomOccupancy room, PositionKey positionKey, BigDecimal value) {
+            assert positionKey.equals(PositionKey.RoomCost);
+            this.room = room;
+            this.positionKey = positionKey;
+            this.value = value;
+            this.discountPercent = null;
+        }
+
+        public BillPosition(RoomOccupancy room, PositionKey positionKey, BigDecimal value, BigDecimal discountPercent) {
+            assert positionKey.equals(PositionKey.DiscountDefects);
+            this.room = room;
+            this.positionKey = positionKey;
+            this.value = value;
+            this.discountPercent = discountPercent;
+        }
+
+        public BillPosition(PositionKey positionKey, BigDecimal value) {
+            assert positionKey.equals(PositionKey.SumIntermediate) || positionKey.equals(PositionKey.SumFinal);
+            this.room = null;
+            this.positionKey = positionKey;
+            this.value = value;
+            this.discountPercent = null;
+        }
+
+        public BillPosition(PositionKey positionKey, BigDecimal value, BigDecimal discountPercent) {
+            assert positionKey.equals(PositionKey.DiscountBooking) || positionKey.equals(PositionKey.DiscountCustomer);
+            this.room = null;
+            this.positionKey = positionKey;
+            this.value = value;
+            this.discountPercent = discountPercent;
+        }
     }
 }

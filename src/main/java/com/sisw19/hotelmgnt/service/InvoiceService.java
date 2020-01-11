@@ -1,6 +1,7 @@
 package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Invoice;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.InvoiceRepository;
 import com.sisw19.hotelmgnt.service.dto.InvoiceDTO;
 import com.sisw19.hotelmgnt.service.mapper.InvoiceMapper;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -54,6 +56,7 @@ public class InvoiceService {
     @Transactional(readOnly = true)
     public Page<InvoiceDTO> findAll(Pageable pageable) {
         log.debug("Request to get all Invoices");
+        Page<Invoice> invoices = invoiceRepository.findAll(pageable);
         return invoiceRepository.findAll(pageable)
             .map(invoiceMapper::toDto);
     }
@@ -73,12 +76,18 @@ public class InvoiceService {
     }
 
     /**
-     * Delete the invoice by id.
+     * Cancel the invoice by id.
      *
      * @param id the id of the entity.
      */
-    public void delete(Long id) {
-        log.debug("Request to delete Invoice : {}", id);
-        invoiceRepository.deleteById(id);
+    @Transactional
+    public void cancel(Long id) {
+        log.debug("Request to cancel Invoice : {}", id);
+        Optional<Invoice> oInvoice = invoiceRepository.findById(id);
+        if (oInvoice.isPresent()) {
+            Invoice invoice = oInvoice.get();
+            invoice.setInvoiceState(State.CANCELLED);
+            invoiceRepository.save(invoice);
+        }
     }
 }
