@@ -3,13 +3,14 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Defect;
 import com.sisw19.hotelmgnt.domain.Room;
-import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.repository.DefectRepository;
-import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.DefectService;
 import com.sisw19.hotelmgnt.service.dto.DefectDTO;
 import com.sisw19.hotelmgnt.service.mapper.DefectMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
+import com.sisw19.hotelmgnt.service.dto.DefectCriteria;
+import com.sisw19.hotelmgnt.service.DefectQueryService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
@@ -31,6 +32,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 /**
  * Integration tests for the {@link DefectResource} REST controller.
  */
@@ -45,19 +48,19 @@ public class DefectResourceIT {
 
     private static final Double DEFAULT_DISCOUNT_PERCENT = 0D;
     private static final Double UPDATED_DISCOUNT_PERCENT = 1D;
+    private static final Double SMALLER_DISCOUNT_PERCENT = 0D - 1D;
 
     @Autowired
     private DefectRepository defectRepository;
-
-    @Autowired
-    private RoomRepository roomRepository;
-
 
     @Autowired
     private DefectMapper defectMapper;
 
     @Autowired
     private DefectService defectService;
+
+    @Autowired
+    private DefectQueryService defectQueryService;
 
     @Autowired
     private MappingJackson2HttpMessageConverter jacksonMessageConverter;
@@ -81,7 +84,7 @@ public class DefectResourceIT {
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        final DefectResource defectResource = new DefectResource(defectService);
+        final DefectResource defectResource = new DefectResource(defectService, defectQueryService);
         this.restDefectMockMvc = MockMvcBuilders.standaloneSetup(defectResource)
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)
@@ -120,9 +123,6 @@ public class DefectResourceIT {
     @BeforeEach
     public void initTest() {
         defect = createEntity(em);
-        Room room = RoomResourceIT.createEntity(em);
-        roomRepository.save(room);
-        defect.setRoom(room);
     }
 
     @Test
@@ -239,7 +239,7 @@ public class DefectResourceIT {
             .andExpect(jsonPath("$.[*].defectState").value(hasItem(DEFAULT_DEFECT_STATE.toString())))
             .andExpect(jsonPath("$.[*].discountPercent").value(hasItem(DEFAULT_DISCOUNT_PERCENT.doubleValue())));
     }
-
+    
     @Test
     @Transactional
     public void getDefect() throws Exception {
@@ -255,6 +255,297 @@ public class DefectResourceIT {
             .andExpect(jsonPath("$.defectState").value(DEFAULT_DEFECT_STATE.toString()))
             .andExpect(jsonPath("$.discountPercent").value(DEFAULT_DISCOUNT_PERCENT.doubleValue()));
     }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDescriptionIsEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description equals to DEFAULT_DESCRIPTION
+        defaultDefectShouldBeFound("description.equals=" + DEFAULT_DESCRIPTION);
+
+        // Get all the defectList where description equals to UPDATED_DESCRIPTION
+        defaultDefectShouldNotBeFound("description.equals=" + UPDATED_DESCRIPTION);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDescriptionIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description not equals to DEFAULT_DESCRIPTION
+        defaultDefectShouldNotBeFound("description.notEquals=" + DEFAULT_DESCRIPTION);
+
+        // Get all the defectList where description not equals to UPDATED_DESCRIPTION
+        defaultDefectShouldBeFound("description.notEquals=" + UPDATED_DESCRIPTION);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDescriptionIsInShouldWork() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description in DEFAULT_DESCRIPTION or UPDATED_DESCRIPTION
+        defaultDefectShouldBeFound("description.in=" + DEFAULT_DESCRIPTION + "," + UPDATED_DESCRIPTION);
+
+        // Get all the defectList where description equals to UPDATED_DESCRIPTION
+        defaultDefectShouldNotBeFound("description.in=" + UPDATED_DESCRIPTION);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDescriptionIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description is not null
+        defaultDefectShouldBeFound("description.specified=true");
+
+        // Get all the defectList where description is null
+        defaultDefectShouldNotBeFound("description.specified=false");
+    }
+                @Test
+    @Transactional
+    public void getAllDefectsByDescriptionContainsSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description contains DEFAULT_DESCRIPTION
+        defaultDefectShouldBeFound("description.contains=" + DEFAULT_DESCRIPTION);
+
+        // Get all the defectList where description contains UPDATED_DESCRIPTION
+        defaultDefectShouldNotBeFound("description.contains=" + UPDATED_DESCRIPTION);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDescriptionNotContainsSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where description does not contain DEFAULT_DESCRIPTION
+        defaultDefectShouldNotBeFound("description.doesNotContain=" + DEFAULT_DESCRIPTION);
+
+        // Get all the defectList where description does not contain UPDATED_DESCRIPTION
+        defaultDefectShouldBeFound("description.doesNotContain=" + UPDATED_DESCRIPTION);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDefectStateIsEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where defectState equals to DEFAULT_DEFECT_STATE
+        defaultDefectShouldBeFound("defectState.equals=" + DEFAULT_DEFECT_STATE);
+
+        // Get all the defectList where defectState equals to UPDATED_DEFECT_STATE
+        defaultDefectShouldNotBeFound("defectState.equals=" + UPDATED_DEFECT_STATE);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDefectStateIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where defectState not equals to DEFAULT_DEFECT_STATE
+        defaultDefectShouldNotBeFound("defectState.notEquals=" + DEFAULT_DEFECT_STATE);
+
+        // Get all the defectList where defectState not equals to UPDATED_DEFECT_STATE
+        defaultDefectShouldBeFound("defectState.notEquals=" + UPDATED_DEFECT_STATE);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDefectStateIsInShouldWork() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where defectState in DEFAULT_DEFECT_STATE or UPDATED_DEFECT_STATE
+        defaultDefectShouldBeFound("defectState.in=" + DEFAULT_DEFECT_STATE + "," + UPDATED_DEFECT_STATE);
+
+        // Get all the defectList where defectState equals to UPDATED_DEFECT_STATE
+        defaultDefectShouldNotBeFound("defectState.in=" + UPDATED_DEFECT_STATE);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDefectStateIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where defectState is not null
+        defaultDefectShouldBeFound("defectState.specified=true");
+
+        // Get all the defectList where defectState is null
+        defaultDefectShouldNotBeFound("defectState.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent equals to DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.equals=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent equals to UPDATED_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.equals=" + UPDATED_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent not equals to DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.notEquals=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent not equals to UPDATED_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.notEquals=" + UPDATED_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsInShouldWork() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent in DEFAULT_DISCOUNT_PERCENT or UPDATED_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.in=" + DEFAULT_DISCOUNT_PERCENT + "," + UPDATED_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent equals to UPDATED_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.in=" + UPDATED_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent is not null
+        defaultDefectShouldBeFound("discountPercent.specified=true");
+
+        // Get all the defectList where discountPercent is null
+        defaultDefectShouldNotBeFound("discountPercent.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent is greater than or equal to DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.greaterThanOrEqual=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent is greater than or equal to (DEFAULT_DISCOUNT_PERCENT + 1)
+        defaultDefectShouldNotBeFound("discountPercent.greaterThanOrEqual=" + (DEFAULT_DISCOUNT_PERCENT + 1));
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent is less than or equal to DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.lessThanOrEqual=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent is less than or equal to SMALLER_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.lessThanOrEqual=" + SMALLER_DISCOUNT_PERCENT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsLessThanSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent is less than DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.lessThan=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent is less than (DEFAULT_DISCOUNT_PERCENT + 1)
+        defaultDefectShouldBeFound("discountPercent.lessThan=" + (DEFAULT_DISCOUNT_PERCENT + 1));
+    }
+
+    @Test
+    @Transactional
+    public void getAllDefectsByDiscountPercentIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+
+        // Get all the defectList where discountPercent is greater than DEFAULT_DISCOUNT_PERCENT
+        defaultDefectShouldNotBeFound("discountPercent.greaterThan=" + DEFAULT_DISCOUNT_PERCENT);
+
+        // Get all the defectList where discountPercent is greater than SMALLER_DISCOUNT_PERCENT
+        defaultDefectShouldBeFound("discountPercent.greaterThan=" + SMALLER_DISCOUNT_PERCENT);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllDefectsByRoomIsEqualToSomething() throws Exception {
+        // Initialize the database
+        defectRepository.saveAndFlush(defect);
+        Room room = RoomResourceIT.createEntity(em);
+        em.persist(room);
+        em.flush();
+        defect.setRoom(room);
+        defectRepository.saveAndFlush(defect);
+        Long roomId = room.getId();
+
+        // Get all the defectList where room equals to roomId
+        defaultDefectShouldBeFound("roomId.equals=" + roomId);
+
+        // Get all the defectList where room equals to roomId + 1
+        defaultDefectShouldNotBeFound("roomId.equals=" + (roomId + 1));
+    }
+
+    /**
+     * Executes the search, and checks that the default entity is returned.
+     */
+    private void defaultDefectShouldBeFound(String filter) throws Exception {
+        restDefectMockMvc.perform(get("/api/defects?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$.[*].id").value(hasItem(defect.getId().intValue())))
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
+            .andExpect(jsonPath("$.[*].defectState").value(hasItem(DEFAULT_DEFECT_STATE.toString())))
+            .andExpect(jsonPath("$.[*].discountPercent").value(hasItem(DEFAULT_DISCOUNT_PERCENT.doubleValue())));
+
+        // Check, that the count call also returns 1
+        restDefectMockMvc.perform(get("/api/defects/count?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(content().string("1"));
+    }
+
+    /**
+     * Executes the search, and checks that the default entity is not returned.
+     */
+    private void defaultDefectShouldNotBeFound(String filter) throws Exception {
+        restDefectMockMvc.perform(get("/api/defects?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$").isArray())
+            .andExpect(jsonPath("$").isEmpty());
+
+        // Check, that the count call also returns 0
+        restDefectMockMvc.perform(get("/api/defects/count?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(content().string("0"));
+    }
+
 
     @Test
     @Transactional

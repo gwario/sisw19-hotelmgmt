@@ -3,6 +3,8 @@ package com.sisw19.hotelmgnt.web.rest;
 import com.sisw19.hotelmgnt.service.DefectService;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import com.sisw19.hotelmgnt.service.dto.DefectDTO;
+import com.sisw19.hotelmgnt.service.dto.DefectCriteria;
+import com.sisw19.hotelmgnt.service.DefectQueryService;
 
 import io.github.jhipster.web.util.HeaderUtil;
 import io.github.jhipster.web.util.PaginationUtil;
@@ -41,8 +43,11 @@ public class DefectResource {
 
     private final DefectService defectService;
 
-    public DefectResource(DefectService defectService) {
+    private final DefectQueryService defectQueryService;
+
+    public DefectResource(DefectService defectService, DefectQueryService defectQueryService) {
         this.defectService = defectService;
+        this.defectQueryService = defectQueryService;
     }
 
     /**
@@ -91,14 +96,27 @@ public class DefectResource {
 
      * @param pageable the pagination information.
 
+     * @param criteria the criteria which the requested entities should match.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of defects in body.
      */
     @GetMapping("/defects")
-    public ResponseEntity<List<DefectDTO>> getAllDefects(Pageable pageable) {
-        log.debug("REST request to get a page of Defects");
-        Page<DefectDTO> page = defectService.findAll(pageable);
+    public ResponseEntity<List<DefectDTO>> getAllDefects(DefectCriteria criteria, Pageable pageable) {
+        log.debug("REST request to get Defects by criteria: {}", criteria);
+        Page<DefectDTO> page = defectQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
+    /**
+    * {@code GET  /defects/count} : count all the defects.
+    *
+    * @param criteria the criteria which the requested entities should match.
+    * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the count in body.
+    */
+    @GetMapping("/defects/count")
+    public ResponseEntity<Long> countDefects(DefectCriteria criteria) {
+        log.debug("REST request to count Defects by criteria: {}", criteria);
+        return ResponseEntity.ok().body(defectQueryService.countByCriteria(criteria));
     }
 
     /**

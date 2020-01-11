@@ -11,6 +11,7 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { DefectService } from './defect.service';
+import { FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'jhi-defect',
@@ -31,13 +32,18 @@ export class DefectComponent implements OnInit, OnDestroy {
   previousPage: any;
   reverse: any;
 
+  searchForm = this.fb.group({
+    term: ['']
+  });
+
   constructor(
     protected defectService: DefectService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
     protected router: Router,
-    protected eventManager: JhiEventManager
+    protected eventManager: JhiEventManager,
+    private fb: FormBuilder
   ) {
     this.itemsPerPage = ITEMS_PER_PAGE;
     this.routeData = this.activatedRoute.data.subscribe(data => {
@@ -48,14 +54,27 @@ export class DefectComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll() {
-    this.defectService
-      .query({
-        page: this.page - 1,
-        size: this.itemsPerPage,
-        sort: this.sort()
-      })
-      .subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
+  // loadAll() {
+  //   this.defectService
+  //     .query({
+  //       page: this.page - 1,
+  //       size: this.itemsPerPage,
+  //       sort: this.sort()
+  //     })
+  //     .subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
+  // }
+
+  loadAll(searchTerm?: string) {
+    const query = {
+      page: this.page - 1,
+      size: this.itemsPerPage,
+      sort: this.sort()
+    };
+
+    if (searchTerm != null) {
+      query['description.contains'] = searchTerm;
+    }
+    this.defectService.query(query).subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -94,6 +113,15 @@ export class DefectComponent implements OnInit, OnDestroy {
       this.currentAccount = account;
     });
     this.registerChangeInDefects();
+  }
+
+  onChangeSearchTerm() {
+    const searchTerm = this.searchForm.get(['term']).value;
+    if (searchTerm.length > 0) {
+      this.loadAll(searchTerm);
+    } else {
+      this.loadAll();
+    }
   }
 
   ngOnDestroy() {
