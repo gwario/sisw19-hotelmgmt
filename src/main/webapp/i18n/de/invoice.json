@@ -9,10 +9,12 @@
       },
       "created": "Invoice erstellt mit ID {{ param }}",
       "updated": "Invoice aktualisiert mit ID {{ param }}",
-      "deleted": "Invoice gelöscht mit ID {{ param }}",
+      "deleted": "Rechnung storniert mit ID {{ param }}",
       "cancel": {
+        "title": "Rechnung stornieren",
         "action": "Stornieren",
-        "question": "Soll Rechnung {{ id }} wirklich storniert werden?"
+        "question": "Soll Rechnung {{ id }} wirklich storniert werden?",
+        "confirm": "Bestätigen"
       },
       "detail": {
         "title": "Rechnung"

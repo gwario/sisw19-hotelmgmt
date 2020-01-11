@@ -4,20 +4,21 @@
             <h2 class="d-inline mr-5"><span
                 jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
             <span class="mr-5">{{invoice.invoiceState}}</span>
-            <button type="submit"
-                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/delete'} }]"
+            <button type="submit" *ngIf="invoice.invoiceState !== 'CANCELLED'"
+                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/print'} }]"
                     replaceUrl="true"
                     queryParamsHandling="merge"
                     class="btn btn-warning btn-sm">
-                <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Drucken</span>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.print">Delete</span>
             </button>
-            <button type="submit"
-                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/delete'} }]"
+            <button type="submit" *ngIf="invoice.invoiceState !== 'CANCELLED'"
+                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/cancel'} }]"
                     replaceUrl="true"
                     queryParamsHandling="merge"
                     class="btn btn-danger btn-sm">
-                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                <span class="d-none d-md-inline" jhiTranslate="hotelManagementApp.invoice.cancel.action">Cancel</span>
             </button>
+
             <hr>
             <jhi-alert-error></jhi-alert-error>
             <div class="form-row space-between">
@@ -71,12 +72,6 @@
                     (click)="previousState()"
                     class="btn btn-info">
                 <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back"> Back</span>
-            </button>
-
-            <button type="button"
-                    [routerLink]="['/invoice', invoice.id, 'edit']"
-                    class="btn btn-primary">
-                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit"> Edit</span>
             </button>
         </div>
     </div>

@@ -82,10 +82,10 @@ export const invoiceRoute: Routes = [
 
 export const invoicePopupRoute: Routes = [
   {
-    path: ':id/delete',
+    path: ':id/cancel',
     component: InvoiceDeletePopupComponent,
     resolve: {
-      invoice: BookingResolve
+      booking: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],

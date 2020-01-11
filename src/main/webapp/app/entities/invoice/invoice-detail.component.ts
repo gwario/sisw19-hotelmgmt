@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { IBooking } from 'app/shared/model/booking.model';
-import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
+import { IInvoice } from 'app/shared/model/invoice.model';
+import { JhiEventManager } from 'ng-jhipster';
+import { BookingService } from 'app/entities/booking/booking.service';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'jhi-invoice-detail',
@@ -11,26 +14,35 @@ import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
 })
 export class InvoiceDetailComponent implements OnInit {
   booking: IBooking;
-  invoiceId: string;
+  invoiceId: number;
   invoice: IInvoice;
 
-  constructor(protected activatedRoute: ActivatedRoute) {}
+  constructor(
+    protected activatedRoute: ActivatedRoute,
+    protected eventManager: JhiEventManager,
+    protected bookingService: BookingService,
+    protected location: Location,
+    protected router: Router,
+    protected route: ActivatedRoute
+  ) {}
 
   ngOnInit() {
     this.activatedRoute.data.subscribe(({ booking }) => {
       this.booking = booking;
       this.activatedRoute.paramMap.subscribe(params => {
-        this.invoiceId = params.get('id');
-        this.invoice = this.booking.invoices.filter(invoice => invoice.id.toString() === this.invoiceId).pop();
+        this.invoiceId = parseInt(params.get('id'), 10);
+        this.invoice = this.booking.invoices.filter(invoice => invoice.id === this.invoiceId).pop();
+      });
+    });
+
+    this.eventManager.subscribe('invoiceListModification', () => {
+      this.bookingService.findWithInvoiceId(this.invoiceId).subscribe(booking => {
+        this.invoice = booking.body.invoices.filter(invoice => invoice.id === this.invoiceId).pop();
       });
     });
   }
 
   previousState() {
-    window.history.back();
-  }
-
-  getLastInvoice(invoices: Invoice[]): Invoice {
-    return invoices[invoices.length - 1];
+    this.router.navigate(['invoice'], { relativeTo: this.route.root });
   }
 }

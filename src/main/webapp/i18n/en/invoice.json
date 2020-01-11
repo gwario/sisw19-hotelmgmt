@@ -9,10 +9,12 @@
       },
       "created": "A new Invoice is created with identifier {{ param }}",
       "updated": "A Invoice is updated with identifier {{ param }}",
-      "deleted": "A Invoice is deleted with identifier {{ param }}",
+      "deleted": "A Invoice is canceled with identifier {{ param }}",
       "cancel": {
+        "title": "Cancel invoice",
         "action": "Cancel",
-        "question": "Are you sure you want to cancel Invoice {{ id }}?"
+        "question": "Are you sure you want to cancel Invoice {{ id }}?",
+        "confirm": "Confirm"
       },
       "detail": {
         "title": "Invoice"

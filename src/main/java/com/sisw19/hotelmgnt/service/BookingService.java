@@ -474,13 +474,20 @@ public class BookingService {
         }).collect(Collectors.toList());
 
         invoice.setPrices(prices);
+        invoice.setBooking(booking);
+        List<Invoice> invoices = booking.getInvoices();
+
+        // Set previous invoice to 'CANCELLED' state
+        if (!invoices.isEmpty()) {
+            invoices.get(invoices.size() - 1).setInvoiceState(State.CANCELLED);
+        }
+        invoices.add(invoice);
 
         invoiceRepository.save(invoice);
-        booking.getInvoices().add(invoice);
         bookingRepository.save(booking);
-        List<Invoice> invoices = bookingRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Booking " + id)).getInvoices();
+        invoices = bookingRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Booking " + id)).getInvoices();
 
-        return invoices.get(invoices.size() -1).getId();
+        return invoices.get(invoices.size() - 1).getId();
     }
 
     /**

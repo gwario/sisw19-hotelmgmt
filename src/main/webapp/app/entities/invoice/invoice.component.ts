@@ -3,14 +3,12 @@ import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { filter, map } from 'rxjs/operators';
 import { JhiEventManager, JhiParseLinks } from 'ng-jhipster';
 
 import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
 import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
-import { InvoiceService } from './invoice.service';
 import { BookingService } from 'app/entities/booking/booking.service';
 import { IBooking } from 'app/shared/model/booking.model';
 
