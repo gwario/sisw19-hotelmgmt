@@ -7,7 +7,6 @@ import { Observable, of } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { InvoiceComponent } from './invoice.component';
 import { InvoiceDetailComponent } from './invoice-detail.component';
-import { InvoiceUpdateComponent } from './invoice-update.component';
 import { InvoiceDeletePopupComponent } from './invoice-delete-dialog.component';
 import { BookingService } from 'app/entities/booking/booking.service';
 import { Booking, IBooking } from 'app/shared/model/booking.model';
@@ -47,30 +46,6 @@ export const invoiceRoute: Routes = [
     component: InvoiceDetailComponent,
     resolve: {
       booking: BookingResolve
-    },
-    data: {
-      authorities: ['ROLE_USER'],
-      pageTitle: 'hotelManagementApp.invoice.home.title'
-    },
-    canActivate: [UserRouteAccessService]
-  },
-  {
-    path: 'new',
-    component: InvoiceUpdateComponent,
-    resolve: {
-      invoice: BookingResolve
-    },
-    data: {
-      authorities: ['ROLE_USER'],
-      pageTitle: 'hotelManagementApp.invoice.home.title'
-    },
-    canActivate: [UserRouteAccessService]
-  },
-  {
-    path: ':id/edit',
-    component: InvoiceUpdateComponent,
-    resolve: {
-      invoice: BookingResolve
     },
     data: {
       authorities: ['ROLE_USER'],

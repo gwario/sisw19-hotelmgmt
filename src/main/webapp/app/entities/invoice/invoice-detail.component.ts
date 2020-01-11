@@ -5,7 +5,6 @@ import { IBooking } from 'app/shared/model/booking.model';
 import { IInvoice } from 'app/shared/model/invoice.model';
 import { JhiEventManager } from 'ng-jhipster';
 import { BookingService } from 'app/entities/booking/booking.service';
-import { Location } from '@angular/common';
 
 @Component({
   selector: 'jhi-invoice-detail',
@@ -21,7 +20,6 @@ export class InvoiceDetailComponent implements OnInit {
     protected activatedRoute: ActivatedRoute,
     protected eventManager: JhiEventManager,
     protected bookingService: BookingService,
-    protected location: Location,
     protected router: Router,
     protected route: ActivatedRoute
   ) {}
