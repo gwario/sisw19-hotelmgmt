@@ -37,7 +37,7 @@ export class EmployeeUpdateComponent implements OnInit {
     birthday: [null, [Validators.required]],
     gender: [null, [Validators.required]],
     tel: [null, [Validators.required]],
-    email: [null, [Validators.required, Validators.pattern('^[^@s]+@[^@s]+.[^@s]+$')]],
+    // email: [null, [Validators.required, Validators.pattern('^[^@s]+@[^@s]+.[^@s]+$')]],
     address: [null, [Validators.required]],
     userId: [],
     bossId: []
@@ -85,7 +85,7 @@ export class EmployeeUpdateComponent implements OnInit {
       birthday: employee.birthday,
       gender: employee.gender,
       tel: employee.tel,
-      email: employee.email,
+      // email: employee.email,
       address: employee.address,
       userId: employee.userId,
       bossId: employee.bossId
@@ -120,7 +120,7 @@ export class EmployeeUpdateComponent implements OnInit {
       birthday: this.editForm.get(['birthday']).value,
       gender: this.editForm.get(['gender']).value,
       tel: this.editForm.get(['tel']).value,
-      email: this.editForm.get(['email']).value,
+      // email: this.editForm.get(['email']).value,
       address: this.editForm.get(['address']).value,
       userId: this.editForm.get(['userId']).value,
       bossId: this.editForm.get(['bossId']).value

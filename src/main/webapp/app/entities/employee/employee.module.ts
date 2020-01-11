@@ -5,8 +5,9 @@ import { HotelManagementSharedModule } from 'app/shared/shared.module';
 import { EmployeeComponent } from './employee.component';
 import { EmployeeDetailComponent } from './employee-detail.component';
 import { EmployeeUpdateComponent } from './employee-update.component';
-import { EmployeeDeletePopupComponent, EmployeeDeleteDialogComponent } from './employee-delete-dialog.component';
-import { employeeRoute, employeePopupRoute } from './employee.route';
+import { EmployeeDeleteDialogComponent, EmployeeDeletePopupComponent } from './employee-delete-dialog.component';
+import { employeePopupRoute, employeeRoute } from './employee.route';
+import { EmployeeCreateComponent } from 'app/entities/employee/employee-create.component';
 
 const ENTITY_STATES = [...employeeRoute, ...employeePopupRoute];
 
@@ -16,6 +17,7 @@ const ENTITY_STATES = [...employeeRoute, ...employeePopupRoute];
     EmployeeComponent,
     EmployeeDetailComponent,
     EmployeeUpdateComponent,
+    EmployeeCreateComponent,
     EmployeeDeleteDialogComponent,
     EmployeeDeletePopupComponent
   ],

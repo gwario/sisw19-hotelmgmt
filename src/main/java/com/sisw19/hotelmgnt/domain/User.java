@@ -15,6 +15,7 @@ import java.io.Serializable;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -196,20 +197,30 @@ public class User extends AbstractAuditingEntity implements Serializable {
         this.authorities = authorities;
     }
 
+
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof User)) {
-            return false;
-        }
-        return id != null && id.equals(((User) o).id);
+        if (this == o) return true;
+        if (!(o instanceof User)) return false;
+        User user = (User) o;
+        return getActivated() == user.getActivated() &&
+            Objects.equals(getId(), user.getId()) &&
+            Objects.equals(getLogin(), user.getLogin()) &&
+            Objects.equals(getPassword(), user.getPassword()) &&
+            Objects.equals(getFirstName(), user.getFirstName()) &&
+            Objects.equals(getLastName(), user.getLastName()) &&
+            Objects.equals(getEmail(), user.getEmail()) &&
+            Objects.equals(getLangKey(), user.getLangKey()) &&
+            Objects.equals(getImageUrl(), user.getImageUrl()) &&
+            Objects.equals(getActivationKey(), user.getActivationKey()) &&
+            Objects.equals(getResetKey(), user.getResetKey()) &&
+            Objects.equals(getResetDate(), user.getResetDate()) &&
+            Objects.equals(getAuthorities(), user.getAuthorities());
     }
 
     @Override
     public int hashCode() {
-        return 31;
+        return Objects.hash(getId(), getLogin(), getPassword(), getFirstName(), getLastName(), getEmail(), getActivated(), getLangKey(), getImageUrl(), getActivationKey(), getResetKey(), getResetDate(), getAuthorities());
     }
 
     @Override

@@ -70,7 +70,7 @@ public class VacationService {
         if (vacation.getEndDate().isBefore(vacation.getStartDate())) {
             throw new ValidationException("The end date of your vacation must be after the begin of your vacation.", "vacation", "bad_date");
         }
-
+        log.debug("validated");
         vacation.setStatus(VacationStatus.REQUESTED);
         Employee employee = employeeRepository.findOneByUserId(user.getId()).orElse(null);
         if (employee == null) {
@@ -222,8 +222,10 @@ public class VacationService {
         if(authentication == null){
             return null;
         }
+        log.debug(authentication.getName());
         User user = userRepository.findOneByLogin(authentication.getName()).orElse(null);
-
+        log.debug(user.toString());
+        log.debug("Cannot find the authenticated user");
         if (user == null) {
             throw new ValidationException("Cannot find the user for current request", "vacation", "no_user");
         }

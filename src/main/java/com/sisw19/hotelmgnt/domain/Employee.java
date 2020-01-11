@@ -33,7 +33,7 @@ public class Employee implements Serializable {
     private EmployeeType employeeType;
 
     @NotNull
-    @Column(name = "short_id", nullable = false)
+    @Column(name = "short_id", nullable = false, unique = true)
     private String shortId;
 
     @NotNull
@@ -69,9 +69,7 @@ public class Employee implements Serializable {
     @Column(name = "tel", nullable = false)
     private String tel;
 
-    @NotNull
-    @Pattern(regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
-    @Column(name = "email", nullable = false)
+    @Column(name = "email", nullable = true)
     private String email;
 
     @NotNull
