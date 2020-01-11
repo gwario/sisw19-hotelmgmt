@@ -1,8 +1,9 @@
 package com.sisw19.hotelmgnt.web.rest;
 
-import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.service.RoomQueryService;
 import com.sisw19.hotelmgnt.service.RoomService;
 import com.sisw19.hotelmgnt.service.dto.RoomBookedDto;
+import com.sisw19.hotelmgnt.service.dto.RoomCriteria;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import io.github.jhipster.web.util.HeaderUtil;
@@ -42,8 +43,11 @@ public class RoomResource {
 
     private final RoomService roomService;
 
-    public RoomResource(RoomService roomService) {
+    private final RoomQueryService roomQueryService;
+
+    public RoomResource(RoomService roomService, RoomQueryService roomQueryService) {
         this.roomService = roomService;
+        this.roomQueryService = roomQueryService;
     }
 
     /**
@@ -58,10 +62,6 @@ public class RoomResource {
         log.debug("REST request to save Room : {}", roomDTO);
         if (roomDTO.getId() != null) {
             throw new BadRequestAlertException("A new room cannot already have an ID", ENTITY_NAME, "idexists");
-        }
-        Room roomOfSameNumber = roomService.getRoomByNumber(roomDTO.getNumber());
-        if (roomOfSameNumber != null) {
-            throw new BadRequestAlertException("A room with this number already exists!", ENTITY_NAME, "unique_field_exists");
         }
         RoomDTO result = roomService.save(roomDTO);
         return ResponseEntity.created(new URI("/api/rooms/" + result.getId()))
@@ -96,12 +96,13 @@ public class RoomResource {
 
      * @param pageable the pagination information.
 
+     * @param criteria the criteria which the requested entities should match.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of rooms in body.
      */
     @GetMapping("/rooms")
-    public ResponseEntity<List<RoomDTO>> getAllRooms(Pageable pageable) {
-        log.debug("REST request to get a page of Rooms");
-        Page<RoomDTO> page = roomService.findAll(pageable);
+    public ResponseEntity<List<RoomDTO>> getAllRooms(RoomCriteria criteria, Pageable pageable) {
+        log.debug("REST request to get Rooms by criteria: {}", criteria);
+        Page<RoomDTO> page = roomQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
@@ -119,6 +120,18 @@ public class RoomResource {
         log.debug("REST request to get a page of Bookings");
         List<RoomBookedDto> roomDTOS = roomService.getRoomOccupationBetweenFromToAndMinCapacity(from, to, minCapacity);
         return ResponseEntity.ok().body(roomDTOS);
+    }
+
+    /**
+    * {@code GET  /rooms/count} : count all the rooms.
+    *
+    * @param criteria the criteria which the requested entities should match.
+    * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the count in body.
+    */
+    @GetMapping("/rooms/count")
+    public ResponseEntity<Long> countRooms(RoomCriteria criteria) {
+        log.debug("REST request to count Rooms by criteria: {}", criteria);
+        return ResponseEntity.ok().body(roomQueryService.countByCriteria(criteria));
     }
 
     /**

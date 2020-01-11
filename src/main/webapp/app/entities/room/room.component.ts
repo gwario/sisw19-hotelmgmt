@@ -11,6 +11,8 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { RoomService } from './room.service';
+import { ICustomer } from 'app/shared/model/customer.model';
+import { FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'jhi-room',
@@ -31,13 +33,18 @@ export class RoomComponent implements OnInit, OnDestroy {
   previousPage: any;
   reverse: any;
 
+  searchForm = this.fb.group({
+    term: ['']
+  });
+
   constructor(
     protected roomService: RoomService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
     protected router: Router,
-    protected eventManager: JhiEventManager
+    protected eventManager: JhiEventManager,
+    private fb: FormBuilder
   ) {
     this.itemsPerPage = ITEMS_PER_PAGE;
     this.routeData = this.activatedRoute.data.subscribe(data => {
@@ -48,14 +55,28 @@ export class RoomComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll() {
-    this.roomService
-      .query({
-        page: this.page - 1,
-        size: this.itemsPerPage,
-        sort: this.sort()
-      })
-      .subscribe((res: HttpResponse<IRoom[]>) => this.paginateRooms(res.body, res.headers));
+  // loadAll() {
+  //   this.roomService
+  //     .query({
+  //       page: this.page - 1,
+  //       size: this.itemsPerPage,
+  //       sort: this.sort()
+  //     })
+  //     .subscribe((res: HttpResponse<IRoom[]>) => this.paginateRooms(res.body, res.headers));
+  // }
+
+  loadAll(searchTerm?: string) {
+    const query = {
+      page: this.page - 1,
+      size: this.itemsPerPage,
+      sort: this.sort()
+    };
+
+    if (searchTerm != null) {
+      query['number.equals'] = searchTerm;
+      query['maxCapacity.equals'] = searchTerm;
+    }
+    this.roomService.query(query).subscribe((res: HttpResponse<ICustomer[]>) => this.paginateRooms(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -94,6 +115,15 @@ export class RoomComponent implements OnInit, OnDestroy {
       this.currentAccount = account;
     });
     this.registerChangeInRooms();
+  }
+
+  onChangeSearchTerm() {
+    const searchTerm = this.searchForm.get(['term']).value;
+    if (searchTerm.length > 0) {
+      this.loadAll(searchTerm);
+    } else {
+      this.loadAll();
+    }
   }
 
   ngOnDestroy() {

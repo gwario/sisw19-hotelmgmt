@@ -16,7 +16,7 @@
     </div>
     <form name="searchForm" role="form" novalidate [formGroup]="searchForm">
         <div class="form-group">
-            <input type="text" name="term" class="form-control"  formControlName="term" placeholder="{{'hotelManagementApp.customer.search.placeholder' | translate}}" (input)="onChangeSearchTerm()"/>
+            <input type="text" name="term" class="form-control"  formControlName="term" placeholder="{{'global.search.placeholder' | translate}}" (input)="onChangeSearchTerm()"/>
         </div>
     </form>
     <div class="table-responsive" *ngIf="customers?.length > 0">

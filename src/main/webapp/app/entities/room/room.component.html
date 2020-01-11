@@ -14,6 +14,11 @@
     <div class="alert alert-warning" *ngIf="rooms?.length === 0">
         <span jhiTranslate="hotelManagementApp.room.home.notFound">No rooms found</span>
     </div>
+    <form name="searchForm" role="form" novalidate [formGroup]="searchForm">
+        <div class="form-group">
+            <input type="text" name="term" class="form-control"  formControlName="term" placeholder="{{'global.search.placeholder' | translate}}" (input)="onChangeSearchTerm()"/>
+        </div>
+    </form>
     <div class="table-responsive" *ngIf="rooms?.length > 0">
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>

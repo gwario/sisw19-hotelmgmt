@@ -2,11 +2,14 @@ package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Room;
+import com.sisw19.hotelmgnt.domain.Defect;
 import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.RoomService;
 import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.RoomMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
+import com.sisw19.hotelmgnt.service.dto.RoomCriteria;
+import com.sisw19.hotelmgnt.service.RoomQueryService;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,24 +45,31 @@ public class RoomResourceIT {
 
     private static final Integer DEFAULT_MAX_CAPACITY = 1;
     private static final Integer UPDATED_MAX_CAPACITY = 2;
+    private static final Integer SMALLER_MAX_CAPACITY = 1 - 1;
 
     private static final BigDecimal DEFAULT_PRICE_ONE_ADULT = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_ONE_ADULT = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_ONE_ADULT = new BigDecimal(0 - 1);
 
     private static final BigDecimal DEFAULT_PRICE_TWO_ADULTS = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_TWO_ADULTS = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_TWO_ADULTS = new BigDecimal(0 - 1);
 
     private static final BigDecimal DEFAULT_PRICE_THREE_ADULTS = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_THREE_ADULTS = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_THREE_ADULTS = new BigDecimal(0 - 1);
 
     private static final BigDecimal DEFAULT_PRICE_ONE_ADULT_ONE_CHILD = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_ONE_ADULT_ONE_CHILD = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_ONE_ADULT_ONE_CHILD = new BigDecimal(0 - 1);
 
     private static final BigDecimal DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_TWO_ADULTS_ONE_CHILD = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_TWO_ADULTS_ONE_CHILD = new BigDecimal(0 - 1);
 
     private static final BigDecimal DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN = new BigDecimal(0);
     private static final BigDecimal UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN = new BigDecimal(1);
+    private static final BigDecimal SMALLER_PRICE_ONE_ADULT_TWO_CHILDREN = new BigDecimal(0 - 1);
 
     @Autowired
     private RoomRepository roomRepository;
@@ -69,6 +79,9 @@ public class RoomResourceIT {
 
     @Autowired
     private RoomService roomService;
+
+    @Autowired
+    private RoomQueryService roomQueryService;
 
     @Autowired
     private MappingJackson2HttpMessageConverter jacksonMessageConverter;
@@ -92,7 +105,7 @@ public class RoomResourceIT {
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        final RoomResource roomResource = new RoomResource(roomService);
+        final RoomResource roomResource = new RoomResource(roomService, roomQueryService);
         this.restRoomMockMvc = MockMvcBuilders.standaloneSetup(roomResource)
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)
@@ -288,6 +301,880 @@ public class RoomResourceIT {
             .andExpect(jsonPath("$.priceTwoAdultsOneChild").value(DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD.intValue()))
             .andExpect(jsonPath("$.priceOneAdultTwoChildren").value(DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN.intValue()));
     }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByNumberIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number equals to DEFAULT_NUMBER
+        defaultRoomShouldBeFound("number.equals=" + DEFAULT_NUMBER);
+
+        // Get all the roomList where number equals to UPDATED_NUMBER
+        defaultRoomShouldNotBeFound("number.equals=" + UPDATED_NUMBER);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByNumberIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number not equals to DEFAULT_NUMBER
+        defaultRoomShouldNotBeFound("number.notEquals=" + DEFAULT_NUMBER);
+
+        // Get all the roomList where number not equals to UPDATED_NUMBER
+        defaultRoomShouldBeFound("number.notEquals=" + UPDATED_NUMBER);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByNumberIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number in DEFAULT_NUMBER or UPDATED_NUMBER
+        defaultRoomShouldBeFound("number.in=" + DEFAULT_NUMBER + "," + UPDATED_NUMBER);
+
+        // Get all the roomList where number equals to UPDATED_NUMBER
+        defaultRoomShouldNotBeFound("number.in=" + UPDATED_NUMBER);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByNumberIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number is not null
+        defaultRoomShouldBeFound("number.specified=true");
+
+        // Get all the roomList where number is null
+        defaultRoomShouldNotBeFound("number.specified=false");
+    }
+                @Test
+    @Transactional
+    public void getAllRoomsByNumberContainsSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number contains DEFAULT_NUMBER
+        defaultRoomShouldBeFound("number.contains=" + DEFAULT_NUMBER);
+
+        // Get all the roomList where number contains UPDATED_NUMBER
+        defaultRoomShouldNotBeFound("number.contains=" + UPDATED_NUMBER);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByNumberNotContainsSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where number does not contain DEFAULT_NUMBER
+        defaultRoomShouldNotBeFound("number.doesNotContain=" + DEFAULT_NUMBER);
+
+        // Get all the roomList where number does not contain UPDATED_NUMBER
+        defaultRoomShouldBeFound("number.doesNotContain=" + UPDATED_NUMBER);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity equals to DEFAULT_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.equals=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity equals to UPDATED_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.equals=" + UPDATED_MAX_CAPACITY);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity not equals to DEFAULT_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.notEquals=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity not equals to UPDATED_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.notEquals=" + UPDATED_MAX_CAPACITY);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity in DEFAULT_MAX_CAPACITY or UPDATED_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.in=" + DEFAULT_MAX_CAPACITY + "," + UPDATED_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity equals to UPDATED_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.in=" + UPDATED_MAX_CAPACITY);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity is not null
+        defaultRoomShouldBeFound("maxCapacity.specified=true");
+
+        // Get all the roomList where maxCapacity is null
+        defaultRoomShouldNotBeFound("maxCapacity.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity is greater than or equal to DEFAULT_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.greaterThanOrEqual=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity is greater than or equal to (DEFAULT_MAX_CAPACITY + 1)
+        defaultRoomShouldNotBeFound("maxCapacity.greaterThanOrEqual=" + (DEFAULT_MAX_CAPACITY + 1));
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity is less than or equal to DEFAULT_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.lessThanOrEqual=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity is less than or equal to SMALLER_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.lessThanOrEqual=" + SMALLER_MAX_CAPACITY);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity is less than DEFAULT_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.lessThan=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity is less than (DEFAULT_MAX_CAPACITY + 1)
+        defaultRoomShouldBeFound("maxCapacity.lessThan=" + (DEFAULT_MAX_CAPACITY + 1));
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByMaxCapacityIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where maxCapacity is greater than DEFAULT_MAX_CAPACITY
+        defaultRoomShouldNotBeFound("maxCapacity.greaterThan=" + DEFAULT_MAX_CAPACITY);
+
+        // Get all the roomList where maxCapacity is greater than SMALLER_MAX_CAPACITY
+        defaultRoomShouldBeFound("maxCapacity.greaterThan=" + SMALLER_MAX_CAPACITY);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult equals to DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.equals=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult equals to UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.equals=" + UPDATED_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult not equals to DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.notEquals=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult not equals to UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.notEquals=" + UPDATED_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult in DEFAULT_PRICE_ONE_ADULT or UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.in=" + DEFAULT_PRICE_ONE_ADULT + "," + UPDATED_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult equals to UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.in=" + UPDATED_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult is not null
+        defaultRoomShouldBeFound("priceOneAdult.specified=true");
+
+        // Get all the roomList where priceOneAdult is null
+        defaultRoomShouldNotBeFound("priceOneAdult.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult is greater than or equal to DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.greaterThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult is greater than or equal to UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.greaterThanOrEqual=" + UPDATED_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult is less than or equal to DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.lessThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult is less than or equal to SMALLER_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.lessThanOrEqual=" + SMALLER_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult is less than DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.lessThan=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult is less than UPDATED_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.lessThan=" + UPDATED_PRICE_ONE_ADULT);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdult is greater than DEFAULT_PRICE_ONE_ADULT
+        defaultRoomShouldNotBeFound("priceOneAdult.greaterThan=" + DEFAULT_PRICE_ONE_ADULT);
+
+        // Get all the roomList where priceOneAdult is greater than SMALLER_PRICE_ONE_ADULT
+        defaultRoomShouldBeFound("priceOneAdult.greaterThan=" + SMALLER_PRICE_ONE_ADULT);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults equals to DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.equals=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults equals to UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.equals=" + UPDATED_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults not equals to DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.notEquals=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults not equals to UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.notEquals=" + UPDATED_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults in DEFAULT_PRICE_TWO_ADULTS or UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.in=" + DEFAULT_PRICE_TWO_ADULTS + "," + UPDATED_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults equals to UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.in=" + UPDATED_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults is not null
+        defaultRoomShouldBeFound("priceTwoAdults.specified=true");
+
+        // Get all the roomList where priceTwoAdults is null
+        defaultRoomShouldNotBeFound("priceTwoAdults.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults is greater than or equal to DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.greaterThanOrEqual=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults is greater than or equal to UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.greaterThanOrEqual=" + UPDATED_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults is less than or equal to DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.lessThanOrEqual=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults is less than or equal to SMALLER_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.lessThanOrEqual=" + SMALLER_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults is less than DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.lessThan=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults is less than UPDATED_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.lessThan=" + UPDATED_PRICE_TWO_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdults is greater than DEFAULT_PRICE_TWO_ADULTS
+        defaultRoomShouldNotBeFound("priceTwoAdults.greaterThan=" + DEFAULT_PRICE_TWO_ADULTS);
+
+        // Get all the roomList where priceTwoAdults is greater than SMALLER_PRICE_TWO_ADULTS
+        defaultRoomShouldBeFound("priceTwoAdults.greaterThan=" + SMALLER_PRICE_TWO_ADULTS);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults equals to DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.equals=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults equals to UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.equals=" + UPDATED_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults not equals to DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.notEquals=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults not equals to UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.notEquals=" + UPDATED_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults in DEFAULT_PRICE_THREE_ADULTS or UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.in=" + DEFAULT_PRICE_THREE_ADULTS + "," + UPDATED_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults equals to UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.in=" + UPDATED_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults is not null
+        defaultRoomShouldBeFound("priceThreeAdults.specified=true");
+
+        // Get all the roomList where priceThreeAdults is null
+        defaultRoomShouldNotBeFound("priceThreeAdults.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults is greater than or equal to DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.greaterThanOrEqual=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults is greater than or equal to UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.greaterThanOrEqual=" + UPDATED_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults is less than or equal to DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.lessThanOrEqual=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults is less than or equal to SMALLER_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.lessThanOrEqual=" + SMALLER_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults is less than DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.lessThan=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults is less than UPDATED_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.lessThan=" + UPDATED_PRICE_THREE_ADULTS);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceThreeAdultsIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceThreeAdults is greater than DEFAULT_PRICE_THREE_ADULTS
+        defaultRoomShouldNotBeFound("priceThreeAdults.greaterThan=" + DEFAULT_PRICE_THREE_ADULTS);
+
+        // Get all the roomList where priceThreeAdults is greater than SMALLER_PRICE_THREE_ADULTS
+        defaultRoomShouldBeFound("priceThreeAdults.greaterThan=" + SMALLER_PRICE_THREE_ADULTS);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild equals to DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.equals=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild equals to UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.equals=" + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild not equals to DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.notEquals=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild not equals to UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.notEquals=" + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild in DEFAULT_PRICE_ONE_ADULT_ONE_CHILD or UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.in=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD + "," + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild equals to UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.in=" + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild is not null
+        defaultRoomShouldBeFound("priceOneAdultOneChild.specified=true");
+
+        // Get all the roomList where priceOneAdultOneChild is null
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild is greater than or equal to DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.greaterThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild is greater than or equal to UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.greaterThanOrEqual=" + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild is less than or equal to DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.lessThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild is less than or equal to SMALLER_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.lessThanOrEqual=" + SMALLER_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild is less than DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.lessThan=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild is less than UPDATED_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.lessThan=" + UPDATED_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultOneChildIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultOneChild is greater than DEFAULT_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceOneAdultOneChild.greaterThan=" + DEFAULT_PRICE_ONE_ADULT_ONE_CHILD);
+
+        // Get all the roomList where priceOneAdultOneChild is greater than SMALLER_PRICE_ONE_ADULT_ONE_CHILD
+        defaultRoomShouldBeFound("priceOneAdultOneChild.greaterThan=" + SMALLER_PRICE_ONE_ADULT_ONE_CHILD);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild equals to DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.equals=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild equals to UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.equals=" + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild not equals to DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.notEquals=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild not equals to UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.notEquals=" + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild in DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD or UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.in=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD + "," + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild equals to UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.in=" + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild is not null
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.specified=true");
+
+        // Get all the roomList where priceTwoAdultsOneChild is null
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild is greater than or equal to DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.greaterThanOrEqual=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild is greater than or equal to UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.greaterThanOrEqual=" + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild is less than or equal to DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.lessThanOrEqual=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild is less than or equal to SMALLER_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.lessThanOrEqual=" + SMALLER_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild is less than DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.lessThan=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild is less than UPDATED_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.lessThan=" + UPDATED_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceTwoAdultsOneChildIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceTwoAdultsOneChild is greater than DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldNotBeFound("priceTwoAdultsOneChild.greaterThan=" + DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD);
+
+        // Get all the roomList where priceTwoAdultsOneChild is greater than SMALLER_PRICE_TWO_ADULTS_ONE_CHILD
+        defaultRoomShouldBeFound("priceTwoAdultsOneChild.greaterThan=" + SMALLER_PRICE_TWO_ADULTS_ONE_CHILD);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren equals to DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.equals=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren equals to UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.equals=" + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsNotEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren not equals to DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.notEquals=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren not equals to UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.notEquals=" + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsInShouldWork() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren in DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN or UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.in=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN + "," + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren equals to UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.in=" + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren is not null
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.specified=true");
+
+        // Get all the roomList where priceOneAdultTwoChildren is null
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.specified=false");
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren is greater than or equal to DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.greaterThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren is greater than or equal to UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.greaterThanOrEqual=" + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren is less than or equal to DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.lessThanOrEqual=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren is less than or equal to SMALLER_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.lessThanOrEqual=" + SMALLER_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsLessThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren is less than DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.lessThan=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren is less than UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.lessThan=" + UPDATED_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+    @Test
+    @Transactional
+    public void getAllRoomsByPriceOneAdultTwoChildrenIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+
+        // Get all the roomList where priceOneAdultTwoChildren is greater than DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldNotBeFound("priceOneAdultTwoChildren.greaterThan=" + DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN);
+
+        // Get all the roomList where priceOneAdultTwoChildren is greater than SMALLER_PRICE_ONE_ADULT_TWO_CHILDREN
+        defaultRoomShouldBeFound("priceOneAdultTwoChildren.greaterThan=" + SMALLER_PRICE_ONE_ADULT_TWO_CHILDREN);
+    }
+
+
+    @Test
+    @Transactional
+    public void getAllRoomsByDefectsIsEqualToSomething() throws Exception {
+        // Initialize the database
+        roomRepository.saveAndFlush(room);
+        Defect defects = DefectResourceIT.createEntity(em);
+        em.persist(defects);
+        em.flush();
+        room.addDefects(defects);
+        roomRepository.saveAndFlush(room);
+        Long defectsId = defects.getId();
+
+        // Get all the roomList where defects equals to defectsId
+        defaultRoomShouldBeFound("defectsId.equals=" + defectsId);
+
+        // Get all the roomList where defects equals to defectsId + 1
+        defaultRoomShouldNotBeFound("defectsId.equals=" + (defectsId + 1));
+    }
+
+    /**
+     * Executes the search, and checks that the default entity is returned.
+     */
+    private void defaultRoomShouldBeFound(String filter) throws Exception {
+        restRoomMockMvc.perform(get("/api/rooms?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$.[*].id").value(hasItem(room.getId().intValue())))
+            .andExpect(jsonPath("$.[*].number").value(hasItem(DEFAULT_NUMBER)))
+            .andExpect(jsonPath("$.[*].maxCapacity").value(hasItem(DEFAULT_MAX_CAPACITY)))
+            .andExpect(jsonPath("$.[*].priceOneAdult").value(hasItem(DEFAULT_PRICE_ONE_ADULT.intValue())))
+            .andExpect(jsonPath("$.[*].priceTwoAdults").value(hasItem(DEFAULT_PRICE_TWO_ADULTS.intValue())))
+            .andExpect(jsonPath("$.[*].priceThreeAdults").value(hasItem(DEFAULT_PRICE_THREE_ADULTS.intValue())))
+            .andExpect(jsonPath("$.[*].priceOneAdultOneChild").value(hasItem(DEFAULT_PRICE_ONE_ADULT_ONE_CHILD.intValue())))
+            .andExpect(jsonPath("$.[*].priceTwoAdultsOneChild").value(hasItem(DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD.intValue())))
+            .andExpect(jsonPath("$.[*].priceOneAdultTwoChildren").value(hasItem(DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN.intValue())));
+
+        // Check, that the count call also returns 1
+        restRoomMockMvc.perform(get("/api/rooms/count?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(content().string("1"));
+    }
+
+    /**
+     * Executes the search, and checks that the default entity is not returned.
+     */
+    private void defaultRoomShouldNotBeFound(String filter) throws Exception {
+        restRoomMockMvc.perform(get("/api/rooms?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(jsonPath("$").isArray())
+            .andExpect(jsonPath("$").isEmpty());
+
+        // Check, that the count call also returns 0
+        restRoomMockMvc.perform(get("/api/rooms/count?sort=id,desc&" + filter))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+            .andExpect(content().string("0"));
+    }
+
 
     @Test
     @Transactional
