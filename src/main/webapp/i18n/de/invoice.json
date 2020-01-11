@@ -2,22 +2,26 @@
   "hotelManagementApp": {
     "invoice": {
       "home": {
-        "title": "Invoices",
+        "title": "Rechnungen",
         "createLabel": "Invoice erstellen",
         "createOrEditLabel": "Invoice erstellen oder bearbeiten",
-        "notFound": "No Invoices found"
+        "notFound": "Keine Rechnung gefunden"
       },
       "created": "Invoice erstellt mit ID {{ param }}",
       "updated": "Invoice aktualisiert mit ID {{ param }}",
-      "deleted": "Invoice gelöscht mit ID {{ param }}",
-      "delete": {
-        "question": "Soll Invoice {{ id }} wirklich dauerhaft gelöscht werden?"
+      "deleted": "Rechnung storniert mit ID {{ param }}",
+      "cancel": {
+        "title": "Rechnung stornieren",
+        "action": "Stornieren",
+        "question": "Soll Rechnung {{ id }} wirklich storniert werden?",
+        "confirm": "Bestätigen"
       },
       "detail": {
-        "title": "Invoice"
+        "title": "Rechnung"
       },
-      "invoiceDate": "Invoice Date",
-      "invoiceState": "Invoice State",
+      "id": "Rechnungs-Nr.",
+      "bookingId": "Res-Nr.",
+      "invoiceDate": "Rechnungsdatum",
       "booking": "Booking",
       "hotel": "Hotel"
     }

@@ -1,10 +1,13 @@
 package com.sisw19.hotelmgnt.domain;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import javax.persistence.*;
 import javax.validation.constraints.DecimalMax;
@@ -58,8 +61,8 @@ public class Booking implements Serializable {
     @Column(name = "event", nullable = true)
     private String event;
 
-    @OneToMany(mappedBy = "booking")
-    private Set<Invoice> invoices = new HashSet<>();
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
+    private List<Invoice> invoices = new ArrayList<>();
 
     @ManyToOne
     @NotNull
@@ -163,25 +166,6 @@ public class Booking implements Serializable {
         this.bookingState = bookingState;
     }
 
-    public Set<Invoice> getInvoices() {
-        return invoices;
-    }
-
-    public Booking invoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
-        return this;
-    }
-
-    public Booking addInvoice(Invoice invoice) {
-        this.invoices.add(invoice);
-        invoice.setBooking(this);
-        return this;
-    }
-
-    public void setInvoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
-    }
-
     public Customer getCustomer() {
         return customer;
     }
@@ -249,4 +233,11 @@ public class Booking implements Serializable {
             "}";
     }
 
+    public void setInvoices(List<Invoice> invoices) {
+        this.invoices = invoices;
+    }
+
+    public List<Invoice> getInvoices() {
+        return invoices;
+    }
 }

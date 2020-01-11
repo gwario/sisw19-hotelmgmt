@@ -2,7 +2,10 @@ package com.sisw19.hotelmgnt.service.dto;
 import java.time.ZonedDateTime;
 import javax.validation.constraints.*;
 import java.io.Serializable;
+import java.util.List;
 import java.util.Objects;
+
+import com.sisw19.hotelmgnt.domain.InvoicePrice;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
 /**
@@ -18,10 +21,10 @@ public class InvoiceDTO implements Serializable {
     @NotNull
     private State invoiceState;
 
+    @NotNull
+    private List<InvoicePrice> prices;
 
-    private Long bookingId;
-
-    private Long hotelId;
+    private HotelDTO hotel;
 
     public Long getId() {
         return id;
@@ -45,22 +48,6 @@ public class InvoiceDTO implements Serializable {
 
     public void setInvoiceState(State invoiceState) {
         this.invoiceState = invoiceState;
-    }
-
-    public Long getBookingId() {
-        return bookingId;
-    }
-
-    public void setBookingId(Long bookingId) {
-        this.bookingId = bookingId;
-    }
-
-    public Long getHotelId() {
-        return hotelId;
-    }
-
-    public void setHotelId(Long hotelId) {
-        this.hotelId = hotelId;
     }
 
     @Override
@@ -90,8 +77,22 @@ public class InvoiceDTO implements Serializable {
             "id=" + getId() +
             ", invoiceDate='" + getInvoiceDate() + "'" +
             ", invoiceState='" + getInvoiceState() + "'" +
-            ", booking=" + getBookingId() +
-            ", hotel=" + getHotelId() +
             "}";
+    }
+
+    public HotelDTO getHotel() {
+        return hotel;
+    }
+
+    public void setHotel(HotelDTO hotel) {
+        this.hotel = hotel;
+    }
+
+    public List<InvoicePrice> getPrices() {
+        return prices;
+    }
+
+    public void setPrices(List<InvoicePrice> prices) {
+        this.prices = prices;
     }
 }

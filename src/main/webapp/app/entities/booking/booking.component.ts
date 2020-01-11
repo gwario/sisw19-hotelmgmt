@@ -11,6 +11,7 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { BookingService } from './booking.service';
+import { InvoiceService } from 'app/entities/invoice/invoice.service';
 
 @Component({
   selector: 'jhi-booking',
@@ -34,6 +35,7 @@ export class BookingComponent implements OnInit, OnDestroy {
 
   constructor(
     protected bookingService: BookingService,
+    protected invoiceService: InvoiceService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
@@ -121,5 +123,11 @@ export class BookingComponent implements OnInit, OnDestroy {
     this.links = this.parseLinks.parse(headers.get('link'));
     this.totalItems = parseInt(headers.get('X-Total-Count'), 10);
     this.bookings = data;
+  }
+
+  createInvoice(bookingId: number) {
+    this.bookingService.createInvoice(bookingId).subscribe(invoiceId => {
+      this.router.navigate(['invoice/' + invoiceId + '/view']);
+    });
   }
 }

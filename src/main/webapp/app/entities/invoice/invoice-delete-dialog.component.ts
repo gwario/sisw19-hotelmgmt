@@ -41,10 +41,13 @@ export class InvoiceDeletePopupComponent implements OnInit, OnDestroy {
   constructor(protected activatedRoute: ActivatedRoute, protected router: Router, protected modalService: NgbModal) {}
 
   ngOnInit() {
-    this.activatedRoute.data.subscribe(({ invoice }) => {
+    this.activatedRoute.data.subscribe(({ booking }) => {
       setTimeout(() => {
-        this.ngbModalRef = this.modalService.open(InvoiceDeleteDialogComponent as Component, { size: 'lg', backdrop: 'static' });
-        this.ngbModalRef.componentInstance.invoice = invoice;
+        this.ngbModalRef = this.modalService.open(InvoiceDeleteDialogComponent as Component, {
+          size: 'lg',
+          backdrop: 'static'
+        });
+        this.ngbModalRef.componentInstance.invoice = booking.invoices[booking.invoices.length - 1];
         this.ngbModalRef.result.then(
           result => {
             this.router.navigate(['/invoice', { outlets: { popup: null } }]);

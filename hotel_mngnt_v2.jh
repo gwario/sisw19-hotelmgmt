@@ -44,7 +44,8 @@ entity Booking {
 @dto(mapstruct)
 entity Invoice {
    	invoiceDate ZonedDateTime required,
-    invoiceState State required
+    invoiceState State required,
+    price BigDecimal required min(0)
 }
 
 enum State {
@@ -120,9 +121,9 @@ relationship ManyToOne {
 relationship OneToMany {
 	Hotel to Invoice{hotel},
     Room{defects} to Defect,
-    Booking{invoices} to Invoice,
     Employee to Employee{boss},
-    Employee{vacations} to Vacation
+    Employee{vacations} to Vacation,
+    Booking{invoice} to Invoice
 }
 
 relationship OneToOne {

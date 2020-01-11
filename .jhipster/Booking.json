@@ -58,7 +58,7 @@
             "relationshipType": "one-to-many",
             "otherEntityName": "invoice",
             "otherEntityRelationshipName": "booking",
-            "relationshipName": "invoices"
+            "relationshipName": "invoice"
         },
         {
             "relationshipType": "many-to-one",

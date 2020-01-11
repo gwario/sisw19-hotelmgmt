@@ -3,22 +3,23 @@ import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { filter, map } from 'rxjs/operators';
 import { JhiEventManager, JhiParseLinks } from 'ng-jhipster';
 
-import { IInvoice } from 'app/shared/model/invoice.model';
+import { IInvoice, Invoice } from 'app/shared/model/invoice.model';
 import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
-import { InvoiceService } from './invoice.service';
+import { BookingService } from 'app/entities/booking/booking.service';
+import { IBooking } from 'app/shared/model/booking.model';
 
 @Component({
   selector: 'jhi-invoice',
-  templateUrl: './invoice.component.html'
+  templateUrl: './invoice.component.html',
+  styleUrls: ['./invoice.component.scss']
 })
 export class InvoiceComponent implements OnInit, OnDestroy {
   currentAccount: any;
-  invoices: IInvoice[];
+  bookings: IBooking[];
   error: any;
   success: any;
   eventSubscriber: Subscription;
@@ -32,7 +33,7 @@ export class InvoiceComponent implements OnInit, OnDestroy {
   reverse: any;
 
   constructor(
-    protected invoiceService: InvoiceService,
+    protected bookingService: BookingService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
@@ -49,13 +50,13 @@ export class InvoiceComponent implements OnInit, OnDestroy {
   }
 
   loadAll() {
-    this.invoiceService
-      .query({
+    this.bookingService
+      .queryWithInvoice({
         page: this.page - 1,
         size: this.itemsPerPage,
         sort: this.sort()
       })
-      .subscribe((res: HttpResponse<IInvoice[]>) => this.paginateInvoices(res.body, res.headers));
+      .subscribe((res: HttpResponse<IInvoice[]>) => this.paginateBookings(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -116,9 +117,13 @@ export class InvoiceComponent implements OnInit, OnDestroy {
     return result;
   }
 
-  protected paginateInvoices(data: IInvoice[], headers: HttpHeaders) {
+  protected paginateBookings(data: IBooking[], headers: HttpHeaders) {
     this.links = this.parseLinks.parse(headers.get('link'));
     this.totalItems = parseInt(headers.get('X-Total-Count'), 10);
-    this.invoices = data;
+    this.bookings = data;
+  }
+
+  getLastInvoice(invoices: Invoice[]): Invoice {
+    return invoices[invoices.length - 1];
   }
 }

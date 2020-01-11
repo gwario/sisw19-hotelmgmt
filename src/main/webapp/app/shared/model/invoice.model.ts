@@ -1,12 +1,14 @@
 import { Moment } from 'moment';
 import { State } from 'app/shared/model/enumerations/state.model';
+import { IHotel } from 'app/shared/model/hotel.model';
+import { InvoicePrice } from 'app/shared/model/invoice-price.model';
 
 export interface IInvoice {
   id?: number;
   invoiceDate?: Moment;
   invoiceState?: State;
-  bookingId?: number;
-  hotelId?: number;
+  hotel?: IHotel;
+  prices?: InvoicePrice[];
 }
 
 export class Invoice implements IInvoice {
@@ -14,7 +16,7 @@ export class Invoice implements IInvoice {
     public id?: number,
     public invoiceDate?: Moment,
     public invoiceState?: State,
-    public bookingId?: number,
-    public hotelId?: number
+    public hotel?: IHotel,
+    public prices?: InvoicePrice[]
   ) {}
 }

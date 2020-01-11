@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.Period;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import javax.validation.Valid;
@@ -51,6 +52,7 @@ public class BookingDTO implements Serializable {
     @Valid
     private Set<RoomOccupancyDTO> rooms = new HashSet<>();
 
+    private List<InvoiceDTO> invoices;
 
     public Long getId() {
         return id;
@@ -173,4 +175,11 @@ public class BookingDTO implements Serializable {
             "}";
     }
 
+    public List<InvoiceDTO> getInvoices() {
+        return invoices;
+    }
+
+    public void setInvoices(List<InvoiceDTO> invoices) {
+        this.invoices = invoices;
+    }
 }

@@ -1,8 +1,16 @@
 package com.sisw19.hotelmgnt.web.rest;
 
 import com.sisw19.hotelmgnt.HotelManagementApp;
+import com.sisw19.hotelmgnt.domain.Booking;
+import com.sisw19.hotelmgnt.domain.Customer;
+import com.sisw19.hotelmgnt.domain.Hotel;
 import com.sisw19.hotelmgnt.domain.Invoice;
+import com.sisw19.hotelmgnt.domain.enumeration.Gender;
+import com.sisw19.hotelmgnt.repository.BookingRepository;
+import com.sisw19.hotelmgnt.repository.CustomerRepository;
+import com.sisw19.hotelmgnt.repository.HotelRepository;
 import com.sisw19.hotelmgnt.repository.InvoiceRepository;
+import com.sisw19.hotelmgnt.service.BookingService;
 import com.sisw19.hotelmgnt.service.InvoiceService;
 import com.sisw19.hotelmgnt.service.dto.InvoiceDTO;
 import com.sisw19.hotelmgnt.service.mapper.InvoiceMapper;
@@ -13,29 +21,33 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.Validator;
 
 import javax.persistence.EntityManager;
-import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.ZoneOffset;
-import java.time.ZoneId;
+import java.math.BigDecimal;
+import java.time.*;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
+
 /**
  * Integration tests for the {@link InvoiceResource} REST controller.
  */
@@ -52,10 +64,19 @@ public class InvoiceResourceIT {
     private InvoiceRepository invoiceRepository;
 
     @Autowired
+    private CustomerRepository customerRepository;
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    @Autowired
+    private HotelRepository hotelRepository;
+
+    @Autowired
     private InvoiceMapper invoiceMapper;
 
     @Autowired
-    private InvoiceService invoiceService;
+    private BookingService bookingService;
 
     @Autowired
     private MappingJackson2HttpMessageConverter jacksonMessageConverter;
@@ -72,15 +93,17 @@ public class InvoiceResourceIT {
     @Autowired
     private Validator validator;
 
-    private MockMvc restInvoiceMockMvc;
+    private MockMvc restBookingMockMvc;
 
     private Invoice invoice;
+
+    private Booking booking;
 
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        final InvoiceResource invoiceResource = new InvoiceResource(invoiceService);
-        this.restInvoiceMockMvc = MockMvcBuilders.standaloneSetup(invoiceResource)
+        final BookingResource bookingResource = new BookingResource(bookingService);
+        this.restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)
             .setConversionService(createFormattingConversionService())
@@ -89,20 +112,54 @@ public class InvoiceResourceIT {
     }
 
     /**
-     * Create an entity for this test.
-     *
-     * This is a static method, as tests for other entities might also need it,
-     * if they test an entity which requires the current entity.
+     * Create an invoice entity for this test.
      */
-    public static Invoice createEntity(EntityManager em) {
+    public Invoice createEntityInvoice(EntityManager em, Booking booking) {
+        Hotel hotel = new Hotel();
+        hotel.setDefaultCancellationNoticeNights(3);
+        hotel.setHotelAddress("HotelAddress");
+        hotelRepository.saveAndFlush(hotel);
+
         Invoice invoice = new Invoice()
             .invoiceDate(DEFAULT_INVOICE_DATE)
             .invoiceState(DEFAULT_INVOICE_STATE);
-        return invoice;
+        invoice.setBooking(booking);
+        booking.getInvoices().add(invoice);
+        bookingRepository.saveAndFlush(booking);
+        return invoiceRepository.saveAndFlush(invoice);
     }
+
+    /**
+     * Create an invoice entity for this test.
+     */
+    private Booking createEntityBooking(EntityManager em) {
+        Customer c = new Customer();
+        c.setDiscountPercent(10d);
+        c.setBillingAddress("Address");
+        c.setBirthday(LocalDate.now());
+        c.setEmail("email@email.com");
+        c.setGender(Gender.MALE);
+        c.setName("Name");
+        c.setNotes("Notes");
+        c.setTel("1223344");
+
+        customerRepository.saveAndFlush(c);
+
+        Booking booking = new Booking();
+        booking.setPrice(new BigDecimal(0));
+        booking.setCancellationNoticeNights(2);
+        booking.setBookingState(State.ACTIVE);
+        booking.setStartDate(DEFAULT_INVOICE_DATE);
+        booking.setEndDate(ZonedDateTime.now().plusWeeks(1));
+        booking.setDiscountPercent(13d);
+        booking.setCustomer(c);
+
+        return bookingRepository.saveAndFlush(booking);
+    }
+
     /**
      * Create an updated entity for this test.
-     *
+     * <p>
      * This is a static method, as tests for other entities might also need it,
      * if they test an entity which requires the current entity.
      */
@@ -115,7 +172,8 @@ public class InvoiceResourceIT {
 
     @BeforeEach
     public void initTest() {
-        invoice = createEntity(em);
+        booking = createEntityBooking(em);
+        invoice = createEntityInvoice(em, booking);
     }
 
     @Test
@@ -124,77 +182,15 @@ public class InvoiceResourceIT {
         int databaseSizeBeforeCreate = invoiceRepository.findAll().size();
 
         // Create the Invoice
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(invoice);
-        restInvoiceMockMvc.perform(post("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
+        restBookingMockMvc.perform(post("/api/bookings/" + booking.getId() + "/createInvoice"))
             .andExpect(status().isCreated());
 
         // Validate the Invoice in the database
         List<Invoice> invoiceList = invoiceRepository.findAll();
         assertThat(invoiceList).hasSize(databaseSizeBeforeCreate + 1);
         Invoice testInvoice = invoiceList.get(invoiceList.size() - 1);
-        assertThat(testInvoice.getInvoiceDate()).isEqualTo(DEFAULT_INVOICE_DATE);
+        assertThat(testInvoice.getBooking().getId()).isEqualTo(booking.getId());
         assertThat(testInvoice.getInvoiceState()).isEqualTo(DEFAULT_INVOICE_STATE);
-    }
-
-    @Test
-    @Transactional
-    public void createInvoiceWithExistingId() throws Exception {
-        int databaseSizeBeforeCreate = invoiceRepository.findAll().size();
-
-        // Create the Invoice with an existing ID
-        invoice.setId(1L);
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(invoice);
-
-        // An entity with an existing ID cannot be created, so this API call must fail
-        restInvoiceMockMvc.perform(post("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
-            .andExpect(status().isBadRequest());
-
-        // Validate the Invoice in the database
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeCreate);
-    }
-
-
-    @Test
-    @Transactional
-    public void checkInvoiceDateIsRequired() throws Exception {
-        int databaseSizeBeforeTest = invoiceRepository.findAll().size();
-        // set the field null
-        invoice.setInvoiceDate(null);
-
-        // Create the Invoice, which fails.
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(invoice);
-
-        restInvoiceMockMvc.perform(post("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
-            .andExpect(status().isBadRequest());
-
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeTest);
-    }
-
-    @Test
-    @Transactional
-    public void checkInvoiceStateIsRequired() throws Exception {
-        int databaseSizeBeforeTest = invoiceRepository.findAll().size();
-        // set the field null
-        invoice.setInvoiceState(null);
-
-        // Create the Invoice, which fails.
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(invoice);
-
-        restInvoiceMockMvc.perform(post("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
-            .andExpect(status().isBadRequest());
-
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeTest);
     }
 
     @Test
@@ -204,14 +200,14 @@ public class InvoiceResourceIT {
         invoiceRepository.saveAndFlush(invoice);
 
         // Get all the invoiceList
-        restInvoiceMockMvc.perform(get("/api/invoices?sort=id,desc"))
+        restBookingMockMvc.perform(get("/api/bookings/invoices?sort=id,desc"))
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
-            .andExpect(jsonPath("$.[*].id").value(hasItem(invoice.getId().intValue())))
-            .andExpect(jsonPath("$.[*].invoiceDate").value(hasItem(sameInstant(DEFAULT_INVOICE_DATE))))
-            .andExpect(jsonPath("$.[*].invoiceState").value(hasItem(DEFAULT_INVOICE_STATE.toString())));
+            .andExpect(jsonPath("$.[*].id").value(hasItem(booking.getId().intValue())))
+            .andExpect(jsonPath("$..invoices").isArray())
+            .andExpect(jsonPath("$..invoices.size())").value(is(Arrays.asList(1))));
     }
-    
+
     @Test
     @Transactional
     public void getInvoice() throws Exception {
@@ -219,87 +215,18 @@ public class InvoiceResourceIT {
         invoiceRepository.saveAndFlush(invoice);
 
         // Get the invoice
-        restInvoiceMockMvc.perform(get("/api/invoices/{id}", invoice.getId()))
+        restBookingMockMvc.perform(get("/api/bookings/invoice/{id}", invoice.getId()))
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
-            .andExpect(jsonPath("$.id").value(invoice.getId().intValue()))
-            .andExpect(jsonPath("$.invoiceDate").value(sameInstant(DEFAULT_INVOICE_DATE)))
-            .andExpect(jsonPath("$.invoiceState").value(DEFAULT_INVOICE_STATE.toString()));
+            .andExpect(jsonPath("$.id").value(booking.getId().intValue()));
     }
 
     @Test
     @Transactional
     public void getNonExistingInvoice() throws Exception {
         // Get the invoice
-        restInvoiceMockMvc.perform(get("/api/invoices/{id}", Long.MAX_VALUE))
+        restBookingMockMvc.perform(get("/api/invoices/{id}", Long.MAX_VALUE))
             .andExpect(status().isNotFound());
-    }
-
-    @Test
-    @Transactional
-    public void updateInvoice() throws Exception {
-        // Initialize the database
-        invoiceRepository.saveAndFlush(invoice);
-
-        int databaseSizeBeforeUpdate = invoiceRepository.findAll().size();
-
-        // Update the invoice
-        Invoice updatedInvoice = invoiceRepository.findById(invoice.getId()).get();
-        // Disconnect from session so that the updates on updatedInvoice are not directly saved in db
-        em.detach(updatedInvoice);
-        updatedInvoice
-            .invoiceDate(UPDATED_INVOICE_DATE)
-            .invoiceState(UPDATED_INVOICE_STATE);
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(updatedInvoice);
-
-        restInvoiceMockMvc.perform(put("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
-            .andExpect(status().isOk());
-
-        // Validate the Invoice in the database
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeUpdate);
-        Invoice testInvoice = invoiceList.get(invoiceList.size() - 1);
-        assertThat(testInvoice.getInvoiceDate()).isEqualTo(UPDATED_INVOICE_DATE);
-        assertThat(testInvoice.getInvoiceState()).isEqualTo(UPDATED_INVOICE_STATE);
-    }
-
-    @Test
-    @Transactional
-    public void updateNonExistingInvoice() throws Exception {
-        int databaseSizeBeforeUpdate = invoiceRepository.findAll().size();
-
-        // Create the Invoice
-        InvoiceDTO invoiceDTO = invoiceMapper.toDto(invoice);
-
-        // If the entity doesn't have an ID, it will throw BadRequestAlertException
-        restInvoiceMockMvc.perform(put("/api/invoices")
-            .contentType(TestUtil.APPLICATION_JSON_UTF8)
-            .content(TestUtil.convertObjectToJsonBytes(invoiceDTO)))
-            .andExpect(status().isBadRequest());
-
-        // Validate the Invoice in the database
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeUpdate);
-    }
-
-    @Test
-    @Transactional
-    public void deleteInvoice() throws Exception {
-        // Initialize the database
-        invoiceRepository.saveAndFlush(invoice);
-
-        int databaseSizeBeforeDelete = invoiceRepository.findAll().size();
-
-        // Delete the invoice
-        restInvoiceMockMvc.perform(delete("/api/invoices/{id}", invoice.getId())
-            .accept(TestUtil.APPLICATION_JSON_UTF8))
-            .andExpect(status().isNoContent());
-
-        // Validate the database contains one less item
-        List<Invoice> invoiceList = invoiceRepository.findAll();
-        assertThat(invoiceList).hasSize(databaseSizeBeforeDelete - 1);
     }
 
     @Test
