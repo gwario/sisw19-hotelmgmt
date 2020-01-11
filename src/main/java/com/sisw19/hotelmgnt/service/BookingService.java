@@ -446,24 +446,6 @@ public class BookingService {
                     price.setNote(billPosition.getPositionKey().getKey());
             }
 
-            //TODO @Thomas: change invoice price or convert to invoice price
-            // bill from mockup:
-//            Zimmer, Anreise,    Abreise,    Nächte, Preis,      Note
-//            101,    13.11.19,   17.11.19,   4,      240.00€,    EZ+Kind
-//                                                    -24.00€,    10% Mangelrabatt
-//            221,    13.11.19,   17.11.19,   4,      200.00€,    DZ
-//                                                    -30.00€,    15% Mangelrabatt
-//                                                    386.00€,    Zwischensumme
-//                                                    -57.90€,    5% Kundenrabatt
-//                                                    328.10€,    Zwischensumme
-//                                                    -32.81€,    10% Reservierungsrabatt
-//                                                    295.29€,    Endbetrag
-//            Anreise/Abreise in Booking
-//            zimmr und belegung (für note) in BillPosition::getRoom
-//            preis in BillPosition::getValue
-//            discount % in BillPosition::getDiscountPercent
-//            indikator für belegung, mangelrabatt, zwischensumme, kundenrabatt, reservierungsrabatt oder endbetrag in BillPosition::getPositionKey
-
             return price;
         }).collect(Collectors.toList());
 
