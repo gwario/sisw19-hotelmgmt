@@ -4,13 +4,13 @@ import { of } from 'rxjs';
 
 import { HotelManagementTestModule } from '../../../test.module';
 import { InvoiceDetailComponent } from 'app/entities/invoice/invoice-detail.component';
-import { Invoice } from 'app/shared/model/invoice.model';
+import { Booking } from 'app/shared/model/booking.model';
 
 describe('Component Tests', () => {
   describe('Invoice Management Detail Component', () => {
     let comp: InvoiceDetailComponent;
     let fixture: ComponentFixture<InvoiceDetailComponent>;
-    const route = ({ data: of({ invoice: new Invoice(123) }) } as any) as ActivatedRoute;
+    const route = ({ data: of({ booking: new Booking(123) }) } as any) as ActivatedRoute;
 
     beforeEach(() => {
       TestBed.configureTestingModule({
@@ -32,7 +32,7 @@ describe('Component Tests', () => {
         comp.ngOnInit();
 
         // THEN
-        expect(comp.invoice).toEqual(jasmine.objectContaining({ id: 123 }));
+        expect(comp.booking).toEqual(jasmine.objectContaining({ id: 123 }));
       });
     });
   });
