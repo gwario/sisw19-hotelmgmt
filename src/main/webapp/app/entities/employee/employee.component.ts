@@ -28,6 +28,7 @@ export class EmployeeComponent implements OnInit, OnDestroy {
   totalItems: any;
   itemsPerPage: any;
   page: any;
+  searchTerm: string;
   predicate: any;
   previousPage: any;
   reverse: any;
@@ -54,21 +55,27 @@ export class EmployeeComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll(searchTerm?: string) {
-    const query = {
-      page: this.page - 1,
-      size: this.itemsPerPage,
-      sort: this.sort()
-    };
-
-    if (searchTerm != null) {
-      query['shortId.equals'] = searchTerm;
-      query['insuranceNumber.contains'] = searchTerm;
-      query['tasks.contains'] = searchTerm;
-      query['name.contains'] = searchTerm;
-      query['address.contains'] = searchTerm;
+  private addSearchTerm(query: object): object {
+    if (this.searchTerm != null && this.searchTerm.length > 0) {
+      query['shortId.contains'] = this.searchTerm;
+      query['insuranceNumber.contains'] = this.searchTerm;
+      query['tasks.contains'] = this.searchTerm;
+      query['name.contains'] = this.searchTerm;
+      query['address.contains'] = this.searchTerm;
     }
-    this.employeeService.query(query).subscribe((res: HttpResponse<IEmployee[]>) => this.paginateEmployees(res.body, res.headers));
+    return query;
+  }
+
+  loadAll() {
+    this.employeeService
+      .query(
+        this.addSearchTerm({
+          page: this.page - 1,
+          size: this.itemsPerPage,
+          sort: this.sort()
+        })
+      )
+      .subscribe((res: HttpResponse<IEmployee[]>) => this.paginateEmployees(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -80,11 +87,11 @@ export class EmployeeComponent implements OnInit, OnDestroy {
 
   transition() {
     this.router.navigate(['/employee'], {
-      queryParams: {
+      queryParams: this.addSearchTerm({
         page: this.page,
         size: this.itemsPerPage,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
-      }
+      })
     });
     this.loadAll();
   }
@@ -110,12 +117,8 @@ export class EmployeeComponent implements OnInit, OnDestroy {
   }
 
   onChangeSearchTerm() {
-    const searchTerm = this.searchForm.get(['term']).value;
-    if (searchTerm.length > 0) {
-      this.loadAll(searchTerm);
-    } else {
-      this.loadAll();
-    }
+    this.searchTerm = this.searchForm.get(['term']).value;
+    this.loadAll();
   }
 
   ngOnDestroy() {

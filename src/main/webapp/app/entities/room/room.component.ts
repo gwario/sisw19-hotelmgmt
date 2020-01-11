@@ -29,6 +29,7 @@ export class RoomComponent implements OnInit, OnDestroy {
   totalItems: any;
   itemsPerPage: any;
   page: any;
+  searchTerm: string;
   predicate: any;
   previousPage: any;
   reverse: any;
@@ -55,28 +56,24 @@ export class RoomComponent implements OnInit, OnDestroy {
     });
   }
 
-  // loadAll() {
-  //   this.roomService
-  //     .query({
-  //       page: this.page - 1,
-  //       size: this.itemsPerPage,
-  //       sort: this.sort()
-  //     })
-  //     .subscribe((res: HttpResponse<IRoom[]>) => this.paginateRooms(res.body, res.headers));
-  // }
-
-  loadAll(searchTerm?: string) {
-    const query = {
-      page: this.page - 1,
-      size: this.itemsPerPage,
-      sort: this.sort()
-    };
-
-    if (searchTerm != null) {
-      query['number.equals'] = searchTerm;
-      query['maxCapacity.equals'] = searchTerm;
+  private addSearchTerm(query: object): object {
+    if (this.searchTerm != null && this.searchTerm.length > 0) {
+      query['number.equals'] = this.searchTerm;
+      query['maxCapacity.equals'] = this.searchTerm;
     }
-    this.roomService.query(query).subscribe((res: HttpResponse<ICustomer[]>) => this.paginateRooms(res.body, res.headers));
+    return query;
+  }
+
+  loadAll() {
+    this.roomService
+      .query(
+        this.addSearchTerm({
+          page: this.page - 1,
+          size: this.itemsPerPage,
+          sort: this.sort()
+        })
+      )
+      .subscribe((res: HttpResponse<IRoom[]>) => this.paginateRooms(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -88,11 +85,11 @@ export class RoomComponent implements OnInit, OnDestroy {
 
   transition() {
     this.router.navigate(['/room'], {
-      queryParams: {
+      queryParams: this.addSearchTerm({
         page: this.page,
         size: this.itemsPerPage,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
-      }
+      })
     });
     this.loadAll();
   }
@@ -118,12 +115,8 @@ export class RoomComponent implements OnInit, OnDestroy {
   }
 
   onChangeSearchTerm() {
-    const searchTerm = this.searchForm.get(['term']).value;
-    if (searchTerm.length > 0) {
-      this.loadAll(searchTerm);
-    } else {
-      this.loadAll();
-    }
+    this.searchTerm = this.searchForm.get(['term']).value;
+    this.loadAll();
   }
 
   ngOnDestroy() {

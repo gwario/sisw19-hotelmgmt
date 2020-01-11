@@ -28,6 +28,7 @@ export class DefectComponent implements OnInit, OnDestroy {
   totalItems: any;
   itemsPerPage: any;
   page: any;
+  searchTerm: string;
   predicate: any;
   previousPage: any;
   reverse: any;
@@ -54,17 +55,23 @@ export class DefectComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll(searchTerm?: string) {
-    const query = {
-      page: this.page - 1,
-      size: this.itemsPerPage,
-      sort: this.sort()
-    };
-
-    if (searchTerm != null) {
-      query['description.contains'] = searchTerm;
+  private addSearchTerm(query: object): object {
+    if (this.searchTerm != null && this.searchTerm.length > 0) {
+      query['description.contains'] = this.searchTerm;
     }
-    this.defectService.query(query).subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
+    return query;
+  }
+
+  loadAll() {
+    this.defectService
+      .query(
+        this.addSearchTerm({
+          page: this.page - 1,
+          size: this.itemsPerPage,
+          sort: this.sort()
+        })
+      )
+      .subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -76,11 +83,11 @@ export class DefectComponent implements OnInit, OnDestroy {
 
   transition() {
     this.router.navigate(['/defect'], {
-      queryParams: {
+      queryParams: this.addSearchTerm({
         page: this.page,
         size: this.itemsPerPage,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
-      }
+      })
     });
     this.loadAll();
   }
@@ -90,7 +97,7 @@ export class DefectComponent implements OnInit, OnDestroy {
     this.router.navigate([
       '/defect',
       {
-        page: this.page,
+        pagsearchTerme: this.page,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
       }
     ]);
@@ -106,12 +113,8 @@ export class DefectComponent implements OnInit, OnDestroy {
   }
 
   onChangeSearchTerm() {
-    const searchTerm = this.searchForm.get(['term']).value;
-    if (searchTerm.length > 0) {
-      this.loadAll(searchTerm);
-    } else {
-      this.loadAll();
-    }
+    this.searchTerm = this.searchForm.get(['term']).value;
+    this.loadAll();
   }
 
   ngOnDestroy() {

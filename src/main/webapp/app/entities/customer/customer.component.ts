@@ -30,6 +30,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
   totalItems: any;
   itemsPerPage: any;
   page: any;
+  searchTerm: string;
   predicate: any;
   previousPage: any;
   reverse: any;
@@ -50,37 +51,34 @@ export class CustomerComponent implements OnInit, OnDestroy {
     this.itemsPerPage = ITEMS_PER_PAGE;
     this.routeData = this.activatedRoute.data.subscribe(data => {
       this.page = data.pagingParams.page;
+      this.searchTerm = '';
       this.previousPage = data.pagingParams.page;
       this.reverse = data.pagingParams.ascending;
       this.predicate = data.pagingParams.predicate;
     });
   }
 
-  // loadAll() {
-  //   this.customerService
-  //     .query({
-  //       page: this.page - 1,
-  //       size: this.itemsPerPage,
-  //       sort: this.sort()
-  //     })
-  //     .subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
-  // }
-
-  loadAll(searchTerm?: string) {
-    const query = {
-      page: this.page - 1,
-      size: this.itemsPerPage,
-      sort: this.sort()
-    };
-
-    if (searchTerm != null) {
-      query['companyName.contains'] = searchTerm;
-      query['notes.contains'] = searchTerm;
-      query['name.contains'] = searchTerm;
-      query['email.contains'] = searchTerm;
-      query['billingAddress.contains'] = searchTerm;
+  private addSearchTerm(query: object): object {
+    if (this.searchTerm != null && this.searchTerm.length > 0) {
+      query['companyName.contains'] = this.searchTerm;
+      query['notes.contains'] = this.searchTerm;
+      query['name.contains'] = this.searchTerm;
+      query['email.contains'] = this.searchTerm;
+      query['billingAddress.contains'] = this.searchTerm;
     }
-    this.customerService.query(query).subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
+    return query;
+  }
+
+  loadAll() {
+    this.customerService
+      .query(
+        this.addSearchTerm({
+          page: this.page - 1,
+          size: this.itemsPerPage,
+          sort: this.sort()
+        })
+      )
+      .subscribe((res: HttpResponse<ICustomer[]>) => this.paginateCustomers(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -92,11 +90,11 @@ export class CustomerComponent implements OnInit, OnDestroy {
 
   transition() {
     this.router.navigate(['/customer'], {
-      queryParams: {
+      queryParams: this.addSearchTerm({
         page: this.page,
         size: this.itemsPerPage,
         sort: this.predicate + ',' + (this.reverse ? 'asc' : 'desc')
-      }
+      })
     });
     this.loadAll();
   }
@@ -122,12 +120,8 @@ export class CustomerComponent implements OnInit, OnDestroy {
   }
 
   onChangeSearchTerm() {
-    const searchTerm = this.searchForm.get(['term']).value;
-    if (searchTerm.length > 0) {
-      this.loadAll(searchTerm);
-    } else {
-      this.loadAll();
-    }
+    this.searchTerm = this.searchForm.get(['term']).value;
+    this.loadAll();
   }
 
   ngOnDestroy() {
