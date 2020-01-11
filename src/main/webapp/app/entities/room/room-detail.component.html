@@ -13,28 +13,28 @@
                 <dd>
                     <span>{{room.maxCapacity}}</span>
                 </dd>
-                <dt *ngIf="room.maxCapacity == 1"><span jhiTranslate="hotelManagementApp.room.priceOneAdult">Price One Adult</span></dt>
-                <dd *ngIf="room.maxCapacity == 1">
+                <dt><span jhiTranslate="hotelManagementApp.room.priceOneAdult">Price One Adult</span></dt>
+                <dd>
                     <span>{{room.priceOneAdult}}</span>
                 </dd>
-                <dt *ngIf="room.maxCapacity == 2"><span jhiTranslate="hotelManagementApp.room.priceTwoAdults">Price Two Adults</span></dt>
-                <dd *ngIf="room.maxCapacity == 2">
+                <dt *ngIf="room.maxCapacity >= 2"><span jhiTranslate="hotelManagementApp.room.priceTwoAdults">Price Two Adults</span></dt>
+                <dd *ngIf="room.maxCapacity >= 2">
                     <span>{{room.priceTwoAdults}}</span>
                 </dd>
                 <dt *ngIf="room.maxCapacity == 3"><span jhiTranslate="hotelManagementApp.room.priceThreeAdults">Price Three Adults</span></dt>
                 <dd *ngIf="room.maxCapacity == 3">
                     <span>{{room.priceThreeAdults}}</span>
                 </dd>
-                <dt *ngIf="room.maxCapacity == 2"><span jhiTranslate="hotelManagementApp.room.priceOneAdultOneChild">Price One Adult One Child</span></dt>
-                <dd *ngIf="room.maxCapacity == 2">
+                <dt *ngIf="room.maxCapacity >= 2"><span jhiTranslate="hotelManagementApp.room.priceOneAdultOneChild">Price One Adult One Child</span></dt>
+                <dd *ngIf="room.maxCapacity >= 2">
                     <span>{{room.priceOneAdultOneChild}}</span>
                 </dd>
-                <dt *ngIf="room.maxCapacity == 3"><span jhiTranslate="hotelManagementApp.room.priceTwoAdultsOneChild">Price Two Adults One Child</span></dt>
-                <dd *ngIf="room.maxCapacity == 3">
+                <dt *ngIf="room.maxCapacity >= 3"><span jhiTranslate="hotelManagementApp.room.priceTwoAdultsOneChild">Price Two Adults One Child</span></dt>
+                <dd *ngIf="room.maxCapacity >= 3">
                     <span>{{room.priceTwoAdultsOneChild}}</span>
                 </dd>
-                <dt *ngIf="room.maxCapacity == 3"><span jhiTranslate="hotelManagementApp.room.priceOneAdultTwoChildren">Price One Adult Two Children</span></dt>
-                <dd *ngIf="room.maxCapacity == 3">
+                <dt *ngIf="room.maxCapacity >= 3"><span jhiTranslate="hotelManagementApp.room.priceOneAdultTwoChildren">Price One Adult Two Children</span></dt>
+                <dd *ngIf="room.maxCapacity >= 3">
                     <span>{{room.priceOneAdultTwoChildren}}</span>
                 </dd>
             </dl>

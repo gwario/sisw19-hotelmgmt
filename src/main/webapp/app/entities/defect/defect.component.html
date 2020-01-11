@@ -14,11 +14,16 @@
     <div class="alert alert-warning" *ngIf="defects?.length === 0">
         <span jhiTranslate="hotelManagementApp.defect.home.notFound">No defects found</span>
     </div>
+    <form name="searchForm" role="form" novalidate [formGroup]="searchForm">
+        <div class="form-group">
+            <input type="text" name="term" class="form-control"  formControlName="term" placeholder="{{'global.search.placeholder' | translate}}" (input)="onChangeSearchTerm()"/>
+        </div>
+    </form>
     <div class="table-responsive" *ngIf="defects?.length > 0">
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+<!--            <th scope="col"  jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
             <th scope="col"  jhiSortBy="description"><span jhiTranslate="hotelManagementApp.defect.description">Description</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="defectState"><span jhiTranslate="hotelManagementApp.defect.defectState">Defect State</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="discountPercent"><span jhiTranslate="hotelManagementApp.defect.discountPercent">Discount Percent</span> <fa-icon [icon]="'sort'"></fa-icon></th>
@@ -28,8 +33,8 @@
             </thead>
             <tbody>
             <tr *ngFor="let defect of defects ;trackBy: trackId">
-                <td><a [routerLink]="['/defect', defect.id, 'view' ]">{{defect.id}}</a></td>
-                <td>{{defect.description}}</td>
+<!--                <td><a [routerLink]="['/defect', defect.id, 'view' ]">{{defect.id}}</a></td>-->
+                <td><a [routerLink]="['/defect', defect.id, 'view' ]">{{defect.description}}</a></td>
                 <td jhiTranslate="{{'hotelManagementApp.DefectState.' + defect.defectState}}">{{defect.defectState}}</td>
                 <td>{{defect.discountPercent}}</td>
                 <td>

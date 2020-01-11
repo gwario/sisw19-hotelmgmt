@@ -1121,10 +1121,9 @@ public class RoomResourceIT {
         // Initialize the database
         roomRepository.saveAndFlush(room);
         Defect defects = DefectResourceIT.createEntity(em);
-        defects.setRoom(room);
+        room.addDefects(defects);
         em.persist(defects);
         em.flush();
-        room.addDefects(defects);
         roomRepository.saveAndFlush(room);
         Long defectsId = defects.getId();
 
