@@ -5,7 +5,8 @@ import { ICustomer } from 'app/shared/model/customer.model';
 
 @Component({
   selector: 'jhi-customer-detail',
-  templateUrl: './customer-detail.component.html'
+  templateUrl: './customer-detail.component.html',
+  styleUrls: ['customer-detail.scss']
 })
 export class CustomerDetailComponent implements OnInit {
   customer: ICustomer;

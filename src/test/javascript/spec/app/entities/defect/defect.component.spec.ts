@@ -7,6 +7,7 @@ import { HotelManagementTestModule } from '../../../test.module';
 import { DefectComponent } from 'app/entities/defect/defect.component';
 import { DefectService } from 'app/entities/defect/defect.service';
 import { Defect } from 'app/shared/model/defect.model';
+import { FormBuilder } from '@angular/forms';
 
 describe('Component Tests', () => {
   describe('Defect Management Component', () => {
@@ -19,6 +20,7 @@ describe('Component Tests', () => {
         imports: [HotelManagementTestModule],
         declarations: [DefectComponent],
         providers: [
+          FormBuilder,
           {
             provide: ActivatedRoute,
             useValue: {
