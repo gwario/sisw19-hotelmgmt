@@ -280,7 +280,7 @@ public class RoomResourceIT {
             .andExpect(jsonPath("$.[*].priceTwoAdultsOneChild").value(hasItem(DEFAULT_PRICE_TWO_ADULTS_ONE_CHILD.intValue())))
             .andExpect(jsonPath("$.[*].priceOneAdultTwoChildren").value(hasItem(DEFAULT_PRICE_ONE_ADULT_TWO_CHILDREN.intValue())));
     }
-    
+
     @Test
     @Transactional
     public void getRoom() throws Exception {
@@ -1121,6 +1121,7 @@ public class RoomResourceIT {
         // Initialize the database
         roomRepository.saveAndFlush(room);
         Defect defects = DefectResourceIT.createEntity(em);
+        defects.setRoom(room);
         em.persist(defects);
         em.flush();
         room.addDefects(defects);
