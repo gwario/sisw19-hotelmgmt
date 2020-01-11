@@ -10,6 +10,11 @@ import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.ZonedDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -17,12 +22,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
-
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.time.ZonedDateTime;
-import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Service Implementation for managing {@link Booking}.
@@ -319,6 +318,17 @@ public class BookingService {
         log.debug("Request to get all Bookings");
         return bookingRepository.findAll(pageable)
             .map(bookingMapper::toDto);
+    }
+
+    /**
+     * Get all booking events.
+     *
+     * @return the list of entities.
+     */
+    @Transactional(readOnly = true)
+    public List<String> getEvents() {
+        log.debug("Request to get all booking events");
+        return bookingRepository.findAllFutureEvents();
     }
 
 
