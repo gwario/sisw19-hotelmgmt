@@ -16,7 +16,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Query("SELECT distinct(b.event) FROM Booking b " +
         "WHERE b.event is not null and b.bookingState='ACTIVE' and b.endDate >= CURRENT_TIME " +
-        "order by b.event asc")
+        "ORDER BY b.event asc")
     List<String> findExistingEvents();
 
 }
