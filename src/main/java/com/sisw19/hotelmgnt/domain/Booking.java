@@ -61,7 +61,7 @@ public class Booking implements Serializable {
     @Column(name = "event", nullable = true)
     private String event;
 
-    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
     private List<Invoice> invoices = new ArrayList<>();
 
     @ManyToOne

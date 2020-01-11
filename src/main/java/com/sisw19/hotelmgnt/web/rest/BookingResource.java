@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -149,7 +150,7 @@ public class BookingResource {
     }
 
     /**
-     * {@code GET  /bookings/invoice/:id} : get the "id" booking.
+     * {@code GET  /bookings/invoice/:id} : get the "id" invoice from booking.
      *
      * @param id the id of the bookingDTO to retrieve.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the bookingDTO, or with status {@code 404 (Not Found)}.
@@ -178,6 +179,6 @@ public class BookingResource {
     public ResponseEntity<Long> createInvoice(@PathVariable Long id) {
         log.debug("REST request to create Invoice for Booking: {}", id);
         Long invoiceId = bookingService.createInvoice(id);
-        return ResponseEntity.ok().body(invoiceId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(invoiceId);
     }
 }

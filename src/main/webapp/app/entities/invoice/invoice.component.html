@@ -12,27 +12,51 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.invoice.id">ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.invoice.bookingId">BookingId</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.startDate">StartDate</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.endDate">EndDate</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="invoiceDate"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"></th>
+                <th scope="col" jhiSortBy="id"><span jhiTranslate="hotelManagementApp.invoice.id">ID</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span
+                    jhiTranslate="hotelManagementApp.invoice.bookingId">BookingId</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span
+                    jhiTranslate="hotelManagementApp.booking.startDate">StartDate</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.endDate">EndDate</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span
+                    jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.price">Price</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col" jhiSortBy="invoiceDate"><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let booking of bookings ;trackBy: trackId" [class.cancelled]="getLastInvoice(booking.invoices).invoiceState === 'CANCELLED'">
-                <td><span><a [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]">{{getLastInvoice(booking.invoices).id}}</a></span></td>
+            <tr *ngFor="let booking of bookings ;trackBy: trackId"
+                [class.cancelled]="getLastInvoice(booking.invoices).invoiceState === 'CANCELLED'">
+                <td><span><a
+                    [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]">{{getLastInvoice(booking.invoices).id}}</a></span>
+                </td>
                 <td><span>{{booking.id}}</span></td>
                 <td><span>{{booking.startDate | date:'short'}}</span></td>
                 <td><span>{{booking.endDate | date:'short'}}</span></td>
                 <td><span>{{booking.durationNights}}</span></td>
                 <td><span>{{booking.customer.name}}</span></td>
-                <td><span>{{booking.price | currency:'EUR'}}</span></td>
-                <td><span>{{booking.invoices[booking.invoices.length-1].invoiceDate | date:'short'}}</span></td>
+                <td>
+                    <span>{{booking.invoices[booking.invoices.length - 1].prices[booking.invoices[booking.invoices.length - 1].prices.length - 1].price | currency:'EUR'}}</span>
+                </td>
+                <td><span>{{booking.invoices[booking.invoices.length - 1].invoiceDate | date:'short'}}</span></td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"
@@ -69,7 +93,8 @@
             <jhi-item-count [page]="page" [total]="totalItems" [itemsPerPage]="itemsPerPage"></jhi-item-count>
         </div>
         <div class="row justify-content-center">
-            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5"
+                            [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
         </div>
     </div>
 </div>
