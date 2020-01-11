@@ -7,6 +7,7 @@ import { HotelManagementTestModule } from '../../../test.module';
 import { EmployeeComponent } from 'app/entities/employee/employee.component';
 import { EmployeeService } from 'app/entities/employee/employee.service';
 import { Employee } from 'app/shared/model/employee.model';
+import { FormBuilder } from '@angular/forms';
 
 describe('Component Tests', () => {
   describe('Employee Management Component', () => {
@@ -19,6 +20,7 @@ describe('Component Tests', () => {
         imports: [HotelManagementTestModule],
         declarations: [EmployeeComponent],
         providers: [
+          FormBuilder,
           {
             provide: ActivatedRoute,
             useValue: {

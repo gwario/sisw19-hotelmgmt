@@ -11,6 +11,7 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { EmployeeService } from './employee.service';
+import { FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'jhi-employee',
@@ -31,13 +32,18 @@ export class EmployeeComponent implements OnInit, OnDestroy {
   previousPage: any;
   reverse: any;
 
+  searchForm = this.fb.group({
+    term: ['']
+  });
+
   constructor(
     protected employeeService: EmployeeService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,
     protected router: Router,
-    protected eventManager: JhiEventManager
+    protected eventManager: JhiEventManager,
+    private fb: FormBuilder
   ) {
     this.itemsPerPage = ITEMS_PER_PAGE;
     this.routeData = this.activatedRoute.data.subscribe(data => {
@@ -48,14 +54,21 @@ export class EmployeeComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadAll() {
-    this.employeeService
-      .query({
-        page: this.page - 1,
-        size: this.itemsPerPage,
-        sort: this.sort()
-      })
-      .subscribe((res: HttpResponse<IEmployee[]>) => this.paginateEmployees(res.body, res.headers));
+  loadAll(searchTerm?: string) {
+    const query = {
+      page: this.page - 1,
+      size: this.itemsPerPage,
+      sort: this.sort()
+    };
+
+    if (searchTerm != null) {
+      query['shortId.equals'] = searchTerm;
+      query['insuranceNumber.contains'] = searchTerm;
+      query['tasks.contains'] = searchTerm;
+      query['name.contains'] = searchTerm;
+      query['address.contains'] = searchTerm;
+    }
+    this.employeeService.query(query).subscribe((res: HttpResponse<IEmployee[]>) => this.paginateEmployees(res.body, res.headers));
   }
 
   loadPage(page: number) {
@@ -94,6 +107,15 @@ export class EmployeeComponent implements OnInit, OnDestroy {
       this.currentAccount = account;
     });
     this.registerChangeInEmployees();
+  }
+
+  onChangeSearchTerm() {
+    const searchTerm = this.searchForm.get(['term']).value;
+    if (searchTerm.length > 0) {
+      this.loadAll(searchTerm);
+    } else {
+      this.loadAll();
+    }
   }
 
   ngOnDestroy() {

@@ -13,7 +13,7 @@ import java.util.Optional;
  * Spring Data  repository for the Employee entity.
  */
 @Repository
-public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSpecificationExecutor<Employee> {
 
     @Query("select employee from Employee employee where employee.user.id =:user_id")
     Optional<Employee> findOneByUserId(@Param("user_id") Long user_id);

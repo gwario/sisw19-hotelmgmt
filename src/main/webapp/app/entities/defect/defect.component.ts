@@ -54,16 +54,6 @@ export class DefectComponent implements OnInit, OnDestroy {
     });
   }
 
-  // loadAll() {
-  //   this.defectService
-  //     .query({
-  //       page: this.page - 1,
-  //       size: this.itemsPerPage,
-  //       sort: this.sort()
-  //     })
-  //     .subscribe((res: HttpResponse<IDefect[]>) => this.paginateDefects(res.body, res.headers));
-  // }
-
   loadAll(searchTerm?: string) {
     const query = {
       page: this.page - 1,
