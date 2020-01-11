@@ -9,11 +9,12 @@ import { BookingDeleteDialogComponent, BookingDeletePopupComponent } from './boo
 import { bookingPopupRoute, bookingRoute } from './booking.route';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { NgOptionHighlightModule } from '@ng-select/ng-option-highlight';
 
 const ENTITY_STATES = [...bookingRoute, ...bookingPopupRoute];
 
 @NgModule({
-  imports: [FormsModule, NgSelectModule, HotelManagementSharedModule, RouterModule.forChild(ENTITY_STATES)],
+  imports: [FormsModule, NgSelectModule, NgOptionHighlightModule, HotelManagementSharedModule, RouterModule.forChild(ENTITY_STATES)],
   declarations: [
     BookingComponent,
     BookingDetailComponent,
