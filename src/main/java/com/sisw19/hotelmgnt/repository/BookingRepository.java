@@ -21,8 +21,8 @@ import java.util.Optional;
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Query("SELECT distinct(b.event) FROM Booking b " +
-        "WHERE b.event is not null and b.bookingState='ACTIVE' and b.endDate >= CURRENT_TIME " +
-        "ORDER BY b.event asc")
+        "WHERE b.event is not null AND b.event <> '' AND b.bookingState='ACTIVE' AND b.endDate >= CURRENT_TIME " +
+        "ORDER BY b.event ASC")
     List<String> findExistingEvents();
 
     Page<Booking> findAllByInvoicesNotEmpty(Pageable pageable);

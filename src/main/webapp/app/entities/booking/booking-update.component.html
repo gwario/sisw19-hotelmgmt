@@ -124,11 +124,25 @@
                 <div class="form-row mt-3">
                     <div class="form-group col-md-6">
                         <h6><label jhiTranslate="hotelManagementApp.booking.customer" for="field_customer">Customer</label></h6>
-                        <select class="form-control" id="field_customer" name="customer" formControlName="customerId" (change)="onChangeOccupancy()">
-                            <option [ngValue]="customerOption.id"  *ngFor="let customerOption of customers; trackBy: trackCustomerById">
-                                {{customerOption.id}} - {{customerOption.name}} <span *ngIf="!!customerOption.companyName">({{customerOption.companyName}})</span>
-                            </option>
-                        </select>
+                        <ng-select id="field_customer" formControlName="customer"
+                                   [items]="selectableCustomers$ | async"
+                                   (change)="onChangeOccupancy()"
+                                   [loading]="loadingCustomers"
+                                   [typeahead]="customerFilter$"
+                                   bindLabel="name"
+                                   labelForId="id"
+                                   placeholder="Kunde suchen..."
+                                   typeToSearchText="Tippen. um zu suchen..."
+                                   notFoundText="Kein Kunde gefunden">
+                            <ng-template ng-label-tmp let-item="item">
+                                <span>{{item.id}}</span> - <span>{{item.name}}</span>
+                                <small *ngIf="item.companyName" class="ml-2">{{item.companyName}}</small>
+                            </ng-template>
+                            <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                                <div><span [ngOptionHighlight]="search">{{item.id}}</span> - <span [ngOptionHighlight]="search">{{item.name}}</span></div>
+                                <small *ngIf="item.companyName" [ngOptionHighlight]="search">{{item.companyName}}</small>
+                            </ng-template>
+                        </ng-select>
                     </div>
                     <div class="form-group col-md-2">
                     </div>
@@ -136,7 +150,8 @@
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.event" for="field_event">Event</label> (optional)
                         <ng-select id="field_event" [items]="events" formControlName="event"
                                    [addTag]="true"
-                                   placeholder="Select existing or add new...">
+                                   placeholder="Auswählen oder hinzufügen..."
+                                   addTagText="Neues Event">
                         </ng-select>
                     </div>
                 </div>
@@ -183,14 +198,19 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
-                        <select class="form-control" name="roomToAdd" formControlName="roomToAdd"
-                                [ngModel]="roomToAdd" (ngModelChange)="onAddRoom($event)">
-                            <option [ngValue]="noRoom">Zimmer hinzufügen...</option>
-                            <option [ngValue]="r" *ngFor="let r of availableRooms" [hidden]="isOccupied(r)">
-                                {{r.number}}
-                            </option>
-                        </select>
+                    <div class="col-md-4 pr-3">
+                        <ng-select id="field_roomToAdd" formControlName="roomToAdd"
+                                   [items]="selectableRooms$ | async"
+                                   [ngModel]="roomToAdd"
+                                   (change)="onAddRoom($event)"
+                                   [loading]="loadingRooms"
+                                   [typeahead]="roomFilter$"
+                                   bindLabel="number"
+                                   bindValue="id"
+                                   placeholder="Zimmer hinzufügen..."
+                                   typeToSearchText="Tippen. um zu suchen..."
+                                   notFoundText="Kein Zimmer gefunden">
+                        </ng-select>
                     </div>
                 </div>
 
