@@ -21,6 +21,7 @@
       "id": "Res.-Nr.",
       "discountPercent": "Rabatt",
       "price": "Preis",
+      "totalPrice": "Endpreis",
       "startDate": "Anreise",
       "endDate": "Abreise",
       "stayDuration": "Aufenthalt",

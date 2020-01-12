@@ -21,6 +21,7 @@
       "id": "Booking No.",
       "discountPercent": "Discount",
       "price": "Price",
+      "totalPrice": "Total",
       "startDate": "From",
       "endDate": "To",
       "stayDuration": "Stay",

@@ -11,7 +11,7 @@
                 <jhi-alert-error></jhi-alert-error>
 
                 <div class="form-row">
-                    <div class="form-group col-md-4">
+                    <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
                         <div class="d-flex">
                             <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
@@ -27,7 +27,7 @@
                             </small>
                         </div>
                     </div>
-                    <div class="form-group col-md-4">
+                    <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
                         <div class="d-flex">
                             <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
@@ -43,7 +43,7 @@
                             </small>
                         </div>
                     </div>
-                    <div class="form-group col-md-4">
+                    <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.stayDuration" for="field_durationNights">Aufenthalt</label>
                         <div class="input-group">
                             <input type="number" class="form-control" name="durationNights" id="field_durationNights"
@@ -54,10 +54,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group col-md-4">
+                    <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.cancellationNoticeNights" for="field_cancellationNoticeNights">Cancellation Notice Nights</label>
                         <div class="input-group">
                             <input type="number" class="form-control" name="cancellationNoticeNights" id="field_cancellationNoticeNights"
@@ -79,44 +76,6 @@
                                    [hidden]="!editForm.get('cancellationNoticeNights')?.errors?.number" jhiTranslate="entity.validation.number">
                                 This field should be a number.
                             </small>
-                        </div>
-                    </div>
-                    <div class="form-group col-md-4">
-                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.discountPercent" for="field_discountPercent">Discount</label>
-                        <div class="input-group">
-                            <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
-                                   formControlName="discountPercent" (change)="onChangeOccupancy()"/>
-                            <div class="input-group-append">
-                                <span class="input-group-text">%</span>
-                            </div>
-                        </div>
-                        <div *ngIf="editForm.get('discountPercent').invalid && (editForm.get('discountPercent').dirty || editForm.get('discountPercent').touched)">
-                            <small class="form-text text-danger"
-                                   *ngIf="editForm.get('discountPercent').errors.required" jhiTranslate="entity.validation.required">
-                            This field is required.
-                            </small>
-                            <small class="form-text text-danger"
-                                   *ngIf="editForm.get('discountPercent').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
-                                This field should be at least 0.
-                            </small>
-                            <small class="form-text text-danger"
-                                   *ngIf="editForm.get('discountPercent').errors.max" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }">
-                                This field cannot be more than 100.
-                            </small>
-                            <small class="form-text text-danger"
-                                [hidden]="!editForm.get('discountPercent')?.errors?.number" jhiTranslate="entity.validation.number">
-                                This field should be a number.
-                            </small>
-                        </div>
-                    </div>
-                    <div class="form-group col-md-4">
-                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.price" for="field_price">Price</label>
-                        <div class="input-group">
-                            <input type="number" class="form-control" name="price" id="field_price"
-                                   disabled formControlName="price" />
-                            <div class="input-group-append">
-                                <span class="input-group-text">€</span>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -150,10 +109,8 @@
                             </ng-template>
                         </ng-select>
                     </div>
-                    <div class="form-group col-md-2">
-                    </div>
-                    <div class="form-group col-md-4">
-                        <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.event" for="field_event">Event</label> (optional)
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label" style="margin-bottom: 0.7rem;" jhiTranslate="hotelManagementApp.booking.event" for="field_event">Event</label> (optional)
                         <ng-select id="field_event" formControlName="event"
                                    [items]="events"
                                    [addTag]="true"
@@ -217,6 +174,58 @@
                                 <small *ngIf="r.booked" class="ml-2" jhiTranslate="hotelManagementApp.room.occupied">Occupied</small>
                             </ng-option>
                         </ng-select>
+                    </div>
+                </div>
+
+                <div class="form-row mt-4">
+                    <div class="col-md-12">
+                        <h6><label jhiTranslate="hotelManagementApp.booking.price">Price</label></h6>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span>
+                                    </div>
+                                    <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
+                                           formControlName="discountPercent" (change)="onChangeOccupancy()"/>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="editForm.get('discountPercent').invalid && (editForm.get('discountPercent').dirty || editForm.get('discountPercent').touched)">
+                                    <small class="form-text text-danger"
+                                           *ngIf="editForm.get('discountPercent').errors.required" jhiTranslate="entity.validation.required">
+                                        This field is required.
+                                    </small>
+                                    <small class="form-text text-danger"
+                                           *ngIf="editForm.get('discountPercent').errors.min" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }">
+                                        This field should be at least 0.
+                                    </small>
+                                    <small class="form-text text-danger"
+                                           *ngIf="editForm.get('discountPercent').errors.max" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }">
+                                        This field cannot be more than 100.
+                                    </small>
+                                    <small class="form-text text-danger"
+                                           [hidden]="!editForm.get('discountPercent')?.errors?.number" jhiTranslate="entity.validation.number">
+                                        This field should be a number.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" jhiTranslate="hotelManagementApp.booking.totalPrice">Preis</span>
+                                    </div>
+                                    <input type="number" class="form-control" name="price" id="field_price"
+                                           disabled formControlName="price" />
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
