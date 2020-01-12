@@ -25,6 +25,8 @@ public class DefectDTO implements Serializable {
 
     private Long roomId;
 
+    private String roomNr;
+
     public Long getId() {
         return id;
     }
@@ -63,6 +65,14 @@ public class DefectDTO implements Serializable {
 
     public void setRoomId(Long roomId) {
         this.roomId = roomId;
+    }
+
+    public String getRoomNr() {
+        return roomNr;
+    }
+
+    public void setRoomNr(String roomNr) {
+        this.roomNr = roomNr;
     }
 
     @Override

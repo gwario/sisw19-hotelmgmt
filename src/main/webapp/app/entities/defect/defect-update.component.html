@@ -62,7 +62,7 @@
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.defect.room" for="field_room">Room</label>
                     <select class="form-control" id="field_room" name="room" formControlName="roomId">
                         <option [ngValue]="null"></option>
-                        <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">{{roomOption.id}}</option>
+                        <option [ngValue]="roomOption.id" *ngFor="let roomOption of rooms; trackBy: trackRoomById">{{roomOption.number}}</option>
                     </select>
                     <div *ngIf="editForm.get('roomId').invalid && (editForm.get('roomId').dirty || editForm.get('roomId').touched)">
                         <small class="form-text text-danger"

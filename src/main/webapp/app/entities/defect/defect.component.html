@@ -39,7 +39,7 @@
                 <td>{{defect.discountPercent}}</td>
                 <td>
                     <div *ngIf="defect.roomId">
-                        <a [routerLink]="['/room', defect.roomId , 'view' ]" >{{defect.roomId}}</a>
+                        <a [routerLink]="['/room', defect.roomId , 'view' ]" >{{defect.roomNr}}</a>
                     </div>
                 </td>
                 <td class="text-right">

@@ -6,6 +6,7 @@ export interface IDefect {
   defectState?: DefectState;
   discountPercent?: number;
   roomId?: number;
+  roomNr?: string;
 }
 
 export class Defect implements IDefect {
@@ -14,6 +15,7 @@ export class Defect implements IDefect {
     public description?: string,
     public defectState?: DefectState,
     public discountPercent?: number,
-    public roomId?: number
+    public roomId?: number,
+    public roomNr?: string
   ) {}
 }
