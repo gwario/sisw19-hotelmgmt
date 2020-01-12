@@ -12,6 +12,7 @@ import org.mapstruct.*;
 public interface DefectMapper extends EntityMapper<DefectDTO, Defect> {
 
     @Mapping(source = "room.id", target = "roomId")
+    @Mapping(source = "room.number", target = "roomNr")
     DefectDTO toDto(Defect defect);
 
     @Mapping(source = "roomId", target = "room")

@@ -20,7 +20,7 @@
                 <dt><span jhiTranslate="hotelManagementApp.defect.room">Room</span></dt>
                 <dd>
                     <div *ngIf="defect.roomId">
-                        <a [routerLink]="['/room', defect.roomId, 'view']">{{defect.roomId}}</a>
+                        <a [routerLink]="['/room', defect.roomId, 'view']">{{defect.roomNr}}</a>
                     </div>
                 </dd>
             </dl>
