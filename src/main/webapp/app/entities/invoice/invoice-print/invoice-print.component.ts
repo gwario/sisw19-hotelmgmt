@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IInvoice } from 'app/shared/model/invoice.model';
 import { IBooking } from 'app/shared/model/booking.model';
@@ -11,7 +11,7 @@ import { InvoicePrice } from 'app/shared/model/invoice-price.model';
   templateUrl: './invoice-print.component.html',
   styleUrls: ['./invoice-print.component.scss']
 })
-export class InvoicePrintComponent implements OnInit, OnDestroy {
+export class InvoicePrintComponent implements OnInit, OnDestroy, AfterViewInit {
   public static inPrint: boolean;
   booking: IBooking;
   invoiceId: number;
@@ -33,6 +33,10 @@ export class InvoicePrintComponent implements OnInit, OnDestroy {
         //alert(this.invoice.hotel.hotelAddress);
       });
     });
+  }
+
+  ngAfterViewInit(): void {
+    window.print();
   }
 
   ngOnDestroy(): void {
