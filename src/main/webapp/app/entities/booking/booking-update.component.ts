@@ -80,6 +80,7 @@ export class BookingUpdateComponent implements OnInit {
   }
 
   updateForm(booking: IBooking) {
+    if (!booking.id) return;
     this.editForm.patchValue({
       id: booking.id,
       discountPercent: booking.discountPercent,
