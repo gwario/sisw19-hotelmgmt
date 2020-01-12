@@ -1,0 +1,30 @@
+{
+  "name": "AbsenceReason",
+  "fields": [
+    {
+      "fieldName": "reason",
+      "fieldType": "String",
+      "fieldValidateRules": [
+        "required"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipType": "one-to-many",
+      "otherEntityName": "vacation",
+      "otherEntityRelationshipName": "absenceReason",
+      "relationshipName": "vacations"
+    }
+  ],
+  "changelogDate": "20200107185226",
+  "entityTableName": "absence_reason",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceClass",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "clientRootFolder": "",
+  "applications": "*"
+}

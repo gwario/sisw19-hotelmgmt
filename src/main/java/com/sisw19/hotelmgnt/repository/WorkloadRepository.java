@@ -47,4 +47,14 @@ public interface WorkloadRepository extends JpaRepository<Workload, Long> {
      */
     @Query("select workload from Workload workload where workload.employee.boss.user.id =:user_id or workload.employee.user.id = :user_id")
     Page<Workload> findAllByBoss(@Param("user_id") Long user_id, Pageable pageRequest);
+
+    /**
+     * Find all workloads for a given boss
+     *
+     * @param user_id
+     * @param pageRequest
+     * @return
+     */
+    @Query("select workload from Workload workload where workload.employee.boss.user.id =:user_id or workload.employee.user.id = :user_id")
+    Page<Workload> findAllByBossOrSelf(@Param("user_id") Long user_id, Pageable pageRequest);
 }

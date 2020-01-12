@@ -10,8 +10,8 @@ import com.sisw19.hotelmgnt.repository.VacationRepository;
 import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
 import com.sisw19.hotelmgnt.security.SecurityUtils;
 import com.sisw19.hotelmgnt.service.dto.VacationDTO;
-import com.sisw19.hotelmgnt.service.mapper.VacationMapper;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
+import com.sisw19.hotelmgnt.service.mapper.VacationMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -91,7 +91,7 @@ public class VacationService {
         log.debug("Request to accept Vacation : {}", id);
         Vacation vacation = vacationRepository.getOne(id);
         if(vacation == null){
-          throw new ValidationException("Cannot find the vacation to accept.", "vacation", "no_such_vacation");
+            throw new ValidationException("Cannot find the vacation to accept.", "vacation", "no_such_vacation");
         }
         if (vacation.getStatus() != VacationStatus.REQUESTED){
             throw new ValidationException("This vacation was already reviewed.", "vacation", "bad_status");
@@ -135,6 +135,11 @@ public class VacationService {
      * @return
      */
     private boolean isValidBoss(User user, Vacation vacation){
+
+        if (SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
+            return true;
+        }
+
         if (vacation.getEmployee().getBoss() != null) {
             if (vacation.getEmployee().getBoss().getUser().getId() == user.getId()) {
                 return true;

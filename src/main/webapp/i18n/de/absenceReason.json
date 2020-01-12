@@ -1,0 +1,23 @@
+{
+  "hotelManagementApp": {
+    "absenceReason": {
+      "home": {
+        "title": "Absence Reasons",
+        "createLabel": "Absence Reason erstellen",
+        "createOrEditLabel": "Absence Reason erstellen oder bearbeiten",
+        "notFound": "No Absence Reasons found"
+      },
+      "created": "Absence Reason erstellt mit ID {{ param }}",
+      "updated": "Absence Reason aktualisiert mit ID {{ param }}",
+      "deleted": "Absence Reason gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Absence Reason {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Absence Reason"
+      },
+      "reason": "Reason",
+      "vacations": "Vacations"
+    }
+  }
+}

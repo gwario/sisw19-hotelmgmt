@@ -79,6 +79,9 @@ public class WorkloadService {
      * @return
      */
     private boolean isValidBoss(User user, Workload workload){
+        if (SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
+            return true;
+        }
         log.debug(workload.getEmployee().toString());
         if (workload.getEmployee().getBoss() != null) {
 
@@ -171,6 +174,22 @@ public class WorkloadService {
             .map(workloadMapper::toDto);
     }
 
+
+    /**
+     * Get all by Boss.
+     *
+     * @param pageable the pagination information.
+     * @return the list of entities.
+     */
+    @Transactional(readOnly = true)
+    public Page<WorkloadDTO> findAllByBossOrSelf(Pageable pageable) {
+        log.debug("Request to get all Workloads by Boss");
+        User user = this.getCurrentUser();
+        log.debug("user id {}", user.getId());
+
+        return workloadRepository.findAllByBossOrSelf(user.getId(), pageable)
+            .map(workloadMapper::toDto);
+    }
 
     /**
      * Get one workload by id.

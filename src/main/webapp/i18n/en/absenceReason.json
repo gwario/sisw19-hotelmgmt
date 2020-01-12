@@ -1,0 +1,23 @@
+{
+  "hotelManagementApp": {
+    "absenceReason": {
+      "home": {
+        "title": "Absence Reasons",
+        "createLabel": "Create a new Absence Reason",
+        "createOrEditLabel": "Create or edit a Absence Reason",
+        "notFound": "No Absence Reasons found"
+      },
+      "created": "A new Absence Reason is created with identifier {{ param }}",
+      "updated": "A Absence Reason is updated with identifier {{ param }}",
+      "deleted": "A Absence Reason is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Absence Reason {{ id }}?"
+      },
+      "detail": {
+        "title": "Absence Reason"
+      },
+      "reason": "Reason",
+      "vacations": "Vacations"
+    }
+  }
+}

@@ -29,7 +29,15 @@
             "relationshipName": "employee",
             "otherEntityName": "employee",
             "relationshipType": "many-to-one",
-            "otherEntityField": "id"
+          "otherEntityField": "id",
+          "otherEntityRelationshipName": "vacation"
+        },
+      {
+        "relationshipName": "absenceReason",
+        "otherEntityName": "absenceReason",
+        "relationshipType": "many-to-one",
+        "otherEntityField": "reason",
+        "otherEntityRelationshipName": "vacation"
         }
     ],
     "changelogDate": "20191107185226",
@@ -41,5 +49,7 @@
     "fluentMethods": true,
     "readOnly": false,
     "clientRootFolder": "",
-    "applications": "*"
+  "applications": "*",
+  "searchEngine": false,
+  "databaseType": "sql"
 }

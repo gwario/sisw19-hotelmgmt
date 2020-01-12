@@ -40,6 +40,10 @@ public class Vacation implements Serializable {
     @JsonIgnoreProperties("vacations")
     private Employee employee;
 
+    @ManyToOne
+    @JsonIgnoreProperties("vacations")
+    private AbsenceReason absenceReason;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
         return id;
@@ -99,6 +103,19 @@ public class Vacation implements Serializable {
 
     public void setEmployee(Employee employee) {
         this.employee = employee;
+    }
+
+    public AbsenceReason getAbsenceReason() {
+        return absenceReason;
+    }
+
+    public Vacation absenceReason(AbsenceReason absenceReason) {
+        this.absenceReason = absenceReason;
+        return this;
+    }
+
+    public void setAbsenceReason(AbsenceReason absenceReason) {
+        this.absenceReason = absenceReason;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 

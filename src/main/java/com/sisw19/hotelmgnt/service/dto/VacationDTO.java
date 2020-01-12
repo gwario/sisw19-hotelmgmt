@@ -24,6 +24,10 @@ public class VacationDTO implements Serializable {
 
     private Long employeeId;
 
+    private Long absenceReasonId;
+
+    private String absenceReasonReason;
+
     public Long getId() {
         return id;
     }
@@ -64,6 +68,22 @@ public class VacationDTO implements Serializable {
         this.employeeId = employeeId;
     }
 
+    public Long getAbsenceReasonId() {
+        return absenceReasonId;
+    }
+
+    public void setAbsenceReasonId(Long absenceReasonId) {
+        this.absenceReasonId = absenceReasonId;
+    }
+
+    public String getAbsenceReasonReason() {
+        return absenceReasonReason;
+    }
+
+    public void setAbsenceReasonReason(String absenceReasonReason) {
+        this.absenceReasonReason = absenceReasonReason;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -93,6 +113,8 @@ public class VacationDTO implements Serializable {
             ", endDate='" + getEndDate() + "'" +
             ", status='" + getStatus() + "'" +
             ", employee=" + getEmployeeId() +
+            ", absenceReason=" + getAbsenceReasonId() +
+            ", absenceReason='" + getAbsenceReasonReason() + "'" +
             "}";
     }
 }

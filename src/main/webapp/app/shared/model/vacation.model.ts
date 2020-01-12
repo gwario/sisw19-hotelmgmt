@@ -7,6 +7,8 @@ export interface IVacation {
   endDate?: Moment;
   status?: VacationStatus;
   employeeId?: number;
+  absenceReasonReason?: string;
+  absenceReasonId?: number;
 }
 
 export class Vacation implements IVacation {
@@ -15,6 +17,8 @@ export class Vacation implements IVacation {
     public startDate?: Moment,
     public endDate?: Moment,
     public status?: VacationStatus,
-    public employeeId?: number
+    public employeeId?: number,
+    public absenceReasonReason?: string,
+    public absenceReasonId?: number
   ) {}
 }

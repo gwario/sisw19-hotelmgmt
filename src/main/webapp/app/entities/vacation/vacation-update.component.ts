@@ -13,6 +13,8 @@ import { IVacation, Vacation } from 'app/shared/model/vacation.model';
 import { VacationService } from './vacation.service';
 import { IEmployee } from 'app/shared/model/employee.model';
 import { EmployeeService } from 'app/entities/employee/employee.service';
+import { IAbsenceReason } from 'app/shared/model/absence-reason.model';
+import { AbsenceReasonService } from 'app/entities/absence-reason/absence-reason.service';
 
 @Component({
   selector: 'jhi-vacation-update',
@@ -23,18 +25,22 @@ export class VacationUpdateComponent implements OnInit {
 
   employees: IEmployee[];
 
+  absencereasons: IAbsenceReason[];
+
   editForm = this.fb.group({
     id: [],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     status: [null, [Validators.required]],
-    employeeId: []
+    employeeId: [],
+    absenceReasonId: []
   });
 
   constructor(
     protected jhiAlertService: JhiAlertService,
     protected vacationService: VacationService,
     protected employeeService: EmployeeService,
+    protected absenceReasonService: AbsenceReasonService,
     protected activatedRoute: ActivatedRoute,
     private fb: FormBuilder
   ) {}
@@ -51,6 +57,13 @@ export class VacationUpdateComponent implements OnInit {
         map((response: HttpResponse<IEmployee[]>) => response.body)
       )
       .subscribe((res: IEmployee[]) => (this.employees = res), (res: HttpErrorResponse) => this.onError(res.message));
+    this.absenceReasonService
+      .query()
+      .pipe(
+        filter((mayBeOk: HttpResponse<IAbsenceReason[]>) => mayBeOk.ok),
+        map((response: HttpResponse<IAbsenceReason[]>) => response.body)
+      )
+      .subscribe((res: IAbsenceReason[]) => (this.absencereasons = res), (res: HttpErrorResponse) => this.onError(res.message));
   }
 
   updateForm(vacation: IVacation) {
@@ -59,7 +72,8 @@ export class VacationUpdateComponent implements OnInit {
       startDate: vacation.startDate != null ? vacation.startDate.format(DATE_TIME_FORMAT) : null,
       endDate: vacation.endDate != null ? vacation.endDate.format(DATE_TIME_FORMAT) : null,
       status: vacation.status,
-      employeeId: vacation.employeeId
+      employeeId: vacation.employeeId,
+      absenceReasonId: vacation.absenceReasonId
     });
   }
 
@@ -85,7 +99,8 @@ export class VacationUpdateComponent implements OnInit {
         this.editForm.get(['startDate']).value != null ? moment(this.editForm.get(['startDate']).value, DATE_TIME_FORMAT) : undefined,
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       status: this.editForm.get(['status']).value,
-      employeeId: this.editForm.get(['employeeId']).value
+      employeeId: this.editForm.get(['employeeId']).value,
+      absenceReasonId: this.editForm.get(['absenceReasonId']).value
     };
   }
 
@@ -106,6 +121,10 @@ export class VacationUpdateComponent implements OnInit {
   }
 
   trackEmployeeById(index: number, item: IEmployee) {
+    return item.id;
+  }
+
+  trackAbsenceReasonById(index: number, item: IAbsenceReason) {
     return item.id;
   }
 }

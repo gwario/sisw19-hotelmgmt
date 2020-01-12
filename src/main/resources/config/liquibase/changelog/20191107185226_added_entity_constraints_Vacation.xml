@@ -14,5 +14,11 @@
                                  referencedColumnNames="id"
                                  referencedTableName="employee"/>
 
+        <addForeignKeyConstraint baseColumnNames="absence_reason_id"
+                                 baseTableName="vacation"
+                                 constraintName="fk_vacation_absence_reason_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="absence_reason"/>
+
     </changeSet>
 </databaseChangeLog>

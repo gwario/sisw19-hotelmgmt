@@ -2,14 +2,7 @@
     <h2 id="page-heading">
         <span jhiTranslate="hotelManagementApp.vacation.home.title">Vacations</span>
         <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-vacation"
-                [routerLink]="['/vacation/request']">
-            <fa-icon [icon]="'plus'"></fa-icon>
-            <span jhiTranslate="hotelManagementApp.vacation.home.requestLabel">
-            Request Vacation
-            </span>
-        </button>
-        <button id="jh-manage-entity" class="btn btn-warning float-right jh-create-entity create-vacation"
-                [routerLink]="['/vacation/boss']">
+                [routerLink]="['/vacation/new']">
             <fa-icon [icon]="'plus'"></fa-icon>
             <span jhiTranslate="hotelManagementApp.vacation.home.manageRequests">
             Manage Requests
@@ -31,6 +24,10 @@
             <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.vacation.endDate">End Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="status"><span jhiTranslate="hotelManagementApp.vacation.status">Status</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="employeeId"><span jhiTranslate="hotelManagementApp.vacation.employee">Employee</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col" jhiSortBy="absenceReasonReason"><span
+                    jhiTranslate="hotelManagementApp.vacation.absenceReason">Absence Reason</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
             <th scope="col"></th>
             </tr>
             </thead>
@@ -43,6 +40,11 @@
                 <td>
                     <div *ngIf="vacation.employeeId">
                         <a [routerLink]="['/employee', vacation.employeeId , 'view' ]" >{{vacation.employeeId}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="vacation.absenceReasonId">
+                        <a [routerLink]="['/absence-reason', vacation.absenceReasonId , 'view' ]">{{vacation.absenceReasonReason}}</a>
                     </div>
                 </td>
                 <td class="text-right">

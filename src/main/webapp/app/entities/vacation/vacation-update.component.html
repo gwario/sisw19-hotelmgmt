@@ -63,6 +63,16 @@
                         <option [ngValue]="employeeOption.id" *ngFor="let employeeOption of employees; trackBy: trackEmployeeById">{{employeeOption.name}}</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label class="form-control-label" jhiTranslate="hotelManagementApp.vacation.absenceReason"
+                           for="field_absenceReason">Absence Reason</label>
+                    <select class="form-control" id="field_absenceReason" name="absenceReason"
+                            formControlName="absenceReasonId">
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="absenceReasonOption.id"
+                                *ngFor="let absenceReasonOption of absencereasons; trackBy: trackAbsenceReasonById">{{absenceReasonOption.reason}}</option>
+                    </select>
+                </div>
             </div>
             <div>
                 <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">

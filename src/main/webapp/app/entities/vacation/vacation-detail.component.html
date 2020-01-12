@@ -23,6 +23,12 @@
                         <a [routerLink]="['/employee', vacation.employeeId, 'view']">{{vacation.employeeId}}</a>
                     </div>
                 </dd>
+                <dt><span jhiTranslate="hotelManagementApp.vacation.absenceReason">Absence Reason</span></dt>
+                <dd>
+                    <div *ngIf="vacation.absenceReasonId">
+                        <a [routerLink]="['/absence-reason', vacation.absenceReasonId, 'view']">{{vacation.absenceReasonReason}}</a>
+                    </div>
+                </dd>
             </dl>
 
             <button type="submit"

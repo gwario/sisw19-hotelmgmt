@@ -19,6 +19,7 @@
         "employee": "Employee",
         "vacation": "Vacation",
         "workload": "Workload",
+        "absenceReason": "Absence Reason",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {

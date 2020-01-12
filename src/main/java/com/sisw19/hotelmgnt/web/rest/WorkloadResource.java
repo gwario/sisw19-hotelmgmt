@@ -133,6 +133,21 @@ public class WorkloadResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
+
+    /**
+     * {@code GET  /workloads} : get all the workloads.'where the user is boss or where the work is assigned to him.
+     *
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of workloads in body.
+     */
+    @GetMapping("/workloads/bossOrMine")
+    public ResponseEntity<List<WorkloadDTO>> getWhereIAmBossOrAssignedToMe(Pageable pageable) {
+        log.debug("REST request to get a page of Workloads");
+        Page<WorkloadDTO> page = workloadService.findAllByBossOrSelf(pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
+    }
+
     /**
      * {@code GET  /workloads} : get all the workloads.
      *

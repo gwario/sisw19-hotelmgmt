@@ -21,7 +21,8 @@
       "startDate": "Start Date",
       "endDate": "End Date",
       "status": "Status",
-      "employee": "Employee"
+      "employee": "Employee",
+      "absenceReason": "Absence Reason"
     }
   }
 }
