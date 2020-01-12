@@ -20,9 +20,12 @@ export interface IEmployee {
   email?: string;
   address?: string;
   userId?: number;
+  userName?: string;
+  userEmail?: string;
   employees?: IEmployee[];
   vacations?: IVacation[];
   workloads?: IWorkload[];
+  bossName?: string;
   bossId?: number;
 }
 
@@ -42,9 +45,12 @@ export class Employee implements IEmployee {
     public email?: string,
     public address?: string,
     public userId?: number,
+    public userName?: string,
+    public userEmail?: string,
     public employees?: IEmployee[],
     public vacations?: IVacation[],
     public workloads?: IWorkload[],
-    public bossId?: number
+    public bossId?: number,
+    public bossName?: string
   ) {}
 }
