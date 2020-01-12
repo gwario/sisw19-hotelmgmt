@@ -44,7 +44,7 @@
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
                     <dd>
-                        <div *ngIf="invoice.hotelAddress"></div>
+                        <div *ngIf="invoice.hotelAddress">{{invoice.hotelAddress}}</div>
                     </dd>
                 </dl>
                 <dl class="row-md jh-entity-details">
@@ -55,13 +55,13 @@
                     <dt><span jhiTranslate="hotelManagementApp.booking.price">Price</span></dt>
                     <dd><span>{{invoice.prices[invoice.prices.length-1].price | currency:'EUR'}}</span></dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span></dt>
-                    <dd><span>{{booking.discountPercent + '%'}}</span></dd>
+                    <dd><span>{{invoice.discountPercent + '%'}}</span></dd>
                 </dl>
                 <dl class="row-md jh-entity-details">
                     <dt><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span></dt>
-                    <dd><span>{{booking.customer.name}}</span></dd>
+                    <dd><span>{{invoice.customerName}}</span></dd>
                     <dt><span jhiTranslate="hotelManagementApp.customer.billingAddress">Billing Address</span></dt>
-                    <dd><span>{{booking.customer.billingAddress}}</span></dd>
+                    <dd><span>{{invoice.customerAddress}}</span></dd>
                 </dl>
             </div>
 

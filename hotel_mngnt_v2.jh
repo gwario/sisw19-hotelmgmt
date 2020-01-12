@@ -52,7 +52,8 @@ entity Invoice {
     endDate ZonedDateTime required,
     durationNights Integer required,
     invoiceState State required,
-    price BigDecimal required min(0)
+    price BigDecimal required min(0),
+    discountPercent Double required  min(0) max(100)
 }
 
 enum State {

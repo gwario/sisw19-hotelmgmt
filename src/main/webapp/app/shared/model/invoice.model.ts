@@ -17,6 +17,7 @@ export interface IInvoice {
   invoiceState?: State;
   prices?: InvoicePrice[];
   rooms?: RoomReservationInformation[];
+  discountPercent?: number;
 }
 
 export class Invoice implements IInvoice {
@@ -32,6 +33,7 @@ export class Invoice implements IInvoice {
     public durationNights?: number,
     public invoiceState?: State,
     public prices?: InvoicePrice[],
-    public rooms?: RoomReservationInformation[]
+    public rooms?: RoomReservationInformation[],
+    public discountPercent?: number
   ) {}
 }

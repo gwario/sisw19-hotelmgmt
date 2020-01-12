@@ -3,7 +3,6 @@ package com.sisw19.hotelmgnt.service.dto;
 import java.time.ZonedDateTime;
 import javax.validation.constraints.*;
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
@@ -52,7 +51,10 @@ public class InvoiceDTO implements Serializable {
     @NotNull
     private List<RoomReservationInformation> rooms;
 
-    private HotelDTO hotel;
+    @NotNull
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    private Double discountPercent;
 
     public Long getId() {
         return id;
@@ -168,6 +170,7 @@ public class InvoiceDTO implements Serializable {
             ", endDate='" + getEndDate() + "'" +
             ", durationNights=" + getDurationNights() +
             ", invoiceState='" + getInvoiceState() + "'" +
+            ", discountPercent='" + getDiscountPercent() + "'" +
             "}";
     }
 
@@ -185,5 +188,13 @@ public class InvoiceDTO implements Serializable {
 
     public void setRooms(List<RoomReservationInformation> rooms) {
         this.rooms = rooms;
+    }
+
+    public Double getDiscountPercent() {
+        return discountPercent;
+    }
+
+    public void setDiscountPercent(Double discountPercent) {
+        this.discountPercent = discountPercent;
     }
 }

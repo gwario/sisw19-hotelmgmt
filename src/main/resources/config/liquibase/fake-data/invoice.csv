@@ -1,11 +1,11 @@
-id;hotel_address;customer_address;customer_name;customer_gender;invoice_date;start_date;end_date;duration_nights;invoice_state;price
-1;incubate;interfaces;Garden Dale Wallis and Futuna;OTHER;2020-01-11T16:30:28;2020-01-12T12:25:31;2020-01-12T07:09:05;3734;ACTIVE;36019
-2;Plastic South Georgia and the South Sandwich Islands;composite Orchestrator Club;Intelligent Granite Shirt Peru deposit;FEMALE;2020-01-12T12:10:18;2020-01-11T18:04:23;2020-01-12T03:35:08;27083;ACTIVE;2535
-3;Brand;infomediaries Som Rustic Frozen Keyboard;Enterprise-wide Benin;FEMALE;2020-01-12T00:45:24;2020-01-11T19:26:53;2020-01-11T21:23:12;55435;CANCELLED;24773
-4;strategic hack;leading-edge;Ergonomic Steel Gloves;MALE;2020-01-11T18:50:12;2020-01-12T01:21:31;2020-01-11T17:47:30;47347;CANCELLED;39850
-5;Personal Loan Account;HTTP explicit;Personal Loan Account;MALE;2020-01-11T20:44:32;2020-01-12T09:14:49;2020-01-11T22:22:37;7056;ACTIVE;94023
-6;North Dakota incubate deposit;haptic parsing;revolutionize Branding;OTHER;2020-01-12T04:06:11;2020-01-12T12:43:12;2020-01-12T12:13:20;9444;CANCELLED;84487
-7;Garden open-source hybrid;Solomon Islands Dollar;Personal Loan Account HTTP;OTHER;2020-01-12T02:59:39;2020-01-11T19:08:34;2020-01-11T23:30:47;80683;CANCELLED;37201
-8;quantify;JSON Texas;bandwidth;OTHER;2020-01-12T00:20:01;2020-01-12T01:01:53;2020-01-12T01:14:24;82645;CANCELLED;38920
-9;Industrial;bypassing granular Usability;Applications Missouri deposit;MALE;2020-01-11T23:52:07;2020-01-11T21:01:01;2020-01-12T08:03:07;75237;ACTIVE;49442
-10;Tasty Rubber Car mindshare EXE;bandwidth Liaison;program Auto Loan Account Refined;FEMALE;2020-01-12T07:48:56;2020-01-12T11:24:39;2020-01-12T03:38:16;82186;ACTIVE;98663
+id;hotel_address;customer_address;customer_name;customer_gender;invoice_date;start_date;end_date;duration_nights;invoice_state;price;discount_percent
+1;incubate;interfaces;Garden Dale Wallis and Futuna;MALE;2020-01-11T17:31:05;2020-01-12T13:26:07;2020-01-12T08:09:41;3734;ACTIVE;36019;54
+2;interface;compress lavender Investment Account;backing up;MALE;2020-01-12T01:11:32;2020-01-11T21:22:46;2020-01-11T22:52:09;13835;CANCELLED;4106;80
+3;global mindshare;Ameliorated;Brand;FEMALE;2020-01-12T03:33:04;2020-01-12T08:09:42;2020-01-12T08:24:45;54922;ACTIVE;66019;94
+4;invoice;alarm Jamaica;system Gorgeous Rubber Pants;OTHER;2020-01-12T13:49:19;2020-01-12T05:57:45;2020-01-12T11:22:54;9179;CANCELLED;31141;86
+5;Colombian Peso Unidad de Valor Real Bridge Handmade;online e-business;systems integrate;FEMALE;2020-01-12T07:54:22;2020-01-12T05:10:37;2020-01-12T13:48:00;62585;ACTIVE;16293;62
+6;Web;Outdoors New York Data;Jamaican Dollar North Carolina;OTHER;2020-01-12T01:04:22;2020-01-11T18:28:20;2020-01-11T15:34:21;62593;ACTIVE;20668;19
+7;Intelligent Wooden Shirt;Ergonomic Rubber Chicken;Handcrafted Plastic Shirt quantifying;MALE;2020-01-12T07:54:39;2020-01-12T07:24:11;2020-01-12T02:15:46;11816;ACTIVE;73507;42
+8;Specialist China deliverables;multi-byte Producer;Cotton Robust;OTHER;2020-01-11T17:33:57;2020-01-12T08:26:28;2020-01-12T03:52:18;67984;CANCELLED;53432;51
+9;navigating encoding;Fantastic Small Frozen Salad bypassing;time-frame Quality;OTHER;2020-01-12T11:58:00;2020-01-12T07:07:50;2020-01-11T23:42:32;32866;ACTIVE;79157;78
+10;Wooden Optimization Associate;Austria mindshare EXE;bandwidth Liaison;FEMALE;2020-01-12T12:08:56;2020-01-12T03:56:29;2020-01-11T21:20:40;22257;CANCELLED;89189;71

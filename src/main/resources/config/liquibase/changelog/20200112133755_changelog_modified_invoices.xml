@@ -37,6 +37,9 @@
                 <constraints nullable="false"/>
             </column>
             <column name="booking_id" type="BIGINT"/>
+            <column name="discount_percent" type="double">
+                <constraints nullable="false" />
+            </column>
         </createTable>
     </changeSet>
     <changeSet author="admin (generated)" id="1578836278374-8">

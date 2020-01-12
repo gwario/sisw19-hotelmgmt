@@ -5,7 +5,6 @@ import javax.persistence.*;
 import javax.validation.constraints.*;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +70,12 @@ public class Invoice implements Serializable {
 
     @ElementCollection
     private List<RoomReservationInformation> rooms = new ArrayList<>();
+
+    @NotNull
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    @Column(name = "discount_percent", nullable = false)
+    private Double discountPercent;
 
     @ManyToOne
     @JsonIgnoreProperties("invoices")
@@ -245,6 +250,7 @@ public class Invoice implements Serializable {
             ", endDate='" + getEndDate() + "'" +
             ", durationNights=" + getDurationNights() +
             ", invoiceState='" + getInvoiceState() + "'" +
+            ", discountPercent=" + getDiscountPercent() +
             "}";
     }
 
@@ -269,5 +275,13 @@ public class Invoice implements Serializable {
 
     public void setRooms(List<RoomReservationInformation> rooms) {
         this.rooms = rooms;
+    }
+
+    public Double getDiscountPercent() {
+        return discountPercent;
+    }
+
+    public void setDiscountPercent(Double discountPercent) {
+        this.discountPercent = discountPercent;
     }
 }

@@ -2,18 +2,18 @@
     <div class="page-content">
         <div class="header">
             <div
-                class="customer new-line">{{getGenderText() + ' ' + booking.customer.name + '\n'}}{{formatBillingAddress()}}
+                class="customer new-line">{{getGenderText() + ' ' + invoice.customerName + '\n'}}{{formatBillingAddress()}}
             </div>
             <div class="hotel new-line">
                 <img class="logo" src="../../../../content/images/Logo.png">
-                {{invoice.hotel.hotelAddress}}
+                {{invoice.hotelAddress}}
             </div>
         </div>
         <div class="body">
             <div class="text-right">{{invoice.invoiceDate | date:'short'}}</div>
             <div class="bold">{{('hotelManagementApp.invoice.detail.title' | translate) + ' #' + invoice.id}}</div>
             <div
-                [innerHTML]="'hotelManagementApp.invoice.print.salutation' | translate:{gender:getGenderText(), customer:booking.customer.name}">
+                [innerHTML]="'hotelManagementApp.invoice.print.salutation' | translate:{gender:getGenderText(), customer:invoice.customerName}">
             </div>
             <div [innerHTML]="'hotelManagementApp.invoice.print.text' | translate"></div>
 
@@ -33,9 +33,9 @@
                     <tr *ngFor="let price of filteredPrices()">
                         <ng-container *ngIf="shouldShowRoomInfo(price.roomNumber); else emptyData">
                             <td class="center">{{price.roomNumber}}</td>
-                            <td class="center">{{booking.startDate | date:'shortDate'}}</td>
-                            <td class="center">{{booking.endDate | date:'shortDate'}}</td>
-                            <td class="center">{{booking.durationNights}}</td>
+                            <td class="center">{{invoice.startDate | date:'shortDate'}}</td>
+                            <td class="center">{{invoice.endDate | date:'shortDate'}}</td>
+                            <td class="center">{{invoice.durationNights}}</td>
                         </ng-container>
                         <ng-template #emptyData>
                             <td></td>

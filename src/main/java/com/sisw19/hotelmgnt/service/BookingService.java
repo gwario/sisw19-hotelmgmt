@@ -425,6 +425,7 @@ public class BookingService {
         Period period = Period.between(invoice.getStartDate().toLocalDate(), invoice.getEndDate().toLocalDate());
         invoice.setDurationNights(period.getDays());
         invoice.setRooms(new ArrayList<>(roomReserverationInformationMapper.roomOccupationsToReservationInformations(booking.getRooms())));
+        invoice.setDiscountPercent(booking.getDiscountPercent());
 
         Customer customer = booking.getCustomer();
         invoice.setCustomerAddress(customer.getBillingAddress());
@@ -466,6 +467,7 @@ public class BookingService {
 
         invoice.setPrices(prices);
         invoice.setBooking(booking);
+        invoice.setDiscountPercent(booking.getDiscountPercent());
         List<Invoice> invoices = booking.getInvoices();
 
         // Set previous invoice to 'CANCELLED' state
