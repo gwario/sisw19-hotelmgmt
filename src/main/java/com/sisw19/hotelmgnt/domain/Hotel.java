@@ -30,9 +30,6 @@ public class Hotel implements Serializable {
     @Column(name = "default_cancellation_notice_nights", nullable = false)
     private Integer defaultCancellationNoticeNights;
 
-    @OneToMany(mappedBy = "hotel")
-    private Set<Invoice> invoices = new HashSet<>();
-
     // jhipster-needle-entity-add-field - JHipster will add fields here, do not remove
     public Long getId() {
         return id;
@@ -66,31 +63,6 @@ public class Hotel implements Serializable {
 
     public void setDefaultCancellationNoticeNights(Integer defaultCancellationNoticeNights) {
         this.defaultCancellationNoticeNights = defaultCancellationNoticeNights;
-    }
-
-    public Set<Invoice> getInvoices() {
-        return invoices;
-    }
-
-    public Hotel invoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
-        return this;
-    }
-
-    public Hotel addInvoice(Invoice invoice) {
-        this.invoices.add(invoice);
-        invoice.setHotel(this);
-        return this;
-    }
-
-    public Hotel removeInvoice(Invoice invoice) {
-        this.invoices.remove(invoice);
-        invoice.setHotel(null);
-        return this;
-    }
-
-    public void setInvoices(Set<Invoice> invoices) {
-        this.invoices = invoices;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 

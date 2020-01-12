@@ -18,14 +18,7 @@
             "fieldValidateRulesMin": 0
         }
     ],
-    "relationships": [
-        {
-            "relationshipType": "one-to-many",
-            "otherEntityName": "invoice",
-            "otherEntityRelationshipName": "hotel",
-            "relationshipName": "invoice"
-        }
-    ],
+    "relationships": [],
     "changelogDate": "20191107185223",
     "entityTableName": "hotel",
     "dto": "mapstruct",

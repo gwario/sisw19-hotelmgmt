@@ -14,11 +14,5 @@
                                  referencedColumnNames="id"
                                  referencedTableName="booking"/>
 
-        <addForeignKeyConstraint baseColumnNames="hotel_id"
-                                 baseTableName="invoice"
-                                 constraintName="fk_invoice_hotel_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="hotel"/>
-
     </changeSet>
 </databaseChangeLog>

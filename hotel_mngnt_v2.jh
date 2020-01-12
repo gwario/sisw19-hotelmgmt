@@ -43,7 +43,14 @@ entity Booking {
 @service(serviceClass)
 @dto(mapstruct)
 entity Invoice {
+    hotelAddress String required,
+    customerAddress String required,
+    customerName String required,
+    customerGender Gender required,
    	invoiceDate ZonedDateTime required,
+    startDate ZonedDateTime required,
+    endDate ZonedDateTime required,
+    durationNights Integer required,
     invoiceState State required,
     price BigDecimal required min(0)
 }
@@ -117,9 +124,7 @@ relationship ManyToOne {
     Booking{customer} to Customer
 }
 
-
 relationship OneToMany {
-	Hotel to Invoice{hotel},
     Room{defects} to Defect,
     Employee to Employee{boss},
     Employee{vacations} to Vacation,

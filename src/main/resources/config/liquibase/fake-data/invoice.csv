@@ -1,11 +1,11 @@
-id;invoice_date;invoice_state;price
-1;2020-01-10T01:49:42;CANCELLED;4522
-2;2020-01-09T17:06:35;ACTIVE;74732
-3;2020-01-10T09:39:55;ACTIVE;28093
-4;2020-01-10T01:36:32;CANCELLED;16526
-5;2020-01-10T14:23:18;CANCELLED;77224
-6;2020-01-10T06:42:02;CANCELLED;1407
-7;2020-01-09T20:36:25;ACTIVE;72900
-8;2020-01-09T21:12:49;CANCELLED;91495
-9;2020-01-09T19:27:48;ACTIVE;32518
-10;2020-01-10T00:11:45;CANCELLED;38292
+id;hotel_address;customer_address;customer_name;customer_gender;invoice_date;start_date;end_date;duration_nights;invoice_state;price
+1;incubate;interfaces;Garden Dale Wallis and Futuna;OTHER;2020-01-11T16:30:28;2020-01-12T12:25:31;2020-01-12T07:09:05;3734;ACTIVE;36019
+2;Plastic South Georgia and the South Sandwich Islands;composite Orchestrator Club;Intelligent Granite Shirt Peru deposit;FEMALE;2020-01-12T12:10:18;2020-01-11T18:04:23;2020-01-12T03:35:08;27083;ACTIVE;2535
+3;Brand;infomediaries Som Rustic Frozen Keyboard;Enterprise-wide Benin;FEMALE;2020-01-12T00:45:24;2020-01-11T19:26:53;2020-01-11T21:23:12;55435;CANCELLED;24773
+4;strategic hack;leading-edge;Ergonomic Steel Gloves;MALE;2020-01-11T18:50:12;2020-01-12T01:21:31;2020-01-11T17:47:30;47347;CANCELLED;39850
+5;Personal Loan Account;HTTP explicit;Personal Loan Account;MALE;2020-01-11T20:44:32;2020-01-12T09:14:49;2020-01-11T22:22:37;7056;ACTIVE;94023
+6;North Dakota incubate deposit;haptic parsing;revolutionize Branding;OTHER;2020-01-12T04:06:11;2020-01-12T12:43:12;2020-01-12T12:13:20;9444;CANCELLED;84487
+7;Garden open-source hybrid;Solomon Islands Dollar;Personal Loan Account HTTP;OTHER;2020-01-12T02:59:39;2020-01-11T19:08:34;2020-01-11T23:30:47;80683;CANCELLED;37201
+8;quantify;JSON Texas;bandwidth;OTHER;2020-01-12T00:20:01;2020-01-12T01:01:53;2020-01-12T01:14:24;82645;CANCELLED;38920
+9;Industrial;bypassing granular Usability;Applications Missouri deposit;MALE;2020-01-11T23:52:07;2020-01-11T21:01:01;2020-01-12T08:03:07;75237;ACTIVE;49442
+10;Tasty Rubber Car mindshare EXE;bandwidth Liaison;program Auto Loan Account Refined;FEMALE;2020-01-12T07:48:56;2020-01-12T11:24:39;2020-01-12T03:38:16;82186;ACTIVE;98663
