@@ -28,15 +28,15 @@
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.startDate">Start date</span></dt>
                     <dd>
-                        <span>{{booking.startDate | date:'short'}}</span>
+                        <span>{{invoice.startDate | date:'short'}}</span>
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.endDate">End date</span></dt>
                     <dd>
-                        <span>{{booking.endDate | date:'short'}}</span>
+                        <span>{{invoice.endDate | date:'short'}}</span>
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.stayDuration">Duration</span></dt>
                     <dd>
-                        <span>{{booking.durationNights + ' ' + ('hotelManagementApp.booking.durationNights' | translate)}}</span>
+                        <span>{{invoice.durationNights + ' ' + ('hotelManagementApp.booking.durationNights' | translate)}}</span>
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.invoice.invoiceDate">Invoice Date</span></dt>
                     <dd>
@@ -44,26 +44,24 @@
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.invoice.hotel">Hotel</span></dt>
                     <dd>
-                        <div *ngIf="invoice.hotel">
-                            <a [routerLink]="['/hotel', invoice.hotel.id, 'view']">{{invoice.hotel.hotelAddress}}</a>
-                        </div>
+                        <div *ngIf="invoice.hotelAddress">{{invoice.hotelAddress}}</div>
                     </dd>
                 </dl>
                 <dl class="row-md jh-entity-details">
                     <dt><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span></dt>
-                    <dd *ngFor="let room of booking.rooms">
-                        <span>{{room.room.number + ' (' + room.numberAdults + ' ' + ('hotelManagementApp.roomOccupancy.numberAdults' | translate) + ', ' + room.numberChildren + ' ' + ('hotelManagementApp.roomOccupancy.numberChildren' | translate) + ')'}}</span>
+                    <dd *ngFor="let room of invoice.rooms">
+                        <span>{{room.roomNumber + ' (' + room.numberAdults + ' ' + ('hotelManagementApp.roomOccupancy.numberAdults' | translate) + ', ' + room.numberChildren + ' ' + ('hotelManagementApp.roomOccupancy.numberChildren' | translate) + ')'}}</span>
                     </dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.price">Price</span></dt>
-                    <dd><span>{{booking.price | currency:'EUR'}}</span></dd>
+                    <dd><span>{{invoice.prices[invoice.prices.length-1].price | currency:'EUR'}}</span></dd>
                     <dt><span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span></dt>
-                    <dd><span>{{booking.discountPercent + '%'}}</span></dd>
+                    <dd><span>{{invoice.discountPercent + '%'}}</span></dd>
                 </dl>
                 <dl class="row-md jh-entity-details">
                     <dt><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span></dt>
-                    <dd><span>{{booking.customer.name}}</span></dd>
+                    <dd><span>{{invoice.customerName}}</span></dd>
                     <dt><span jhiTranslate="hotelManagementApp.customer.billingAddress">Billing Address</span></dt>
-                    <dd><span>{{booking.customer.billingAddress}}</span></dd>
+                    <dd><span>{{invoice.customerAddress}}</span></dd>
                 </dl>
             </div>
 

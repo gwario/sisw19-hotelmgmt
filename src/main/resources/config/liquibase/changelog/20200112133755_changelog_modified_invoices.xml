@@ -1,0 +1,78 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+    <changeSet author="admin (generated)" id="1578836278374-7">
+        <dropTable tableName="invoice"/>
+        <createTable tableName="invoice">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true" primaryKeyName="invoicePK"/>
+            </column>
+            <column name="customer_address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_gender" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration_nights" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hotel_address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="invoice_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="invoice_state" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="booking_id" type="BIGINT"/>
+            <column name="discount_percent" type="double">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="admin (generated)" id="1578836278374-8">
+        <createTable tableName="invoice_prices">
+            <column name="invoice_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="discount_percent" type="DECIMAL(19, 2)"/>
+            <column name="note" type="VARCHAR(255)"/>
+            <column name="price" type="DECIMAL(19, 2)"/>
+            <column name="room_number" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="admin (generated)" id="1578836278374-9">
+        <createTable tableName="invoice_rooms">
+            <column name="invoice_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="number_adults" type="INT"/>
+            <column name="number_children" type="INT"/>
+            <column name="room_number" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="admin (generated)" id="1578836278374-30">
+        <addForeignKeyConstraint baseColumnNames="invoice_id" baseTableName="invoice_prices"
+                                 constraintName="FKbpcw5b7ax8aisy05ovpb303n4" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="invoice"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="admin (generated)" id="1578836278374-36">
+        <addForeignKeyConstraint baseColumnNames="invoice_id" baseTableName="invoice_rooms"
+                                 constraintName="FKkj6ndr4n9x2x290k1wlenlays" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="invoice"
+                                 validate="true"/>
+    </changeSet>
+</databaseChangeLog>

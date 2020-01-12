@@ -1,5 +1,4 @@
 package com.sisw19.hotelmgnt.domain;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import javax.persistence.*;
@@ -9,6 +8,8 @@ import java.io.Serializable;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
@@ -27,8 +28,37 @@ public class Invoice implements Serializable {
     private Long id;
 
     @NotNull
+    @Column(name = "hotel_address", nullable = false)
+    private String hotelAddress;
+
+    @NotNull
+    @Column(name = "customer_address", nullable = false)
+    private String customerAddress;
+
+    @NotNull
+    @Column(name = "customer_name", nullable = false)
+    private String customerName;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "customer_gender", nullable = false)
+    private Gender customerGender;
+
+    @NotNull
     @Column(name = "invoice_date", nullable = false)
     private ZonedDateTime invoiceDate;
+
+    @NotNull
+    @Column(name = "start_date", nullable = false)
+    private ZonedDateTime startDate;
+
+    @NotNull
+    @Column(name = "end_date", nullable = false)
+    private ZonedDateTime endDate;
+
+    @NotNull
+    @Column(name = "duration_nights", nullable = false)
+    private Integer durationNights;
 
     @NotNull
     @Enumerated(EnumType.STRING)
@@ -38,10 +68,15 @@ public class Invoice implements Serializable {
     @ElementCollection
     private List<InvoicePrice> prices = new ArrayList<>();
 
-    @ManyToOne
-    private Hotel hotel;
+    @ElementCollection
+    private List<RoomReservationInformation> rooms = new ArrayList<>();
 
     @NotNull
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    @Column(name = "discount_percent", nullable = false)
+    private Double discountPercent;
+
     @ManyToOne
     @JsonIgnoreProperties("invoices")
     private Booking booking;
@@ -53,6 +88,58 @@ public class Invoice implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getHotelAddress() {
+        return hotelAddress;
+    }
+
+    public Invoice hotelAddress(String hotelAddress) {
+        this.hotelAddress = hotelAddress;
+        return this;
+    }
+
+    public void setHotelAddress(String hotelAddress) {
+        this.hotelAddress = hotelAddress;
+    }
+
+    public String getCustomerAddress() {
+        return customerAddress;
+    }
+
+    public Invoice customerAddress(String customerAddress) {
+        this.customerAddress = customerAddress;
+        return this;
+    }
+
+    public void setCustomerAddress(String customerAddress) {
+        this.customerAddress = customerAddress;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public Invoice customerName(String customerName) {
+        this.customerName = customerName;
+        return this;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public Gender getCustomerGender() {
+        return customerGender;
+    }
+
+    public Invoice customerGender(Gender customerGender) {
+        this.customerGender = customerGender;
+        return this;
+    }
+
+    public void setCustomerGender(Gender customerGender) {
+        this.customerGender = customerGender;
     }
 
     public ZonedDateTime getInvoiceDate() {
@@ -68,6 +155,45 @@ public class Invoice implements Serializable {
         this.invoiceDate = invoiceDate;
     }
 
+    public ZonedDateTime getStartDate() {
+        return startDate;
+    }
+
+    public Invoice startDate(ZonedDateTime startDate) {
+        this.startDate = startDate;
+        return this;
+    }
+
+    public void setStartDate(ZonedDateTime startDate) {
+        this.startDate = startDate;
+    }
+
+    public ZonedDateTime getEndDate() {
+        return endDate;
+    }
+
+    public Invoice endDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
+        return this;
+    }
+
+    public void setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
+    }
+
+    public Integer getDurationNights() {
+        return durationNights;
+    }
+
+    public Invoice durationNights(Integer durationNights) {
+        this.durationNights = durationNights;
+        return this;
+    }
+
+    public void setDurationNights(Integer durationNights) {
+        this.durationNights = durationNights;
+    }
+
     public State getInvoiceState() {
         return invoiceState;
     }
@@ -81,17 +207,17 @@ public class Invoice implements Serializable {
         this.invoiceState = invoiceState;
     }
 
-    public Hotel getHotel() {
-        return hotel;
+    public Booking getBooking() {
+        return booking;
     }
 
-    public Invoice hotel(Hotel hotel) {
-        this.hotel = hotel;
+    public Invoice booking(Booking booking) {
+        this.booking = booking;
         return this;
     }
 
-    public void setHotel(Hotel hotel) {
-        this.hotel = hotel;
+    public void setBooking(Booking booking) {
+        this.booking = booking;
     }
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here, do not remove
 
@@ -115,8 +241,16 @@ public class Invoice implements Serializable {
     public String toString() {
         return "Invoice{" +
             "id=" + getId() +
+            ", hotelAddress='" + getHotelAddress() + "'" +
+            ", customerAddress='" + getCustomerAddress() + "'" +
+            ", customerName='" + getCustomerName() + "'" +
+            ", customerGender='" + getCustomerGender() + "'" +
             ", invoiceDate='" + getInvoiceDate() + "'" +
+            ", startDate='" + getStartDate() + "'" +
+            ", endDate='" + getEndDate() + "'" +
+            ", durationNights=" + getDurationNights() +
             ", invoiceState='" + getInvoiceState() + "'" +
+            ", discountPercent=" + getDiscountPercent() +
             "}";
     }
 
@@ -135,11 +269,19 @@ public class Invoice implements Serializable {
         this.prices = prices;
     }
 
-    public Booking getBooking() {
-        return booking;
+    public List<RoomReservationInformation> getRooms() {
+        return rooms;
     }
 
-    public void setBooking(Booking booking) {
-        this.booking = booking;
+    public void setRooms(List<RoomReservationInformation> rooms) {
+        this.rooms = rooms;
+    }
+
+    public Double getDiscountPercent() {
+        return discountPercent;
+    }
+
+    public void setDiscountPercent(Double discountPercent) {
+        this.discountPercent = discountPercent;
     }
 }

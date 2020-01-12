@@ -35,7 +35,6 @@ export class BookingComponent implements OnInit, OnDestroy {
 
   constructor(
     protected bookingService: BookingService,
-    protected invoiceService: InvoiceService,
     protected parseLinks: JhiParseLinks,
     protected accountService: AccountService,
     protected activatedRoute: ActivatedRoute,

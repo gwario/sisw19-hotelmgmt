@@ -15,10 +15,12 @@ import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.Period;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import com.sisw19.hotelmgnt.service.mapper.RoomReserverationInformationMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -45,6 +47,7 @@ public class BookingService {
     private final HotelRepository hotelRepository;
 
     private final BookingMapper bookingMapper;
+    private final RoomReserverationInformationMapper roomReserverationInformationMapper;
 
     public BookingService(BookingRepository bookingRepository,
                           CustomerRepository customerRepository,
@@ -52,7 +55,8 @@ public class BookingService {
                           InvoiceRepository invoiceRepository,
                           RoomRepository roomRepository,
                           HotelRepository hotelRepository,
-                          BookingMapper bookingMapper) {
+                          BookingMapper bookingMapper,
+                          RoomReserverationInformationMapper roomReserverationInformationMapper) {
         this.bookingRepository = bookingRepository;
         this.invoiceRepository = invoiceRepository;
         this.customerRepository = customerRepository;
@@ -60,6 +64,7 @@ public class BookingService {
         this.roomRepository = roomRepository;
         this.hotelRepository = hotelRepository;
         this.bookingMapper = bookingMapper;
+        this.roomReserverationInformationMapper = roomReserverationInformationMapper;
     }
 
     /**
@@ -412,9 +417,20 @@ public class BookingService {
 
         // It would have been better to have a "Hotel" field for bookings...
         Hotel hotel = this.hotelRepository.findAll().get(0);
-        invoice.setHotel(hotel);
+        invoice.setHotelAddress(hotel.getHotelAddress());
 
         Booking booking = bookingRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Booking " + id));
+        invoice.setStartDate(booking.getStartDate());
+        invoice.setEndDate(booking.getEndDate());
+        Period period = Period.between(invoice.getStartDate().toLocalDate(), invoice.getEndDate().toLocalDate());
+        invoice.setDurationNights(period.getDays());
+        invoice.setRooms(new ArrayList<>(roomReserverationInformationMapper.roomOccupationsToReservationInformations(booking.getRooms())));
+        invoice.setDiscountPercent(booking.getDiscountPercent());
+
+        Customer customer = booking.getCustomer();
+        invoice.setCustomerAddress(customer.getBillingAddress());
+        invoice.setCustomerGender(customer.getGender());
+        invoice.setCustomerName(customer.getName());
 
         List<BillPosition> bill = getDetailedPrice(booking);
         List<InvoicePrice> prices = bill.stream().map(billPosition -> {
@@ -451,6 +467,7 @@ public class BookingService {
 
         invoice.setPrices(prices);
         invoice.setBooking(booking);
+        invoice.setDiscountPercent(booking.getDiscountPercent());
         List<Invoice> invoices = booking.getInvoices();
 
         // Set previous invoice to 'CANCELLED' state

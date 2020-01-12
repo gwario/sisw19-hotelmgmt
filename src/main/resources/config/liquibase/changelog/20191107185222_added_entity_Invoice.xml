@@ -15,7 +15,28 @@
             <column name="id" type="bigint" autoIncrement="${autoIncrement}">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
+            <column name="hotel_address" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="customer_address" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="customer_name" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="customer_gender" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
             <column name="invoice_date" type="datetime">
+                <constraints nullable="false" />
+            </column>
+            <column name="start_date" type="datetime">
+                <constraints nullable="false" />
+            </column>
+            <column name="end_date" type="datetime">
+                <constraints nullable="false" />
+            </column>
+            <column name="duration_nights" type="integer">
                 <constraints nullable="false" />
             </column>
             <column name="invoice_state" type="varchar(255)">
@@ -24,15 +45,17 @@
             <column name="price" type="decimal(21,2)">
                 <constraints nullable="false" />
             </column>
-            <column name="booking_id" type="bigint">
-                <constraints nullable="true" />
+            <column name="discount_percent" type="double">
+                <constraints nullable="false" />
             </column>
-            <column name="hotel_id" type="bigint">
+            <column name="booking_id" type="bigint">
                 <constraints nullable="true" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here, do not remove-->
         </createTable>
         <dropDefaultValue tableName="invoice" columnName="invoice_date" columnDataType="datetime"/>
+        <dropDefaultValue tableName="invoice" columnName="start_date" columnDataType="datetime"/>
+        <dropDefaultValue tableName="invoice" columnName="end_date" columnDataType="datetime"/>
     </changeSet>
 
     <changeSet id="20191107185222-1-relations" author="jhipster">
@@ -54,9 +77,17 @@
                   separator=";"
                   tableName="invoice">
             <column name="id" type="numeric"/>
+            <column name="hotel_address" type="string"/>
+            <column name="customer_address" type="string"/>
+            <column name="customer_name" type="string"/>
+            <column name="customer_gender" type="string"/>
             <column name="invoice_date" type="datetime"/>
+            <column name="start_date" type="datetime"/>
+            <column name="end_date" type="datetime"/>
+            <column name="duration_nights" type="numeric"/>
             <column name="invoice_state" type="string"/>
             <column name="price" type="numeric"/>
+            <column name="discount_percent" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here, do not remove-->
         </loadData>
     </changeSet>

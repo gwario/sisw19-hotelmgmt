@@ -41,14 +41,14 @@ export class InvoicePrintComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   formatBillingAddress() {
-    return this.booking.customer.billingAddress
+    return this.invoice.customerAddress
       .split(',')
       .map(line => line.trim())
       .join('\n');
   }
 
   getGenderText(): string {
-    return this.translate.instant('hotelManagementApp.invoice.print.gender.' + this.booking.customer.gender.toLowerCase());
+    return this.translate.instant('hotelManagementApp.invoice.print.gender.' + this.invoice.customerGender.toLowerCase());
   }
 
   getIndexOfRoomPrice(roomNumber: string): number {
@@ -72,7 +72,10 @@ export class InvoicePrintComponent implements OnInit, OnDestroy, AfterViewInit {
         const pricesElement = this.invoice.prices[i];
         if (pricesElement.discountPercent === 0) {
           if (pricesElement.note.includes('sum_int')) {
-            if (this.invoice.prices[i - 1].price === 0 && this.invoice.prices[i - 1].roomNumber === '') {
+            if (
+              (this.invoice.prices[i - 1].price === 0 && this.invoice.prices[i - 1].roomNumber === '') ||
+              pricesElement.price === prices[prices.length - 1].price
+            ) {
               continue;
             }
           }

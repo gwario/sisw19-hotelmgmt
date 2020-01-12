@@ -11,9 +11,6 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring", uses = {})
 public interface HotelMapper extends EntityMapper<HotelDTO, Hotel> {
 
-
-    @Mapping(target = "invoices", ignore = true)
-    @Mapping(target = "removeInvoice", ignore = true)
     Hotel toEntity(HotelDTO hotelDTO);
 
     default Hotel fromId(Long id) {

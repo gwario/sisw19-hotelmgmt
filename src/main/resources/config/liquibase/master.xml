@@ -48,7 +48,8 @@
              relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20200104213048_added_entity_constraints_RoomOccupancy.xml"
              relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20191107185222_added_entity_constraints_Invoice.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
-    <include file="config/liquibase/changelog/20200110174035_changelog_modified_invoices.xml"
+    <include file="config/liquibase/changelog/20200112133755_changelog_modified_invoices.xml"
              relativeToChangelogFile="false"/>
 </databaseChangeLog>
