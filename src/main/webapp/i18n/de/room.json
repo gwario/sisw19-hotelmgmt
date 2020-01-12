@@ -20,12 +20,13 @@
       "maxCapacity": "Kapazität",
       "priceOneAdult": "Preis 1 Erwachsener",
       "priceTwoAdults": "Preis 2 Erwachsene",
-      "priceThreeAdults": "Price 3 Erwachsene",
+      "priceThreeAdults": "Preis 3 Erwachsene",
       "priceOneAdultOneChild": "Preis 1 Erwachsener 1 Kind",
       "priceTwoAdultsOneChild": "Preis 2 Erwachsene 1 Kind",
       "priceOneAdultTwoChildren": "Preis 1 Erwachsener 2 Kinder",
       "defects": "Mangel",
-      "booking": "Buchung"
+      "booking": "Buchung",
+      "occupied": "Belegt"
     }
   }
 }

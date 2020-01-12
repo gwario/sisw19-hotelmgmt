@@ -25,7 +25,8 @@
       "priceTwoAdultsOneChild": "Price 2 Adults 1 Child",
       "priceOneAdultTwoChildren": "Price 1 Adult 2 Children",
       "defects": "Defects",
-      "booking": "Booking"
+      "booking": "Booking",
+      "occupied": "Occupied"
     }
   }
 }
