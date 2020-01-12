@@ -225,7 +225,10 @@ export class BookingUpdateComponent implements OnInit {
 
   protected onPricePreviewSuccess(result: HttpResponse<IBooking>) {
     this.isSaving = false;
-    this.updateForm(result.body);
+    this.editForm.patchValue({
+      price: result.body.price,
+      durationNights: result.body.durationNights
+    });
   }
 
   protected onPricePreviewError() {
