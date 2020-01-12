@@ -75,8 +75,7 @@
                         </button>
 
                         <button type="submit" *ngIf="getLastInvoice(booking.invoices).invoiceState !== 'CANCELLED'"
-                                [routerLink]="['/invoice',getLastInvoice(booking.invoices).id, '/print']"
-                                replaceUrl="true"
+                                [routerLink]="['/invoice',getLastInvoice(booking.invoices).id, 'print']"
                                 queryParamsHandling="merge"
                                 class="btn btn-warning btn-sm">
                             <fa-icon [icon]="'print'"></fa-icon>

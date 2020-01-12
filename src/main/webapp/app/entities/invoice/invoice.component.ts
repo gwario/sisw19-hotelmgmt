@@ -98,7 +98,9 @@ export class InvoiceComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.eventManager.destroy(this.eventSubscriber);
+    if (this.eventSubscriber !== undefined) {
+      this.eventManager.destroy(this.eventSubscriber);
+    }
   }
 
   trackId(index: number, item: IInvoice) {

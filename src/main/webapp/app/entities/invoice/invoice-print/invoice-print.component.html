@@ -21,21 +21,21 @@
                 <table class="table table-striped" aria-describedby="page-heading">
                     <thead>
                     <tr>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.roomOccupancy.room">Room</span></th>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
-                        <th scope="col"><span jhiTranslate="hotelManagementApp.booking.price">Price</span>
-                        <th scope="col"></th>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.roomOccupancy.room">Room</span></th>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.price">Price</span>
+                        <th scope="col" class="center"></th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr *ngFor="let price of filteredPrices()">
                         <ng-container *ngIf="shouldShowRoomInfo(price.roomNumber); else emptyData">
-                            <td>{{price.roomNumber}}</td>
-                            <td>{{booking.startDate | date:'shortDate'}}</td>
-                            <td>{{booking.endDate | date:'shortDate'}}</td>
-                            <td>{{booking.durationNights}}</td>
+                            <td class="center">{{price.roomNumber}}</td>
+                            <td class="center">{{booking.startDate | date:'shortDate'}}</td>
+                            <td class="center">{{booking.endDate | date:'shortDate'}}</td>
+                            <td class="center">{{booking.durationNights}}</td>
                         </ng-container>
                         <ng-template #emptyData>
                             <td></td>
