@@ -13,10 +13,10 @@ import { Booking, IBooking } from 'app/shared/model/booking.model';
 import { BookingService } from './booking.service';
 import { ICustomer } from 'app/shared/model/customer.model';
 import { CustomerService } from 'app/entities/customer/customer.service';
-import { IRoom } from 'app/shared/model/room.model';
 import { RoomService } from 'app/entities/room/room.service';
 import { State } from 'app/shared/model/enumerations/state.model';
 import { IRoomOccupancy, RoomOccupancy } from 'app/shared/model/room-occupancy.model';
+import { IRoomBooked } from 'app/shared/model/room-booked.model';
 
 @Component({
   selector: 'jhi-booking-update',
@@ -26,15 +26,13 @@ export class BookingUpdateComponent implements OnInit {
   isSaving: boolean;
 
   // used to populate dropdowns
-  customers: ICustomer[];
-  selectableRooms$: Observable<IRoom[]>;
-  roomFilter$ = new Subject<String>();
-  loadingRooms = false;
   selectableCustomers$: Observable<ICustomer[]>;
   customerFilter$ = new Subject<String>();
   loadingCustomers = false;
+  availableRooms: IRoomBooked[];
   events: String[];
-  roomToAdd: IRoom = null;
+
+  roomToAdd: IRoomBooked = null;
 
   roomOccupancies: IRoomOccupancy[] = [];
 
@@ -69,7 +67,7 @@ export class BookingUpdateComponent implements OnInit {
       this.updateForm(booking);
     });
 
-    this.loadRooms();
+    this.updateAvailableRooms();
     this.loadCustomers();
 
     this.bookingService
@@ -144,21 +142,34 @@ export class BookingUpdateComponent implements OnInit {
     this.jhiAlertService.error(errorMessage, null, null);
   }
 
-  private loadRooms() {
-    this.selectableRooms$ = concat(
-      of([]), // default items
-      this.roomFilter$.pipe(
-        distinctUntilChanged(),
-        tap(() => (this.loadingRooms = true)),
-        switchMap(term =>
-          this.roomService.query({ 'number.contains': term }).pipe(
-            map((response: HttpResponse<IRoom[]>) => response.body),
-            catchError(() => of([])), // empty list on error
-            tap(() => (this.loadingRooms = false))
-          )
-        )
+  private updateAvailableRooms() {
+    const from = this.editForm.get(['startDate']).value;
+    const to = this.editForm.get(['endDate']).value;
+
+    if (!from || !to) {
+      this.availableRooms = [];
+      return;
+    }
+
+    this.roomService
+      .findByFromToAndMinCapacity(
+        this.editForm.get(['startDate']).value.substr(0, 10),
+        this.editForm.get(['endDate']).value.substr(0, 10),
+        1
       )
-    );
+      .pipe(
+        filter((mayBeOk: HttpResponse<IRoomBooked[]>) => mayBeOk.ok),
+        map((response: HttpResponse<IRoomBooked[]>) => response.body)
+      )
+      .subscribe(
+        (res: IRoomBooked[]) => {
+          res.forEach(value => {
+            if (this.isOccupied(value)) value.booked = true;
+          });
+          this.availableRooms = res;
+        },
+        (res: HttpErrorResponse) => this.onError(res.message)
+      );
   }
 
   private loadCustomers() {
@@ -178,23 +189,26 @@ export class BookingUpdateComponent implements OnInit {
     );
   }
 
-  onAddRoom(room: IRoom) {
-    if (!room) return;
+  onAddRoomOccupancy(room: IRoomBooked) {
+    if (!room || room.booked) return;
     this.roomToAdd = null;
-    this.roomOccupancies.push(new RoomOccupancy(null, 1, 0, room));
+    this.roomOccupancies.push(new RoomOccupancy(null, 1, 0, room.room));
+    this.updateAvailableRooms();
     this.updatePricePreview();
-  }
-
-  onChangeOccupancy() {
-    if (this.editForm.valid && this.roomOccupancies.length > 0) {
-      this.updatePricePreview();
-    }
   }
 
   onRemoveOccupancy(occupancy: IRoomOccupancy) {
     const index = this.roomOccupancies.indexOf(occupancy, 0);
     if (index > -1) {
       this.roomOccupancies.splice(index, 1);
+      this.updateAvailableRooms();
+      this.updatePricePreview();
+    }
+  }
+
+  onChangeOccupancy() {
+    this.updateAvailableRooms();
+    if (this.editForm.valid && this.roomOccupancies.length > 0) {
       this.updatePricePreview();
     }
   }
@@ -215,6 +229,9 @@ export class BookingUpdateComponent implements OnInit {
 
   protected onPricePreviewError() {
     this.isSaving = false;
-    //this.onError("Failed to get price preview!")
+  }
+
+  isOccupied(room: IRoomBooked): boolean {
+    return this.roomOccupancies.filter(r => r.room.id === room.room.id).length > 0;
   }
 }

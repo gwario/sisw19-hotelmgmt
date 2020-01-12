@@ -139,8 +139,14 @@
                                 <small *ngIf="item.companyName" class="ml-2">{{item.companyName}}</small>
                             </ng-template>
                             <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
-                                <div><span [ngOptionHighlight]="search">{{item.id}}</span> - <span [ngOptionHighlight]="search">{{item.name}}</span></div>
-                                <small *ngIf="item.companyName" [ngOptionHighlight]="search">{{item.companyName}}</small>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <span [ngOptionHighlight]="search">{{item.id}}</span> - <span [ngOptionHighlight]="search">{{item.name}}</span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <small *ngIf="item.companyName" [ngOptionHighlight]="search">{{item.companyName}}</small>
+                                    </div>
+                                </div>
                             </ng-template>
                         </ng-select>
                     </div>
@@ -148,7 +154,8 @@
                     </div>
                     <div class="form-group col-md-4">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.event" for="field_event">Event</label> (optional)
-                        <ng-select id="field_event" [items]="events" formControlName="event"
+                        <ng-select id="field_event" formControlName="event"
+                                   [items]="events"
                                    [addTag]="true"
                                    placeholder="Auswählen oder hinzufügen..."
                                    addTagText="Neues Event">
@@ -200,16 +207,15 @@
 
                     <div class="col-md-4 pr-3">
                         <ng-select id="field_roomToAdd" formControlName="roomToAdd"
-                                   [items]="selectableRooms$ | async"
                                    [ngModel]="roomToAdd"
-                                   (change)="onAddRoom($event)"
-                                   [loading]="loadingRooms"
-                                   [typeahead]="roomFilter$"
-                                   bindLabel="number"
-                                   bindValue="id"
+                                   (change)="onAddRoomOccupancy($event)"
                                    placeholder="Zimmer hinzufügen..."
-                                   typeToSearchText="Tippen. um zu suchen..."
                                    notFoundText="Kein Zimmer gefunden">
+                            <ng-option [value]="r" *ngFor="let r of availableRooms" [disabled]="r.booked">
+                                {{r.room.number}}
+                                <small *ngIf="!r.booked" class="ml-2"><span jhiTranslate="hotelManagementApp.room.maxCapacity">Capacity</span>: {{r.room.maxCapacity}}</small>
+                                <small *ngIf="r.booked" class="ml-2" jhiTranslate="hotelManagementApp.room.occupied">Occupied</small>
+                            </ng-option>
                         </ng-select>
                     </div>
                 </div>
