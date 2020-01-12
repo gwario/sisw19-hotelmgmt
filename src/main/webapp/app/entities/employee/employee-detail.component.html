@@ -47,20 +47,20 @@
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.employee.email">Email</span></dt>
                 <dd>
-                    <span>{{employee.email}}</span>
+                    <span>{{employee.userEmail}}</span>
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.employee.address">Address</span></dt>
                 <dd>
                     <span>{{employee.address}}</span>
                 </dd>
-                <dt><span jhiTranslate="hotelManagementApp.employee.user">User</span></dt>
+                <dt><span jhiTranslate="hotelManagementApp.employee.userName">Username</span></dt>
                 <dd>
-                    {{employee.userId}}
+                    {{employee.userName}}
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.employee.boss">Boss</span></dt>
                 <dd>
                     <div *ngIf="employee.bossId">
-                        <a [routerLink]="['/employee', employee.bossId, 'view']">{{employee.bossId}}</a>
+                        <a [routerLink]="['/employee', employee.bossId, 'view']">{{employee.bossName}}</a>
                     </div>
                 </dd>
             </dl>

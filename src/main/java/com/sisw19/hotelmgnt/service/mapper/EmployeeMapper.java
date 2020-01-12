@@ -12,6 +12,9 @@ import org.mapstruct.*;
 public interface EmployeeMapper extends EntityMapper<EmployeeDTO, Employee> {
 
     @Mapping(source = "user.id", target = "userId")
+    @Mapping(source = "user.login", target = "userName")
+    @Mapping(source = "user.email", target = "userEmail")
+    @Mapping(source = "boss.name", target = "bossName")
     @Mapping(source = "boss.id", target = "bossId")
     EmployeeDTO toDto(Employee employee);
 
