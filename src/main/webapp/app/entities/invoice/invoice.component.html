@@ -49,14 +49,14 @@
                     [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]">{{getLastInvoice(booking.invoices).id}}</a></span>
                 </td>
                 <td><span>{{booking.id}}</span></td>
-                <td><span>{{booking.startDate | date:'short'}}</span></td>
-                <td><span>{{booking.endDate | date:'short'}}</span></td>
-                <td><span>{{booking.durationNights}}</span></td>
-                <td><span>{{booking.customer.name}}</span></td>
+                <td><span>{{getLastInvoice(booking.invoices).startDate | date:'short'}}</span></td>
+                <td><span>{{getLastInvoice(booking.invoices).endDate | date:'short'}}</span></td>
+                <td><span>{{getLastInvoice(booking.invoices).durationNights}}</span></td>
+                <td><span>{{getLastInvoice(booking.invoices).customerName}}</span></td>
                 <td>
-                    <span>{{booking.invoices[booking.invoices.length - 1].prices[booking.invoices[booking.invoices.length - 1].prices.length - 1].price | currency:'EUR'}}</span>
+                    <span>{{getLastInvoice(booking.invoices).prices[getLastInvoice(booking.invoices).prices.length - 1].price | currency:'EUR'}}</span>
                 </td>
-                <td><span>{{booking.invoices[booking.invoices.length - 1].invoiceDate | date:'short'}}</span></td>
+                <td><span>{{getLastInvoice(booking.invoices).invoiceDate | date:'short'}}</span></td>
                 <td class="text-right">
                     <div class="btn-group">
                         <button type="submit"

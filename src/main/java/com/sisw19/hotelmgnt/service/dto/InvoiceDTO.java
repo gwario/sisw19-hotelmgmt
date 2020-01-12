@@ -1,4 +1,5 @@
 package com.sisw19.hotelmgnt.service.dto;
+
 import java.time.ZonedDateTime;
 import javax.validation.constraints.*;
 import java.io.Serializable;
@@ -6,6 +7,8 @@ import java.util.List;
 import java.util.Objects;
 
 import com.sisw19.hotelmgnt.domain.InvoicePrice;
+import com.sisw19.hotelmgnt.domain.RoomReservationInformation;
+import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 
 /**
@@ -16,7 +19,28 @@ public class InvoiceDTO implements Serializable {
     private Long id;
 
     @NotNull
+    private String hotelAddress;
+
+    @NotNull
+    private String customerAddress;
+
+    @NotNull
+    private String customerName;
+
+    @NotNull
+    private Gender customerGender;
+
+    @NotNull
     private ZonedDateTime invoiceDate;
+
+    @NotNull
+    private ZonedDateTime startDate;
+
+    @NotNull
+    private ZonedDateTime endDate;
+
+    @NotNull
+    private Integer durationNights;
 
     @NotNull
     private State invoiceState;
@@ -24,7 +48,13 @@ public class InvoiceDTO implements Serializable {
     @NotNull
     private List<InvoicePrice> prices;
 
-    private HotelDTO hotel;
+    @NotNull
+    private List<RoomReservationInformation> rooms;
+
+    @NotNull
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    private Double discountPercent;
 
     public Long getId() {
         return id;
@@ -34,12 +64,68 @@ public class InvoiceDTO implements Serializable {
         this.id = id;
     }
 
+    public String getHotelAddress() {
+        return hotelAddress;
+    }
+
+    public void setHotelAddress(String hotelAddress) {
+        this.hotelAddress = hotelAddress;
+    }
+
+    public String getCustomerAddress() {
+        return customerAddress;
+    }
+
+    public void setCustomerAddress(String customerAddress) {
+        this.customerAddress = customerAddress;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public Gender getCustomerGender() {
+        return customerGender;
+    }
+
+    public void setCustomerGender(Gender customerGender) {
+        this.customerGender = customerGender;
+    }
+
     public ZonedDateTime getInvoiceDate() {
         return invoiceDate;
     }
 
     public void setInvoiceDate(ZonedDateTime invoiceDate) {
         this.invoiceDate = invoiceDate;
+    }
+
+    public ZonedDateTime getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(ZonedDateTime startDate) {
+        this.startDate = startDate;
+    }
+
+    public ZonedDateTime getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
+    }
+
+    public Integer getDurationNights() {
+        return durationNights;
+    }
+
+    public void setDurationNights(Integer durationNights) {
+        this.durationNights = durationNights;
     }
 
     public State getInvoiceState() {
@@ -75,17 +161,17 @@ public class InvoiceDTO implements Serializable {
     public String toString() {
         return "InvoiceDTO{" +
             "id=" + getId() +
+            ", hotelAddress='" + getHotelAddress() + "'" +
+            ", customerAddress='" + getCustomerAddress() + "'" +
+            ", customerName='" + getCustomerName() + "'" +
+            ", customerGender='" + getCustomerGender() + "'" +
             ", invoiceDate='" + getInvoiceDate() + "'" +
+            ", startDate='" + getStartDate() + "'" +
+            ", endDate='" + getEndDate() + "'" +
+            ", durationNights=" + getDurationNights() +
             ", invoiceState='" + getInvoiceState() + "'" +
+            ", discountPercent='" + getDiscountPercent() + "'" +
             "}";
-    }
-
-    public HotelDTO getHotel() {
-        return hotel;
-    }
-
-    public void setHotel(HotelDTO hotel) {
-        this.hotel = hotel;
     }
 
     public List<InvoicePrice> getPrices() {
@@ -94,5 +180,21 @@ public class InvoiceDTO implements Serializable {
 
     public void setPrices(List<InvoicePrice> prices) {
         this.prices = prices;
+    }
+
+    public List<RoomReservationInformation> getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(List<RoomReservationInformation> rooms) {
+        this.rooms = rooms;
+    }
+
+    public Double getDiscountPercent() {
+        return discountPercent;
+    }
+
+    public void setDiscountPercent(Double discountPercent) {
+        this.discountPercent = discountPercent;
     }
 }
