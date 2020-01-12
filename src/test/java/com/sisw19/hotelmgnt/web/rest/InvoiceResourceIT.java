@@ -35,12 +35,14 @@ import org.springframework.validation.Validator;
 import javax.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
 import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.in;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -124,6 +126,14 @@ public class InvoiceResourceIT {
             .invoiceDate(DEFAULT_INVOICE_DATE)
             .invoiceState(DEFAULT_INVOICE_STATE);
         invoice.setBooking(booking);
+        invoice.setDiscountPercent(12d);
+        invoice.setDurationNights(2);
+        invoice.setStartDate(ZonedDateTime.now());
+        invoice.setEndDate(ZonedDateTime.now().plusDays(1));
+        invoice.setCustomerName("Customer");
+        invoice.setCustomerGender(Gender.MALE);
+        invoice.setCustomerAddress("CAddress");
+        invoice.setHotelAddress(hotel.getHotelAddress());
         booking.getInvoices().add(invoice);
         bookingRepository.saveAndFlush(booking);
         return invoiceRepository.saveAndFlush(invoice);
