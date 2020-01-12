@@ -28,7 +28,7 @@
       "tel": "Tel",
       "email": "Email",
       "address": "Address",
-      "user": "User",
+      "userName": "Username",
       "employee": "Employee",
       "vacations": "Vacations",
       "boss": "Boss"

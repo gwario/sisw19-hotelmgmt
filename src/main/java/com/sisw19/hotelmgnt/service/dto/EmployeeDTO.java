@@ -53,7 +53,45 @@ public class EmployeeDTO implements Serializable {
 
     private Long userId;
 
+    private String userName;
+
+    private String userEmail;
+
+    private String bossName;
+
     private Long bossId;
+
+    public Long getBossId() {
+        return bossId;
+    }
+
+    public void setBossId(Long bossId) {
+        this.bossId = bossId;
+    }
+
+    public String getBossName() {
+        return bossName;
+    }
+
+    public void setBossName(String bossName) {
+        this.bossName = bossName;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
 
     public Long getId() {
         return id;
@@ -167,13 +205,6 @@ public class EmployeeDTO implements Serializable {
         this.userId = userId;
     }
 
-    public Long getBossId() {
-        return bossId;
-    }
-
-    public void setBossId(Long employeeId) {
-        this.bossId = employeeId;
-    }
 
     @Override
     public boolean equals(Object o) {
@@ -213,7 +244,7 @@ public class EmployeeDTO implements Serializable {
             ", email='" + getEmail() + "'" +
             ", address='" + getAddress() + "'" +
             ", user=" + getUserId() +
-            ", boss=" + getBossId() +
+            ", boss=" + getBossName() +
             "}";
     }
 }
