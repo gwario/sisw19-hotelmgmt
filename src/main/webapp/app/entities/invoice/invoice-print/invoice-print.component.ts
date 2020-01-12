@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IInvoice } from 'app/shared/model/invoice.model';
 import { IBooking } from 'app/shared/model/booking.model';
-import { Gender } from 'app/shared/model/enumerations/gender.model';
 import { TranslateService } from '@ngx-translate/core';
 import { InvoicePrice } from 'app/shared/model/invoice-price.model';
 
@@ -26,11 +25,9 @@ export class InvoicePrintComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnInit() {
     this.activatedRoute.data.subscribe(({ booking }) => {
       this.booking = booking;
-      //alert(this.booking.customer.name);
       this.activatedRoute.paramMap.subscribe(params => {
         this.invoiceId = parseInt(params.get('id'), 10);
         this.invoice = booking.invoices.filter(invoice => invoice.id === this.invoiceId).pop();
-        //alert(this.invoice.hotel.hotelAddress);
       });
     });
   }
