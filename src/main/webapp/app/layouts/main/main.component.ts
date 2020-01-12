@@ -3,12 +3,15 @@ import { Router, ActivatedRouteSnapshot, NavigationEnd, NavigationError } from '
 
 import { JhiLanguageHelper } from 'app/core/language/language.helper';
 import { AccountService } from 'app/core/auth/account.service';
+import { InvoicePrintComponent } from 'app/entities/invoice/invoice-print/invoice-print.component';
 
 @Component({
   selector: 'jhi-main',
   templateUrl: './main.component.html'
 })
 export class JhiMainComponent implements OnInit {
+  private isPrintView = false;
+
   constructor(private jhiLanguageHelper: JhiLanguageHelper, private router: Router, private accountService: AccountService) {}
 
   private getPageTitle(routeSnapshot: ActivatedRouteSnapshot) {
@@ -28,6 +31,10 @@ export class JhiMainComponent implements OnInit {
         this.router.navigate(['/404']);
       }
     });
+  }
+
+  isInPrintView(): boolean {
+    return InvoicePrintComponent.inPrint;
   }
 
   isAuthenticated() {

@@ -25,6 +25,14 @@
       "invoiceState": "Invoice State",
       "booking": "Booking",
       "hotel": "Hotel"
+    },
+    "print": {
+      "text": "Sehr geehrte/r {gender} {customer},\nvielen Dank für Ihren Aufenthalt im Hotel Zum Goldenen Löwen. Wir hoffen, Sie haben den Aufenthalt genossen und würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.",
+      "gender": {
+        "male": "Herr",
+        "female": "Frau",
+        "other": "Kunde"
+      }
     }
   }
 }

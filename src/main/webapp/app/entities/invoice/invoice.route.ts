@@ -10,6 +10,7 @@ import { InvoiceDetailComponent } from './invoice-detail.component';
 import { InvoiceDeletePopupComponent } from './invoice-delete-dialog.component';
 import { BookingService } from 'app/entities/booking/booking.service';
 import { Booking, IBooking } from 'app/shared/model/booking.model';
+import { InvoicePrintComponent } from 'app/entities/invoice/invoice-print/invoice-print.component';
 
 @Injectable({ providedIn: 'root' })
 export class BookingResolve implements Resolve<IBooking> {
@@ -44,6 +45,18 @@ export const invoiceRoute: Routes = [
   {
     path: ':id/view',
     component: InvoiceDetailComponent,
+    resolve: {
+      booking: BookingResolve
+    },
+    data: {
+      authorities: ['ROLE_USER'],
+      pageTitle: 'hotelManagementApp.invoice.home.title'
+    },
+    canActivate: [UserRouteAccessService]
+  },
+  {
+    path: ':id/print',
+    component: InvoicePrintComponent,
     resolve: {
       booking: BookingResolve
     },

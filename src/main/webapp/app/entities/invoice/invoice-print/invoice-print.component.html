@@ -1,0 +1,58 @@
+<div class="page">
+    <div class="page-content">
+        <div class="header">
+            <div
+                class="customer new-line">{{getGenderText() + ' ' + booking.customer.name + '\n'}}{{formatBillingAddress()}}
+            </div>
+            <div class="hotel new-line">
+                <img class="logo" src="../../../../content/images/Logo.png">
+                {{invoice.hotel.hotelAddress}}
+            </div>
+        </div>
+        <div class="body">
+            <div class="text-right">{{invoice.invoiceDate | date:'short'}}</div>
+            <div class="bold">{{('hotelManagementApp.invoice.detail.title' | translate) + ' #' + invoice.id}}</div>
+            <div
+                [innerHTML]="'hotelManagementApp.invoice.print.salutation' | translate:{gender:getGenderText(), customer:booking.customer.name}">
+            </div>
+            <div [innerHTML]="'hotelManagementApp.invoice.print.text' | translate"></div>
+
+            <div class="table-responsive">
+                <table class="table table-striped" aria-describedby="page-heading">
+                    <thead>
+                    <tr>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.roomOccupancy.room">Room</span></th>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.startDate">Start Date</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.endDate">End Date</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span>
+                        <th scope="col" class="center"><span jhiTranslate="hotelManagementApp.booking.price">Price</span>
+                        <th scope="col" class="center"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let price of filteredPrices()">
+                        <ng-container *ngIf="shouldShowRoomInfo(price.roomNumber); else emptyData">
+                            <td class="center">{{price.roomNumber}}</td>
+                            <td class="center">{{booking.startDate | date:'shortDate'}}</td>
+                            <td class="center">{{booking.endDate | date:'shortDate'}}</td>
+                            <td class="center">{{booking.durationNights}}</td>
+                        </ng-container>
+                        <ng-template #emptyData>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </ng-template>
+                        <td class="text-right">{{price.price | currency:'EUR'}}</td>
+                        <td>{{price.discountPercent !== 0 ? price.discountPercent + '% ' + getNoteTranslation(price.note) : getNoteTranslation(price.note)}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div>Mit freundlichen Grüßen</div>
+            <div>Das Hotel zum Goldenen Löwen Team</div>
+        </div>
+    </div>
+</div>

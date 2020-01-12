@@ -5,8 +5,7 @@
                 jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
             <span class="mr-5">{{invoice.invoiceState}}</span>
             <button type="submit" *ngIf="invoice.invoiceState !== 'CANCELLED'"
-                    [routerLink]="['/invoice', { outlets: { popup: invoice.id + '/print'} }]"
-                    replaceUrl="true"
+                    [routerLink]="['/invoice', invoice.id, 'print']"
                     queryParamsHandling="merge"
                     class="btn btn-warning btn-sm">
                 <span class="d-none d-md-inline" jhiTranslate="entity.action.print">Delete</span>

@@ -23,7 +23,21 @@
       "bookingId": "Res-Nr.",
       "invoiceDate": "Rechnungsdatum",
       "booking": "Booking",
-      "hotel": "Hotel"
+      "hotel": "Hotel",
+      "print": {
+        "salutation": "Sehr geehrte/r {{gender}} {{customer}},",
+        "text": "vielen Dank für Ihren Aufenthalt im Hotel Zum Goldenen Löwen. Wir hoffen, Sie haben den Aufenthalt genossen und würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.",
+        "gender": {
+          "male": "Herr",
+          "female": "Frau",
+          "other": "Kunde"
+        },
+        "sum_int": "Zwischensumme",
+        "discount_customer": "Kundenrabatt",
+        "discount_defects": "Mangelrabatt",
+        "discount_booking": "Reservierungsrabatt",
+        "sum_fin": "Endbetrag"
+      }
     }
   }
 }
