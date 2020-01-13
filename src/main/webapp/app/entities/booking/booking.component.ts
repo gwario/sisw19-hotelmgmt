@@ -1,9 +1,8 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { filter, map } from 'rxjs/operators';
 import { JhiEventManager, JhiParseLinks } from 'ng-jhipster';
 
 import { IBooking } from 'app/shared/model/booking.model';
@@ -11,7 +10,8 @@ import { AccountService } from 'app/core/auth/account.service';
 
 import { ITEMS_PER_PAGE } from 'app/shared/constants/pagination.constants';
 import { BookingService } from './booking.service';
-import { InvoiceService } from 'app/entities/invoice/invoice.service';
+import * as moment from 'moment';
+import { DATE_TIME_FORMAT } from 'app/shared/constants/input.constants';
 
 @Component({
   selector: 'jhi-booking',
@@ -33,6 +33,14 @@ export class BookingComponent implements OnInit, OnDestroy {
   previousPage: any;
   reverse: any;
 
+  filterId = null;
+  filterStartDateFrom: Date = null;
+  filterStartDateTo: Date = null;
+  filterEndDateFrom: Date = null;
+  filterEndDateTo: Date = null;
+  filterEvent = '';
+  filterShowCancelled = false;
+
   constructor(
     protected bookingService: BookingService,
     protected parseLinks: JhiParseLinks,
@@ -52,12 +60,46 @@ export class BookingComponent implements OnInit, OnDestroy {
 
   loadAll() {
     this.bookingService
-      .query({
-        page: this.page - 1,
-        size: this.itemsPerPage,
-        sort: this.sort()
-      })
+      .query(
+        this.addFilterParameters({
+          page: this.page - 1,
+          size: this.itemsPerPage,
+          sort: this.sort()
+          //'startDate.greaterThan': '2020-01-04T00:00:00Z',
+          //'startDate.lessThan': '2020-01-04T23:59:59Z',
+          //'event.contains': 'hoch',
+          //'state.in': 'CANCELLED'
+        })
+      )
       .subscribe((res: HttpResponse<IBooking[]>) => this.paginateBookings(res.body, res.headers));
+  }
+
+  addFilterParameters(query: any): any {
+    if (this.filterId !== null) {
+      query['id.equals'] = this.filterId;
+    }
+    if (this.filterStartDateFrom !== null) {
+      query['startDate.greaterThan'] = moment(this.filterStartDateFrom, DATE_TIME_FORMAT).format('YYYY-MM-DD') + 'T00:00:00Z';
+    }
+    if (this.filterStartDateTo !== null) {
+      query['startDate.lessThan'] = moment(this.filterStartDateTo, DATE_TIME_FORMAT).format('YYYY-MM-DD') + 'T23:59:59Z';
+    }
+    if (this.filterEndDateFrom !== null) {
+      query['endDate.greaterThan'] = moment(this.filterEndDateFrom, DATE_TIME_FORMAT).format('YYYY-MM-DD') + 'T00:00:00Z';
+    }
+    if (this.filterEndDateTo !== null) {
+      query['endDate.lessThan'] = moment(this.filterEndDateTo, DATE_TIME_FORMAT).format('YYYY-MM-DD') + 'T23:59:59Z';
+    }
+    if (this.filterEvent !== null) {
+      query['event.contains'] = this.filterEvent;
+    }
+    if (this.filterShowCancelled) {
+      query['state.in'] = 'ACTIVE,CANCELLED';
+    } else {
+      query['state.in'] = 'ACTIVE';
+    }
+
+    return query;
   }
 
   loadPage(page: number) {

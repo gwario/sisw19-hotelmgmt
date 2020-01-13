@@ -1,6 +1,8 @@
 package com.sisw19.hotelmgnt.web.rest;
 
+import com.sisw19.hotelmgnt.service.BookingQueryService;
 import com.sisw19.hotelmgnt.service.BookingService;
+import com.sisw19.hotelmgnt.service.dto.BookingCriteria;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.web.rest.errors.BadRequestAlertException;
 import io.github.jhipster.web.util.HeaderUtil;
@@ -37,9 +39,11 @@ public class BookingResource {
     private String applicationName;
 
     private final BookingService bookingService;
+    private final BookingQueryService bookingQueryService;
 
-    public BookingResource(BookingService bookingService) {
+    public BookingResource(BookingService bookingService, BookingQueryService bookingQueryService) {
         this.bookingService = bookingService;
+        this.bookingQueryService = bookingQueryService;
     }
 
     /**
@@ -89,9 +93,9 @@ public class BookingResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of bookings in body.
      */
     @GetMapping("/bookings")
-    public ResponseEntity<List<BookingDTO>> getAllBookings(Pageable pageable) {
+    public ResponseEntity<List<BookingDTO>> getAllBookings(BookingCriteria criteria, Pageable pageable) {
         log.debug("REST request to get a page of Bookings");
-        Page<BookingDTO> page = bookingService.findAll(pageable, false);
+        Page<BookingDTO> page = bookingQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
