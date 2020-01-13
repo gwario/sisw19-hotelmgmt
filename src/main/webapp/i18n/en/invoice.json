@@ -19,6 +19,10 @@
       "detail": {
         "title": "Invoice"
       },
+      "state": {
+        "cancelled": "Cancelled",
+        "active": "Active"
+      },
       "id": "Invoice-Nr.",
       "bookingId": "Booking-Nr.",
       "invoiceDate": "Invoice Date",

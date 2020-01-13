@@ -19,6 +19,10 @@
       "detail": {
         "title": "Rechnung"
       },
+      "state": {
+        "cancelled": "Storniert",
+        "active": "Gültig"
+      },
       "id": "Rechnungs-Nr.",
       "bookingId": "Res-Nr.",
       "invoiceDate": "Rechnungsdatum",
