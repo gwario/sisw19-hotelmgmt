@@ -14,7 +14,7 @@ export class RoomUtilizationComponent implements OnInit {
   searchForm = this.fb.group({
     fromDate: [null, Validators.required],
     toDate: [null, Validators.required],
-    minCapacity: [null, [Validators.required, Validators.min(0), Validators.max(3)]]
+    minCapacity: [null, [Validators.required, Validators.min(1), Validators.max(3)]]
   });
 
   roomsFree: IRoomBooked[] = [];
