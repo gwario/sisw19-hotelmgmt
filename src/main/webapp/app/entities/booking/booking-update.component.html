@@ -90,9 +90,9 @@
                                    [typeahead]="customerFilter$"
                                    bindLabel="name"
                                    labelForId="id"
-                                   placeholder="Kunde suchen..."
-                                   typeToSearchText="Tippen. um zu suchen..."
-                                   notFoundText="Kein Kunde gefunden">
+                                   placeholder="{{'hotelManagementApp.booking.customerWidget.placeholder' | translate}}"
+                                   typeToSearchText="{{'hotelManagementApp.booking.customerWidget.typeToSearchText' | translate}}"
+                                   notFoundText="{{'hotelManagementApp.booking.customerWidget.notFoundText' | translate}}">
                             <ng-template ng-label-tmp let-item="item">
                                 <span>{{item.id}}</span> - <span>{{item.name}}</span>
                                 <small *ngIf="item.companyName" class="ml-2">{{item.companyName}}</small>
@@ -114,8 +114,8 @@
                         <ng-select id="field_event" formControlName="event"
                                    [items]="events"
                                    [addTag]="true"
-                                   placeholder="Auswählen oder hinzufügen..."
-                                   addTagText="Neues Event">
+                                   placeholder="{{'hotelManagementApp.booking.eventWidget.placeholder' | translate}}"
+                                   addTagText="{{'hotelManagementApp.booking.eventWidget.addTagText' | translate}}">
                         </ng-select>
                     </div>
                 </div>

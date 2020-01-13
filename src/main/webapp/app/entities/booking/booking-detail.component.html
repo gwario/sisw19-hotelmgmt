@@ -2,7 +2,8 @@
     <div class="col-8">
         <div *ngIf="booking">
             <h2 class="d-inline mr-5"><span jhiTranslate="hotelManagementApp.booking.detail.title">Booking</span> {{booking.id}}</h2>
-            <span>{{booking.bookingState}}</span>
+            <span class="active" *ngIf="booking.bookingState == BookingState.ACTIVE" jhiTranslate="hotelManagementApp.booking.state.active">Active</span>
+            <span class="cancelled" *ngIf="booking.bookingState == BookingState.CANCELLED" jhiTranslate="hotelManagementApp.booking.state.cancelled">Cancelled</span>
             <hr>
             <jhi-alert-error></jhi-alert-error>
 

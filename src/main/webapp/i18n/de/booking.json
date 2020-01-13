@@ -18,6 +18,10 @@
       "detail": {
         "title": "Reservierung"
       },
+      "state": {
+        "cancelled": "Storniert",
+        "active": "Gültig"
+      },
       "id": "Res.-Nr.",
       "discountPercent": "Rabatt",
       "price": "Preis",
@@ -30,8 +34,17 @@
       "cancellationDays": "Tage",
       "bookingState": "Status",
       "event": "Event",
+      "eventWidget": {
+        "placeholder": "Auswählen oder hinzufügen...",
+        "addTagText": "Neues Event"
+      },
       "invoices": "Rechnungen",
       "customer": "Kunde",
+      "customerWidget": {
+        "placeholder": "Kunde suchen...",
+        "typeToSearchText": "Tippen um zu suchen...",
+        "notFoundText": "Kein Kunde gefunden"
+      },
       "rooms": "Zimmerbelegung"
     }
   }

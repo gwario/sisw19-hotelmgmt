@@ -62,7 +62,7 @@
                 </td>
                 <td class="text-right">
                     <span *ngIf="booking.bookingState === 'CANCELLED'" class="mr-3" style="text-decoration: none; text-transform: uppercase;">
-                        {{booking.bookingState}}
+                        <span jhiTranslate="hotelManagementApp.booking.state.cancelled">{{booking.bookingState}}</span>
                     </span>
                     <div class="btn-group">
                         <button *ngIf="booking.bookingState !== 'CANCELLED'" (click)="createInvoice(booking.id)"
