@@ -12,10 +12,8 @@
         <div class="body">
             <div class="text-right">{{invoice.invoiceDate | date:'short'}}</div>
             <div class="bold">{{('hotelManagementApp.invoice.detail.title' | translate) + ' #' + invoice.id}}</div>
-            <div
-                [innerHTML]="'hotelManagementApp.invoice.print.salutation' | translate:{gender:getGenderText(), customer:invoice.customerName}">
-            </div>
-            <div [innerHTML]="'hotelManagementApp.invoice.print.text' | translate"></div>
+            <div jhiTranslate="hotelManagementApp.invoice.print.salutation" [translateValues]="{gender:getGenderText(), customer:invoice.customerName}"></div>
+            <div jhiTranslate="hotelManagementApp.invoice.print.text"></div>
 
             <div class="table-responsive">
                 <table class="table table-striped" aria-describedby="page-heading">
@@ -51,8 +49,7 @@
             </div>
 
 
-            <div>Mit freundlichen Grüßen</div>
-            <div>Das Hotel zum Goldenen Löwen Team</div>
+            <div jhiTranslate="hotelManagementApp.invoice.print.regards"></div>
         </div>
     </div>
 </div>

@@ -28,14 +28,21 @@
       "invoiceDate": "Invoice Date",
       "invoiceState": "Invoice State",
       "booking": "Booking",
-      "hotel": "Hotel"
-    },
-    "print": {
-      "text": "Sehr geehrte/r {gender} {customer},\nvielen Dank für Ihren Aufenthalt im Hotel Zum Goldenen Löwen. Wir hoffen, Sie haben den Aufenthalt genossen und würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.",
-      "gender": {
-        "male": "Herr",
-        "female": "Frau",
-        "other": "Kunde"
+      "hotel": "Hotel",
+      "print": {
+        "salutation": "Dear {{gender}} {{customer}},",
+        "text": "Thank you for your stay at the Hotel Zum Goldenen Löwen. We hope you enjoyed your stay and we look forward to welcoming you back soon.",
+        "regards": "Best regards,<br/>your Hotel zum Goldenen Löwen team.",
+        "gender": {
+          "male": "Mr.",
+          "female": "Ms.",
+          "other": "Customer"
+        },
+        "sum_int": "Subtotal",
+        "discount_customer": "customer discount",
+        "discount_defects": "defects discount",
+        "discount_booking": "booking discount",
+        "sum_fin": "Total"
       }
     }
   }
