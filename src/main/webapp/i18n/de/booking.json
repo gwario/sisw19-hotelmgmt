@@ -19,8 +19,8 @@
         "title": "Reservierung"
       },
       "state": {
-        "cancelled": "Storniert",
-        "active": "Gültig"
+        "CANCELLED": "Storniert",
+        "ACTIVE": "Gültig"
       },
       "id": "Res.-Nr.",
       "discountPercent": "Rabatt",

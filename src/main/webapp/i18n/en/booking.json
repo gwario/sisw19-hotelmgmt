@@ -19,8 +19,8 @@
         "title": "Booking"
       },
       "state": {
-        "cancelled": "Cancelled",
-        "active": "Active"
+        "CANCELLED": "Cancelled",
+        "ACTIVE": "Active"
       },
       "id": "Booking No.",
       "discountPercent": "Discount",

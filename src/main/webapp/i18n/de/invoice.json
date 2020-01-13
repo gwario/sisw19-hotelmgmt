@@ -20,8 +20,8 @@
         "title": "Rechnung"
       },
       "state": {
-        "cancelled": "Storniert",
-        "active": "Gültig"
+        "CANCELLED": "Storniert",
+        "ACTIVE": "Gültig"
       },
       "id": "Rechnungs-Nr.",
       "bookingId": "Res-Nr.",

@@ -20,8 +20,8 @@
         "title": "Invoice"
       },
       "state": {
-        "cancelled": "Cancelled",
-        "active": "Active"
+        "CANCELLED": "Cancelled",
+        "ACTIVE": "Active"
       },
       "id": "Invoice-Nr.",
       "bookingId": "Booking-Nr.",

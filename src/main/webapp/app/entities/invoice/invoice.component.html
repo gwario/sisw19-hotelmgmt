@@ -58,6 +58,9 @@
                 </td>
                 <td><span>{{getLastInvoice(booking.invoices).invoiceDate | date:'short'}}</span></td>
                 <td class="text-right">
+                    <span *ngIf="getLastInvoice(booking.invoices).invoiceState === 'CANCELLED'" class="mr-3" style="text-decoration: none; text-transform: uppercase;">
+                        <span jhiTranslate="hotelManagementApp.invoice.state.CANCELLED">{{getLastInvoice(booking.invoices).invoiceState}}</span>
+                    </span>
                     <div class="btn-group">
                         <button type="submit"
                                 [routerLink]="['/invoice', getLastInvoice(booking.invoices).id, 'view' ]"
