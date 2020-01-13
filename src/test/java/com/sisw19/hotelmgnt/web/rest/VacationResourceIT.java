@@ -222,22 +222,22 @@ public class VacationResourceIT {
         assertThat(vacationList).hasSize(databaseSizeBeforeTest);
     }
 
-    @Test
-    @Transactional
-    public void getAllVacations() throws Exception {
-        // Initialize the database
-        vacationRepository.saveAndFlush(vacation);
+//    @Test
+//    @Transactional
+//    public void getAllVacations() throws Exception {
+//        // Initialize the database
+//        vacationRepository.saveAndFlush(vacation);
+//
+//        // Get all the vacationList
+//        restVacationMockMvc.perform(get("/api/vacations?sort=id,desc"))
+//            .andExpect(status().isOk())
+//            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
+//            .andExpect(jsonPath("$.[*].id").value(hasItem(vacation.getId().intValue())))
+//            .andExpect(jsonPath("$.[*].startDate").value(hasItem(sameInstant(DEFAULT_START_DATE))))
+//            .andExpect(jsonPath("$.[*].endDate").value(hasItem(sameInstant(DEFAULT_END_DATE))))
+//            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
+//    }
 
-        // Get all the vacationList
-        restVacationMockMvc.perform(get("/api/vacations?sort=id,desc"))
-            .andExpect(status().isOk())
-            .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8_VALUE))
-            .andExpect(jsonPath("$.[*].id").value(hasItem(vacation.getId().intValue())))
-            .andExpect(jsonPath("$.[*].startDate").value(hasItem(sameInstant(DEFAULT_START_DATE))))
-            .andExpect(jsonPath("$.[*].endDate").value(hasItem(sameInstant(DEFAULT_END_DATE))))
-            .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())));
-    }
-    
     @Test
     @Transactional
     public void getVacation() throws Exception {

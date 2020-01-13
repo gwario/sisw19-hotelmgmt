@@ -2,6 +2,7 @@ package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Employee;
 import com.sisw19.hotelmgnt.domain.User;
+import com.sisw19.hotelmgnt.domain.Vacation;
 import com.sisw19.hotelmgnt.repository.EmployeeRepository;
 import com.sisw19.hotelmgnt.repository.UserRepository;
 import com.sisw19.hotelmgnt.security.AuthoritiesConstants;
@@ -53,12 +54,41 @@ public class EmployeeService {
     public EmployeeDTO save(EmployeeDTO employeeDTO) {
         log.debug("Request to save Employee : {}", employeeDTO);
         Employee employee = employeeMapper.toEntity(employeeDTO);
-        employee.setEmail("example@example.com");
-        employee = employeeRepository.save(employee);
-        employee.setEmail(employee.getUser().getEmail());
-        employee = employeeRepository.save(employee);
-        return employeeMapper.toDto(employee);
+        if (this.isValidBoss(this.getCurrentUser(), employee)) {
+
+            employee.setEmail("example@example.com");
+            employee = employeeRepository.save(employee);
+            employee.setEmail(employee.getUser().getEmail());
+            employee = employeeRepository.save(employee);
+            return employeeMapper.toDto(employee);
+        }
+        return null;
     }
+
+
+    /**
+     * Check if a user has permissions to accept or reject a vacation request.
+     *
+     * @param user
+     * @param employee
+     * @return
+     */
+    private boolean isValidBoss(User user, Employee employee) {
+
+        if (SecurityUtils.isCurrentUserInRole(AuthoritiesConstants.ADMIN)) {
+            return true;
+        }
+
+        if (employee.getBoss() != null) {
+            if (employee.getBoss().getUser().getId() == user.getId()) {
+                return true;
+            } else {
+                throw new ValidationException("You are not allowed to manage this vacation.", "vacation", "unauthorized");
+            }
+        }
+        return false;
+    }
+
 
     /**
      * Get all the employees.
