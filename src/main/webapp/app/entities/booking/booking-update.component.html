@@ -14,7 +14,7 @@
                     <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
                         <div class="d-flex">
-                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
+                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm" (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('startDate').invalid && (editForm.get('startDate').dirty || editForm.get('startDate').touched)">
                             <small class="form-text text-danger"
@@ -30,7 +30,7 @@
                     <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
                         <div class="d-flex">
-                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
+                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm" (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('endDate').invalid && (editForm.get('endDate').dirty || editForm.get('endDate').touched)">
                             <small class="form-text text-danger"

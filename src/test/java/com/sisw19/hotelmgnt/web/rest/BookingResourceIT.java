@@ -13,6 +13,7 @@ import com.sisw19.hotelmgnt.domain.Customer;
 import com.sisw19.hotelmgnt.domain.Room;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
+import com.sisw19.hotelmgnt.service.BookingQueryService;
 import com.sisw19.hotelmgnt.service.BookingService;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.dto.CustomerDTO;
@@ -28,7 +29,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.persistence.EntityManager;
-
 import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -76,6 +76,9 @@ public class BookingResourceIT {
     private BookingService bookingService;
 
     @Autowired
+    private BookingQueryService bookingQueryService;
+
+    @Autowired
     private MappingJackson2HttpMessageConverter jacksonMessageConverter;
 
     @Autowired
@@ -99,7 +102,7 @@ public class BookingResourceIT {
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        final BookingResource bookingResource = new BookingResource(bookingService);
+        final BookingResource bookingResource = new BookingResource(bookingService, bookingQueryService);
         this.restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)

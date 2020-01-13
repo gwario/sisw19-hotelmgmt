@@ -11,21 +11,67 @@
     <jhi-alert-error></jhi-alert-error>
     <jhi-alert></jhi-alert>
     <br/>
-    <div class="alert alert-warning" *ngIf="bookings?.length === 0">
-        <span jhiTranslate="hotelManagementApp.booking.home.notFound">No bookings found</span>
-    </div>
-    <div class="table-responsive" *ngIf="bookings?.length > 0">
+    <div class="table-responsive">
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-                <th scope="col"  jhiSortBy="id"><span jhiTranslate="hotelManagementApp.booking.id">No.</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="startDate"><span jhiTranslate="hotelManagementApp.booking.startDate">From</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="endDate"><span jhiTranslate="hotelManagementApp.booking.endDate">To</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="durationNights"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="customer"><span jhiTranslate="hotelManagementApp.booking.customer">Customer</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="event"><span jhiTranslate="hotelManagementApp.booking.event">Event</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="rooms"><span jhiTranslate="hotelManagementApp.booking.rooms">Rooms</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-                <th scope="col"  jhiSortBy="price"><span jhiTranslate="hotelManagementApp.booking.price">Price</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col">
+                    <input type="number" style="width: 6em;" id="filterId" [(ngModel)]="filterId" (ngModelChange)="loadAll()"/>
+                    <div jhiSortBy="id" class="mt-2">
+                        <span jhiTranslate="hotelManagementApp.booking.id">No.</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col">
+                    <input id="filterStartDateFrom" type="text" style="width: 6em;" class="custom-form-input" ngbDatepicker #fromDp="ngbDatepicker"
+                           [(ngModel)]="filterStartDateFrom" (ngModelChange)="loadAll()" (click)="fromDp.toggle()"
+                           [placeholder]="'hotelManagementApp.roomUtilization.home.input.from' | translate"/>
+                    <input id="filterStartDateTo" type="text" style="width: 6em;" class="custom-form-input" ngbDatepicker #toDp="ngbDatepicker"
+                           [(ngModel)]="filterStartDateTo" (ngModelChange)="loadAll()" (click)="toDp.toggle()"
+                           [placeholder]="'hotelManagementApp.roomUtilization.home.input.to' | translate"/>
+                    <div jhiSortBy="startDate" class="mt-2">
+                        <span jhiTranslate="hotelManagementApp.booking.startDate">From</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col">
+                    <input id="filterEndDateFrom" type="text" style="width: 6em;" class="custom-form-input" ngbDatepicker #fromDp2="ngbDatepicker"
+                           [(ngModel)]="filterEndDateFrom" (ngModelChange)="loadAll()" (click)="fromDp2.toggle()"
+                           [placeholder]="'hotelManagementApp.roomUtilization.home.input.from' | translate"/>
+                    <input id="filterEndDateTo" type="text" style="width: 6em;" class="custom-form-input" ngbDatepicker #toDp2="ngbDatepicker"
+                           [(ngModel)]="filterEndDateTo" (ngModelChange)="loadAll()" (click)="toDp2.toggle()"
+                           [placeholder]="'hotelManagementApp.roomUtilization.home.input.to' | translate"/>
+                    <div jhiSortBy="endDate" class="mt-2">
+                        <span jhiTranslate="hotelManagementApp.booking.endDate">To</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span></th>
+                <th scope="col">
+                    <div jhiSortBy="customer">
+                        <span jhiTranslate="hotelManagementApp.booking.customer">Customer</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col">
+                    <input type="text" style="width: 6em;" id="filterEvent" [(ngModel)]="filterEvent" (ngModelChange)="loadAll()"/>
+                    <div jhiSortBy="event" class="mt-2">
+                        <span jhiTranslate="hotelManagementApp.booking.event">Event</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col">
+                    <div jhiSortBy="rooms">
+                        <span jhiTranslate="hotelManagementApp.room.home.title">Rooms</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
+                <th scope="col">
+                    <div jhiSortBy="price">
+                        <span jhiTranslate="hotelManagementApp.booking.price">Price</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </div>
+                </th>
                 <th scope="col"></th>
             </tr>
             </thead>
@@ -58,7 +104,6 @@
                 </td>
                 <td>
                     <span>{{booking.price | currency:'EUR'}}</span>
-                    <span *ngIf="booking.discountPercent !== 0"><br/>({{booking.discountPercent}}% <span jhiTranslate="hotelManagementApp.booking.discountPercent">Discount</span>)</span>
                 </td>
                 <td class="text-right">
                     <span *ngIf="booking.bookingState === 'CANCELLED'" class="mr-3" style="text-decoration: none; text-transform: uppercase;">
@@ -98,6 +143,11 @@
             </tbody>
         </table>
     </div>
+
+    <div class="alert alert-warning" *ngIf="bookings?.length === 0">
+        <span jhiTranslate="hotelManagementApp.booking.home.notFound">No bookings found</span>
+    </div>
+
     <div [hidden]="bookings?.length === 0">
         <div class="row justify-content-center">
             <jhi-item-count [page]="page" [total]="totalItems" [itemsPerPage]="itemsPerPage"></jhi-item-count>

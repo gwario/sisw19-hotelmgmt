@@ -3,24 +3,17 @@ package com.sisw19.hotelmgnt.service;
 import com.sisw19.hotelmgnt.domain.*;
 import com.sisw19.hotelmgnt.domain.enumeration.DefectState;
 import com.sisw19.hotelmgnt.domain.enumeration.State;
-import com.sisw19.hotelmgnt.repository.BookingRepository;
-import com.sisw19.hotelmgnt.repository.CustomerRepository;
-import com.sisw19.hotelmgnt.repository.RoomOccupancyRepository;
-import com.sisw19.hotelmgnt.repository.InvoiceRepository;
-import com.sisw19.hotelmgnt.repository.RoomRepository;
 import com.sisw19.hotelmgnt.repository.*;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
 import com.sisw19.hotelmgnt.service.exception.ValidationException;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
-
+import com.sisw19.hotelmgnt.service.mapper.RoomReserverationInformationMapper;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Period;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
-
-import com.sisw19.hotelmgnt.service.mapper.RoomReserverationInformationMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -346,6 +339,7 @@ public class BookingService {
 
     /**
      * Get all the bookings.
+     * TODO remove
      *
      * @param pageable the pagination information.
      * @return the list of entities.
