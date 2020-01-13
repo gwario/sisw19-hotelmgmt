@@ -3,7 +3,7 @@
         <div *ngIf="invoice">
             <h2 class="d-inline mr-5"><span
                 jhiTranslate="hotelManagementApp.invoice.detail.title">Invoice</span> {{invoice.id}}</h2>
-            <span class="mr-5" [ngClass]="(invoice.invoiceState == InvoiceState.ACTIVE)?'active':'cancelled'" jhiTranslate="{{'hotelManagementApp.invoice.state.' + invoice.invoiceState}}">Active/Cancelled</span>
+            <span class="mr-5" [ngClass]="(invoice.invoiceState === 'ACTIVE')?'active':'cancelled'" jhiTranslate="{{'hotelManagementApp.invoice.state.' + invoice.invoiceState}}">Active/Cancelled</span>
             <button type="submit" *ngIf="invoice.invoiceState !== 'CANCELLED'"
                     [routerLink]="['/invoice', invoice.id, 'print']"
                     queryParamsHandling="merge"

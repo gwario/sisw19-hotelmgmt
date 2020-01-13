@@ -5,12 +5,6 @@ import { IBooking } from 'app/shared/model/booking.model';
 import { IInvoice } from 'app/shared/model/invoice.model';
 import { JhiEventManager } from 'ng-jhipster';
 import { BookingService } from 'app/entities/booking/booking.service';
-import { State } from 'app/shared/model/enumerations/state.model';
-
-enum InvoiceState {
-  ACTIVE = State.ACTIVE,
-  CANCELLED = State.CANCELLED
-}
 
 @Component({
   selector: 'jhi-invoice-detail',
@@ -21,8 +15,6 @@ export class InvoiceDetailComponent implements OnInit {
   booking: IBooking;
   invoiceId: number;
   invoice: IInvoice;
-
-  InvoiceState = InvoiceState;
 
   constructor(
     protected activatedRoute: ActivatedRoute,
