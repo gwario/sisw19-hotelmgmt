@@ -36,7 +36,8 @@
                 </div>
                 <div class="form-group">
                     <label class="form-control-label" jhiTranslate="hotelManagementApp.defect.discountPercent" for="field_discountPercent">Discount Percent</label>
-                    <input type="number" class="form-control" name="discountPercent" id="field_discountPercent"
+                    <input type="number" class="form-control" name="discountPercent" id="field_discountPercent" min="0"
+                           max="100"
                            formControlName="discountPercent"/>
                     <div *ngIf="editForm.get('discountPercent').invalid && (editForm.get('discountPercent').dirty || editForm.get('discountPercent').touched)">
                         <small class="form-text text-danger"

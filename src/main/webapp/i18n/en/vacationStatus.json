@@ -2,9 +2,9 @@
   "hotelManagementApp": {
     "VacationStatus": {
       "null": "",
-      "REQUESTED": "REQUESTED",
-      "ACCEPTED": "ACCEPTED",
-      "DECLINED": "DECLINED"
+      "REQUESTED": "Requested",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined"
     }
   }
 }

@@ -6,7 +6,7 @@
         "createLabel": "Create a new Vacation",
         "createOrEditLabel": "Create or edit a Vacation",
         "requestLabel": "Request vacation",
-        "manageRequests": "Urlaube verwalten",
+        "manageRequests": "Manage vacations",
         "notFound": "No Vacations found"
       },
       "created": "A new Vacation is created with identifier {{ param }}",
@@ -18,8 +18,8 @@
       "detail": {
         "title": "Vacation"
       },
-      "startDate": "Start Date",
-      "endDate": "End Date",
+      "startDate": "Start date",
+      "endDate": "End date",
       "status": "Status",
       "employee": "Employee",
       "absenceReason": "Absence Reason"

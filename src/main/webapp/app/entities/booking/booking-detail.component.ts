@@ -5,7 +5,8 @@ import { IBooking } from 'app/shared/model/booking.model';
 
 @Component({
   selector: 'jhi-booking-detail',
-  templateUrl: './booking-detail.component.html'
+  templateUrl: './booking-detail.component.html',
+  styleUrls: ['./booking-detail.component.scss']
 })
 export class BookingDetailComponent implements OnInit {
   booking: IBooking;

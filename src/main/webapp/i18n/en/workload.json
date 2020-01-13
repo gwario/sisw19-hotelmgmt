@@ -1,10 +1,12 @@
 {
   "hotelManagementApp": {
     "workload": {
+      "true": "Yes",
+      "false": "No",
       "breakIncluded": "Break Included",
       "home": {
         "title": "Workloads",
-        "createLabel": "Create a new Workload",
+        "createLabel": "Assign work to employee",
         "createOrEditLabel": "Create or edit a Workload",
         "requestLabel": "Request workload",
         "notFound": "No Workloads found"

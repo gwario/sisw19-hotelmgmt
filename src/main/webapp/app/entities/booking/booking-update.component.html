@@ -14,7 +14,9 @@
                     <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.startDate" for="field_startDate">Start Date</label>
                         <div class="d-flex">
-                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate" formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
+                            <input id="field_startDate" type="datetime-local" class="form-control" name="startDate"
+                                   formControlName="startDate" placeholder="YYYY-MM-DD HH:mm"
+                                   (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('startDate').invalid && (editForm.get('startDate').dirty || editForm.get('startDate').touched)">
                             <small class="form-text text-danger"
@@ -30,7 +32,9 @@
                     <div class="form-group col-md-3">
                         <label class="form-control-label" jhiTranslate="hotelManagementApp.booking.endDate" for="field_endDate">End Date</label>
                         <div class="d-flex">
-                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate" formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"  (change)="onChangeOccupancy()"/>
+                            <input id="field_endDate" type="datetime-local" class="form-control" name="endDate"
+                                   formControlName="endDate" placeholder="YYYY-MM-DD HH:mm"
+                                   (change)="onChangeOccupancy()"/>
                         </div>
                         <div *ngIf="editForm.get('endDate').invalid && (editForm.get('endDate').dirty || editForm.get('endDate').touched)">
                             <small class="form-text text-danger"
@@ -90,9 +94,9 @@
                                    [typeahead]="customerFilter$"
                                    bindLabel="name"
                                    labelForId="id"
-                                   placeholder="Kunde suchen..."
-                                   typeToSearchText="Tippen. um zu suchen..."
-                                   notFoundText="Kein Kunde gefunden">
+                                   placeholder="{{'hotelManagementApp.booking.customerWidget.placeholder' | translate}}"
+                                   typeToSearchText="{{'hotelManagementApp.booking.customerWidget.typeToSearchText' | translate}}"
+                                   notFoundText="{{'hotelManagementApp.booking.customerWidget.notFoundText' | translate}}">
                             <ng-template ng-label-tmp let-item="item">
                                 <span>{{item.id}}</span> - <span>{{item.name}}</span>
                                 <small *ngIf="item.companyName" class="ml-2">{{item.companyName}}</small>
@@ -114,8 +118,8 @@
                         <ng-select id="field_event" formControlName="event"
                                    [items]="events"
                                    [addTag]="true"
-                                   placeholder="Auswählen oder hinzufügen..."
-                                   addTagText="Neues Event">
+                                   placeholder="{{'hotelManagementApp.booking.eventWidget.placeholder' | translate}}"
+                                   addTagText="{{'hotelManagementApp.booking.eventWidget.addTagText' | translate}}">
                         </ng-select>
                     </div>
                 </div>

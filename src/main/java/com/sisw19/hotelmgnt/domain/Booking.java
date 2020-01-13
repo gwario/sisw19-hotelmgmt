@@ -1,7 +1,6 @@
 package com.sisw19.hotelmgnt.domain;
 
 import com.sisw19.hotelmgnt.domain.enumeration.State;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
@@ -58,7 +57,7 @@ public class Booking implements Serializable {
     @Column(name = "booking_state", nullable = false)
     private State bookingState;
 
-    @Column(name = "event", nullable = true)
+    @Column(name = "event")
     private String event;
 
     @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
