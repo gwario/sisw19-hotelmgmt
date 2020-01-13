@@ -1,27 +1,29 @@
 {
   "hotelManagementApp": {
     "workload": {
+      "true": "Ja",
+      "false": "Nein",
       "breakIncluded": "Pause inbegriffen",
       "home": {
-        "title": "Workloads",
-        "createLabel": "Workload erstellen",
-        "createOrEditLabel": "Workload erstellen oder bearbeiten",
+        "title": "Arbeitszuteilungen",
+        "createLabel": "Mitarbeiter einteilen",
+        "createOrEditLabel": "Arbeitszuteilung erstellen oder bearbeiten",
         "requestLabel": "Urlaub beantragen",
-        "notFound": "No Workloads found"
+        "notFound": "Keine Arbeitszuteilungen gefunden"
       },
-      "created": "Workload erstellt mit ID {{ param }}",
-      "updated": "Workload aktualisiert mit ID {{ param }}",
-      "deleted": "Workload gelöscht mit ID {{ param }}",
+      "created": "Arbeitszuteilung erstellt mit ID {{ param }}",
+      "updated": "Arbeitszuteilung aktualisiert mit ID {{ param }}",
+      "deleted": "Arbeitszuteilung gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Workload {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Arbeitszuteilung {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Workload"
+        "title": "Arbeitszuteilung"
       },
-      "startDate": "Start Date",
-      "endDate": "End Date",
+      "startDate": "Beginn",
+      "endDate": "Ende",
       "status": "Status",
-      "employee": "Employee"
+      "employee": "Mitarbeiter"
     }
   }
 }

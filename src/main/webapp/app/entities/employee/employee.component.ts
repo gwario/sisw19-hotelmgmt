@@ -58,10 +58,10 @@ export class EmployeeComponent implements OnInit, OnDestroy {
   private addSearchTerm(query: object): object {
     if (this.searchTerm != null && this.searchTerm.length > 0) {
       query['shortId.contains'] = this.searchTerm;
-      query['insuranceNumber.contains'] = this.searchTerm;
+      // query['insuranceNumber.contains'] = this.searchTerm;
       query['tasks.contains'] = this.searchTerm;
       query['name.contains'] = this.searchTerm;
-      query['address.contains'] = this.searchTerm;
+      // query['address.contains'] = this.searchTerm;
     }
     return query;
   }

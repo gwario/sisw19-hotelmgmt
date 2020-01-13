@@ -2,13 +2,13 @@ package com.sisw19.hotelmgnt.domain;
 
 import com.sisw19.hotelmgnt.domain.enumeration.Gender;
 
+import java.io.Serializable;
+import java.time.LocalDate;
 import javax.persistence.*;
 import javax.validation.constraints.DecimalMax;
 import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
-import java.io.Serializable;
-import java.time.LocalDate;
 
 /**
  * A Customer.
@@ -80,6 +80,11 @@ public class Customer implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Customer id(Long id) {
+        this.id = id;
+        return this;
     }
 
     public String getCompanyName() {

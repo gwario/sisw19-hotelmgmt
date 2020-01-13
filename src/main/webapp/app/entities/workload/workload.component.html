@@ -31,7 +31,7 @@
                 <td><a [routerLink]="['/workload', workload.id, 'view' ]">{{workload.id}}</a></td>
                 <td>{{workload.startDate | date:'medium'}}</td>
                 <td>{{workload.endDate | date:'medium'}}</td>
-                <td jhiTranslate="{{'hotelManagementApp.breakIncluded.' + workload.breakIncluded}}">{{workload.breakIncluded}}</td>
+                <td jhiTranslate="{{'hotelManagementApp.workload.' + workload.breakIncluded}}">{{workload.breakIncluded}}</td>
                 <td>
                     <div *ngIf="workload.employeeId">
                         <a [routerLink]="['/employee', workload.employeeId , 'view' ]" >{{workload.employeeId}}</a>

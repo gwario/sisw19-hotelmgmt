@@ -18,6 +18,10 @@
       "detail": {
         "title": "Booking"
       },
+      "state": {
+        "CANCELLED": "Cancelled",
+        "ACTIVE": "Active"
+      },
       "id": "Booking No.",
       "discountPercent": "Discount",
       "price": "Price",
@@ -30,8 +34,17 @@
       "cancellationDays": "Days",
       "bookingState": "State",
       "event": "Event",
+      "eventWidget": {
+        "placeholder": "Select or add...",
+        "addTagText": "New event"
+      },
       "invoices": "Invoices",
       "customer": "Customer",
+      "customerWidget": {
+        "placeholder": "Search customer...",
+        "typeToSearchText": "Type to search...",
+        "notFoundText": "No customer found"
+      },
       "rooms": "Room Occupancy"
     }
   }

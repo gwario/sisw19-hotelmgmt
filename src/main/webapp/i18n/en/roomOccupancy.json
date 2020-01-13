@@ -7,8 +7,8 @@
       "detail": {
         "title": "Room Occupancy"
       },
-      "numberAdults": "# Adults",
-      "numberChildren": "# Children",
+      "numberAdults": "Adults",
+      "numberChildren": "Children",
       "booking": "Booking",
       "room": "Room"
     }

@@ -1,54 +1,47 @@
 package com.sisw19.hotelmgnt.web.rest;
 
+import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.is;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import com.sisw19.hotelmgnt.HotelManagementApp;
 import com.sisw19.hotelmgnt.domain.Booking;
 import com.sisw19.hotelmgnt.domain.Customer;
 import com.sisw19.hotelmgnt.domain.Hotel;
 import com.sisw19.hotelmgnt.domain.Invoice;
 import com.sisw19.hotelmgnt.domain.enumeration.Gender;
+import com.sisw19.hotelmgnt.domain.enumeration.State;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.repository.CustomerRepository;
 import com.sisw19.hotelmgnt.repository.HotelRepository;
 import com.sisw19.hotelmgnt.repository.InvoiceRepository;
+import com.sisw19.hotelmgnt.service.BookingQueryService;
 import com.sisw19.hotelmgnt.service.BookingService;
-import com.sisw19.hotelmgnt.service.InvoiceService;
 import com.sisw19.hotelmgnt.service.dto.InvoiceDTO;
 import com.sisw19.hotelmgnt.service.mapper.InvoiceMapper;
 import com.sisw19.hotelmgnt.web.rest.errors.ExceptionTranslator;
 
+import java.math.BigDecimal;
+import java.time.*;
+import java.util.Arrays;
+import java.util.List;
+import javax.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.Validator;
-
-import javax.persistence.EntityManager;
-import java.math.BigDecimal;
-import java.time.*;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import static com.sisw19.hotelmgnt.web.rest.TestUtil.sameInstant;
-import static com.sisw19.hotelmgnt.web.rest.TestUtil.createFormattingConversionService;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.in;
-import static org.hamcrest.Matchers.hasItem;
-import static org.hamcrest.Matchers.is;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
-import com.sisw19.hotelmgnt.domain.enumeration.State;
 
 /**
  * Integration tests for the {@link InvoiceResource} REST controller.
@@ -81,6 +74,9 @@ public class InvoiceResourceIT {
     private BookingService bookingService;
 
     @Autowired
+    private BookingQueryService bookingQueryService;
+
+    @Autowired
     private MappingJackson2HttpMessageConverter jacksonMessageConverter;
 
     @Autowired
@@ -104,7 +100,7 @@ public class InvoiceResourceIT {
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        final BookingResource bookingResource = new BookingResource(bookingService);
+        final BookingResource bookingResource = new BookingResource(bookingService, bookingQueryService);
         this.restBookingMockMvc = MockMvcBuilders.standaloneSetup(bookingResource)
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)

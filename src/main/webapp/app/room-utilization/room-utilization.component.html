@@ -55,7 +55,7 @@
             <div class="input-group custom-width">
                 <div class="d-flex flex-column">
                     <input type="number" class="form-control custom-form-input" name="minCapacity" id="minCapacity"
-                           formControlName="minCapacity"
+                           formControlName="minCapacity" min="1" max="3"
                            [placeholder]="'hotelManagementApp.roomUtilization.home.input.minCapacity' | translate"/>
                     <div
                         *ngIf="searchForm.get('minCapacity').invalid && (searchForm.get('minCapacity').dirty || searchForm.get('minCapacity').touched)">
@@ -66,8 +66,8 @@
                         </small>
                         <small class="form-text text-danger"
                                *ngIf="searchForm.get('minCapacity').errors.min" jhiTranslate="entity.validation.min"
-                               [translateValues]="{ min: 0 }">
-                            This field should be at least 0.
+                               [translateValues]="{ min: 1 }">
+                            This field should be at least 1.
                         </small>
                         <small class="form-text text-danger"
                                *ngIf="searchForm.get('minCapacity').errors.max" jhiTranslate="entity.validation.max"

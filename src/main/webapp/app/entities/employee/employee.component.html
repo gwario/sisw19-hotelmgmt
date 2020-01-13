@@ -24,39 +24,47 @@
         <table class="table table-striped" aria-describedby="page-heading">
             <thead>
             <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
-            <th scope="col"  jhiSortBy="userId"><span jhiTranslate="hotelManagementApp.employee.userName">Username</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="employeeType"><span jhiTranslate="hotelManagementApp.employee.employeeType">Employee Type</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col" jhiSortBy="name"><span jhiTranslate="hotelManagementApp.employee.name">Name</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
             <th scope="col"  jhiSortBy="shortId"><span jhiTranslate="hotelManagementApp.employee.shortId">Short Id</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="insuranceNumber"><span jhiTranslate="hotelManagementApp.employee.insuranceNumber">Insurance Number</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="accountData"><span jhiTranslate="hotelManagementApp.employee.accountData">Account Data</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="contractType"><span jhiTranslate="hotelManagementApp.employee.contractType">Contract Type</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="tasks"><span jhiTranslate="hotelManagementApp.employee.tasks">Tasks</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="name"><span jhiTranslate="hotelManagementApp.employee.name">Name</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="birthday"><span jhiTranslate="hotelManagementApp.employee.birthday">Birthday</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="gender"><span jhiTranslate="hotelManagementApp.employee.gender">Gender</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="tel"><span jhiTranslate="hotelManagementApp.employee.tel">Tel</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"  jhiSortBy="email"><span jhiTranslate="hotelManagementApp.employee.email">Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
-            <th scope="col"  jhiSortBy="address"><span jhiTranslate="hotelManagementApp.employee.address">Address</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th scope="col" jhiSortBy="employeeType"><span jhiTranslate="hotelManagementApp.employee.employeeType">Employee Type</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <!--            <th scope="col"  jhiSortBy="insuranceNumber"><span jhiTranslate="hotelManagementApp.employee.insuranceNumber">Insurance Number</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+                <!--            <th scope="col"  jhiSortBy="accountData"><span jhiTranslate="hotelManagementApp.employee.accountData">Account Data</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+                <!--            <th scope="col"  jhiSortBy="contractType"><span jhiTranslate="hotelManagementApp.employee.contractType">Contract Type</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+                <th scope="col" jhiSortBy="tasks"><span jhiTranslate="hotelManagementApp.employee.tasks">Tasks</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
+                <!--            <th scope="col"  jhiSortBy="address"><span jhiTranslate="hotelManagementApp.employee.address">Address</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+                <th scope="col" jhiSortBy="userId"><span
+                    jhiTranslate="hotelManagementApp.employee.userName">Username</span>
+                    <fa-icon [icon]="'sort'"></fa-icon>
+                </th>
             <th scope="col"  jhiSortBy="bossId"><span jhiTranslate="hotelManagementApp.employee.boss">Boss</span> <fa-icon [icon]="'sort'"></fa-icon></th>
             <th scope="col"></th>
             </tr>
             </thead>
             <tbody>
             <tr *ngFor="let employee of employees ;trackBy: trackId">
-                <td><a [routerLink]="['/employee', employee.id, 'view' ]">{{employee.userName}}</a></td>
-                <td jhiTranslate="{{'hotelManagementApp.EmployeeType.' + employee.employeeType}}">{{employee.employeeType}}</td>
-                <td>{{employee.shortId}}</td>
-                <td>{{employee.insuranceNumber}}</td>
-                <td>{{employee.accountData}}</td>
-                <td>{{employee.contractType}}</td>
-                <td>{{employee.tasks}}</td>
                 <td>{{employee.name}}</td>
+                <td>{{employee.shortId}}</td>
                 <td>{{employee.birthday | date:'mediumDate'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.Gender.' + employee.gender}}">{{employee.gender}}</td>
                 <td>{{employee.tel}}</td>
                 <td>{{employee.userEmail}}</td>
-                <td>{{employee.address}}</td>
-
+                <td jhiTranslate="{{'hotelManagementApp.EmployeeType.' + employee.employeeType}}">{{employee.employeeType}}</td>
+                <!--                <td>{{employee.insuranceNumber}}</td>-->
+                <!--                <td>{{employee.accountData}}</td>-->
+                <!--                <td>{{employee.contractType}}</td>-->
+                <td>{{employee.tasks}}</td>
+                <!--                <td>{{employee.address}}</td>-->
+                <td><a [routerLink]="['/employee', employee.id, 'view' ]">{{employee.userName}}</a></td>
                 <td>
                     <div *ngIf="employee.bossName">
                         <a [routerLink]="['/employee', employee.bossId , 'view' ]" >{{employee.bossName}}</a>

@@ -1,8 +1,8 @@
 <div class="row justify-content-center">
     <div class="col-8">
         <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
-            <h2 id="jhi-vacation-heading" jhiTranslate="hotelManagementApp.vacation.home.requestLabel">Request
-                Vacation</h2>
+            <h2 id="jhi-vacation-heading" jhiTranslate="hotelManagementApp.vacation.home.createOrEditLabel">Create or
+                edit a Vacation</h2>
             <div>
                 <jhi-alert-error></jhi-alert-error>
                 <div class="form-group" [hidden]="!editForm.get('id').value">
@@ -51,6 +51,31 @@
                             This field should be a date and time.
                         </small>
                     </div>
+                </div>
+                <!--                <div class="form-group">-->
+                <!--                    <label class="form-control-label" jhiTranslate="hotelManagementApp.vacation.status" for="field_status">Status</label>-->
+                <!--                    <select class="form-control" name="status" formControlName="status" id="field_status">-->
+                <!--                        <option value="REQUESTED">{{'hotelManagementApp.VacationStatus.REQUESTED' | translate}}</option>-->
+                <!--                        <option value="ACCEPTED">{{'hotelManagementApp.VacationStatus.ACCEPTED' | translate}}</option>-->
+                <!--                        <option value="DECLINED">{{'hotelManagementApp.VacationStatus.DECLINED' | translate}}</option>-->
+                <!--                    </select>-->
+                <!--                    <div *ngIf="editForm.get('status').invalid && (editForm.get('status').dirty || editForm.get('status').touched)">-->
+                <!--                        <small class="form-text text-danger"-->
+                <!--                               *ngIf="editForm.get('status').errors.required" jhiTranslate="entity.validation.required">-->
+                <!--                            This field is required.-->
+                <!--                        </small>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <div class="form-group">
+                    <label class="form-control-label" jhiTranslate="hotelManagementApp.vacation.absenceReason"
+                           for="field_absenceReason">Absence Reason</label>
+                    <select class="form-control" id="field_absenceReason" name="absenceReason"
+                            formControlName="absenceReasonId">
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="absenceReasonOption.id"
+                                *ngFor="let absenceReasonOption of absencereasons; trackBy: trackAbsenceReasonById">{{absenceReasonOption.reason}}</option>
+                    </select>
                 </div>
             </div>
             <div>
