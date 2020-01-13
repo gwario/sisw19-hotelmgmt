@@ -2,11 +2,11 @@
   "hotelManagementApp": {
     "EmployeeType": {
       "null": "",
-      "RECEPTION": "RECEPTION",
-      "KITCHEN": "KITCHEN",
-      "SERVICE": "SERVICE",
-      "CLEANING": "CLEANING",
-      "OTHER": "OTHER"
+      "RECEPTION": "Reception",
+      "KITCHEN": "Kitchen",
+      "SERVICE": "Service",
+      "CLEANING": "Cleaning",
+      "OTHER": "Other"
     }
   }
 }
