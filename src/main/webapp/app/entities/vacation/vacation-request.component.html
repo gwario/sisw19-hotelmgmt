@@ -74,8 +74,14 @@
                             formControlName="absenceReasonId">
                         <option [ngValue]="null"></option>
                         <option [ngValue]="absenceReasonOption.id"
-                                *ngFor="let absenceReasonOption of absencereasons; trackBy: trackAbsenceReasonById">{{absenceReasonOption.reason}}</option>
+                                *ngFor="let absenceReasonOption of absencereasons; trackBy: trackAbsenceReasonById" jhiTranslate="{{'hotelManagementApp.absenceReason.reasons.'+absenceReasonOption.reason}}">Reason</option>
                     </select>
+                    <div *ngIf="editForm.get('absenceReasonId').invalid && (editForm.get('absenceReasonId').dirty || editForm.get('absenceReasonId').touched)">
+                        <small class="form-text text-danger"
+                               *ngIf="editForm.get('absenceReasonId').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                        </small>
+                    </div>
                 </div>
             </div>
             <div>

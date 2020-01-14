@@ -17,7 +17,13 @@
         "title": "Absence Reason"
       },
       "reason": "Reason",
-      "vacations": "Vacations"
+      "vacations": "Vacations",
+      "reasons": {
+        "Vacation": "Vacation",
+        "Illness": "Sick leave",
+        "Compensatory time off": "Compensatory time off",
+        "Other": "Other"
+      }
     }
   }
 }

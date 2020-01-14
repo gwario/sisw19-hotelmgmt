@@ -28,7 +28,7 @@ export class WorkloadUpdateComponent implements OnInit {
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     breakIncluded: [null, [Validators.required]],
-    employeeId: []
+    employeeId: [null, [Validators.required]]
   });
 
   constructor(

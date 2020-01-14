@@ -51,7 +51,7 @@
                 </td>
                 <td>
                     <div *ngIf="vacation.absenceReasonId">
-                        <a [routerLink]="['/absence-reason', vacation.absenceReasonId , 'view' ]">{{vacation.absenceReasonReason}}</a>
+                        <a [routerLink]="['/absence-reason', vacation.absenceReasonId , 'view' ]" jhiTranslate="{{'hotelManagementApp.absenceReason.reasons.'+vacation.absenceReasonReason}}">Reason</a>
                     </div>
                 </td>
                 <td class="text-right">

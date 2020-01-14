@@ -17,7 +17,7 @@
         "hotel": "Hotel",
         "defect": "Defects",
         "employee": "Employee",
-        "vacation": "Vacation",
+        "vacation": "Absence",
         "workload": "Workload",
         "absenceReason": "Absence Reason",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"

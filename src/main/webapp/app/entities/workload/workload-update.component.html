@@ -59,6 +59,12 @@
                         <option [ngValue]="null"></option>
                         <option [ngValue]="employeeOption.id" *ngFor="let employeeOption of employees; trackBy: trackEmployeeById">{{employeeOption.name}}</option>
                     </select>
+                    <div *ngIf="editForm.get('employeeId').invalid && (editForm.get('employeeId').dirty || editForm.get('employeeId').touched)">
+                        <small class="form-text text-danger"
+                               *ngIf="editForm.get('employeeId').errors.required" jhiTranslate="entity.validation.required">
+                            This field is required.
+                        </small>
+                    </div>
                 </div>
             </div>
             <div>

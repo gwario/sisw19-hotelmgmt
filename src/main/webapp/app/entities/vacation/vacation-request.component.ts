@@ -29,9 +29,7 @@ export class VacationRequestComponent implements OnInit {
     id: [],
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
-    // status: [null, [Validators.required]],
-
-    absenceReasonId: []
+    absenceReasonId: [null, [Validators.required]]
   });
 
   constructor(

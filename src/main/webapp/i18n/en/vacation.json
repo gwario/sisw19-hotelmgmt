@@ -2,21 +2,21 @@
   "hotelManagementApp": {
     "vacation": {
       "home": {
-        "title": "Vacations",
-        "createLabel": "Create a new Vacation",
-        "createOrEditLabel": "Create or edit a Vacation",
-        "requestLabel": "Request vacation",
-        "manageRequests": "Manage vacations",
-        "notFound": "No Vacations found"
+        "title": "Absences",
+        "createLabel": "Create a new absence",
+        "createOrEditLabel": "Create or edit a absence",
+        "requestLabel": "Submit absence",
+        "manageRequests": "Manage absences",
+        "notFound": "No absences found"
       },
-      "created": "A new Vacation is created with identifier {{ param }}",
-      "updated": "A Vacation is updated with identifier {{ param }}",
-      "deleted": "A Vacation is deleted with identifier {{ param }}",
+      "created": "A new absence is created with identifier {{ param }}",
+      "updated": "A absence is updated with identifier {{ param }}",
+      "deleted": "A absence is deleted with identifier {{ param }}",
       "delete": {
-        "question": "Are you sure you want to delete Vacation {{ id }}?"
+        "question": "Are you sure you want to delete absence {{ id }}?"
       },
       "detail": {
-        "title": "Vacation"
+        "title": "Absence"
       },
       "startDate": "Start date",
       "endDate": "End date",

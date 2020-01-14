@@ -17,10 +17,9 @@
         "hotel": "Hotel",
         "defect": "Mängel",
         "employee": "Mitarbeiter",
-        "vacation": "Urlaub",
+        "vacation": "Abwesenheiten",
         "workload": "Arbeitsverteilung",
         "absenceReason": "Absence Reason",
-        "vacation": "Vacation",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
       },
       "account": {

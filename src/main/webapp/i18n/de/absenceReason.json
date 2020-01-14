@@ -2,22 +2,28 @@
   "hotelManagementApp": {
     "absenceReason": {
       "home": {
-        "title": "Absence Reasons",
-        "createLabel": "Absence Reason erstellen",
-        "createOrEditLabel": "Absence Reason erstellen oder bearbeiten",
-        "notFound": "No Absence Reasons found"
+        "title": "Abwesenheitsgründe",
+        "createLabel": "Abwesenheitsgrund erstellen",
+        "createOrEditLabel": "Abwesenheitsgrund erstellen oder bearbeiten",
+        "notFound": "Kein Abwesenheitsgrund gefunden"
       },
-      "created": "Absence Reason erstellt mit ID {{ param }}",
-      "updated": "Absence Reason aktualisiert mit ID {{ param }}",
-      "deleted": "Absence Reason gelöscht mit ID {{ param }}",
+      "created": "Abwesenheitsgrund erstellt mit ID {{ param }}",
+      "updated": "Abwesenheitsgrund aktualisiert mit ID {{ param }}",
+      "deleted": "Abwesenheitsgrund gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Absence Reason {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Abwesenheitsgrund {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Absence Reason"
+        "title": "Abwesenheitsgrund"
       },
-      "reason": "Reason",
-      "vacations": "Vacations"
+      "reason": "Grund",
+      "vacations": "Urlaube",
+      "reasons": {
+        "Vacation": "Urlaub",
+        "Illness": "Krankenstand",
+        "Compensatory time off": "Zeitausgleich",
+        "Other": "Anderer"
+      }
     }
   }
 }

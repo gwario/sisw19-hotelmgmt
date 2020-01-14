@@ -32,8 +32,8 @@ export class VacationUpdateComponent implements OnInit {
     startDate: [null, [Validators.required]],
     endDate: [null, [Validators.required]],
     status: [null, [Validators.required]],
-    employeeId: [],
-    absenceReasonId: []
+    employeeId: [null, [Validators.required]],
+    absenceReasonId: [null, [Validators.required]]
   });
 
   constructor(

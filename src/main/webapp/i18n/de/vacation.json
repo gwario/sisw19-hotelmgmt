@@ -2,27 +2,27 @@
   "hotelManagementApp": {
     "vacation": {
       "home": {
-        "title": "Urlaube",
-        "createLabel": "Urlaub erstellen",
-        "createOrEditLabel": "Urlaub erstellen oder bearbeiten",
-        "requestLabel": "Urlaub beantragen",
-        "manageRequests": "Urlaube verwalten",
-        "notFound": "Keine Urlaube gefunden"
+        "title": "Abwesenheiten",
+        "createLabel": "Abwesenheit erstellen",
+        "createOrEditLabel": "Abwesenheit erstellen oder bearbeiten",
+        "requestLabel": "Abwesenheit eintragen",
+        "manageRequests": "Abwesenheit verwalten",
+        "notFound": "Keine Abwesenheit gefunden"
       },
-      "created": "Urlaub erstellt mit ID {{ param }}",
-      "updated": "Urlaub aktualisiert mit ID {{ param }}",
-      "deleted": "Urlaub gelöscht mit ID {{ param }}",
+      "created": "Abwesenheit erstellt mit ID {{ param }}",
+      "updated": "Abwesenheit aktualisiert mit ID {{ param }}",
+      "deleted": "Abwesenheit gelöscht mit ID {{ param }}",
       "delete": {
-        "question": "Soll Urlaub {{ id }} wirklich dauerhaft gelöscht werden?"
+        "question": "Soll Abwesenheit {{ id }} wirklich dauerhaft gelöscht werden?"
       },
       "detail": {
-        "title": "Urlaub"
+        "title": "Abwesenheit"
       },
       "startDate": "Beginn",
       "endDate": "Ende",
       "status": "Status",
       "employee": "Mitarbeiter",
-      "absenceReason": "Absence Reason"
+      "absenceReason": "Abwesenheitsgrund"
     }
   }
 }
