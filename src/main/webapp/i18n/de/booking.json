@@ -45,6 +45,9 @@
         "typeToSearchText": "Tippen um zu suchen...",
         "notFoundText": "Kein Kunde gefunden"
       },
+      "filter": {
+        "showCancelled": "Stornierte anzeigen"
+      },
       "rooms": "Zimmerbelegung"
     }
   }

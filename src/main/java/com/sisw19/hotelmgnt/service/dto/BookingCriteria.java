@@ -6,7 +6,6 @@ import io.github.jhipster.service.filter.Filter;
 import io.github.jhipster.service.filter.LongFilter;
 import io.github.jhipster.service.filter.StringFilter;
 import io.github.jhipster.service.filter.ZonedDateTimeFilter;
-
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -21,8 +20,6 @@ public class BookingCriteria implements Serializable, Criteria {
 
     private ZonedDateTimeFilter endDate;
 
-    private LongFilter customerId;
-
     private StringFilter event;
 
     private StateFilter state;
@@ -34,7 +31,6 @@ public class BookingCriteria implements Serializable, Criteria {
         this.id = other.id == null ? null : other.id.copy();
         this.startDate = other.startDate == null ? null : other.startDate.copy();
         this.endDate = other.endDate == null ? null : other.endDate.copy();
-        this.customerId = other.customerId == null ? null : other.customerId.copy();
         this.event = other.event == null ? null : other.event.copy();
         this.state = other.state == null ? null : other.state.copy();
     }
@@ -69,14 +65,6 @@ public class BookingCriteria implements Serializable, Criteria {
         this.endDate = endDate;
     }
 
-    public LongFilter getCustomerId() {
-        return customerId;
-    }
-
-    public void setCustomerId(LongFilter customerId) {
-        this.customerId = customerId;
-    }
-
     public StringFilter getEvent() {
         return event;
     }
@@ -107,7 +95,6 @@ public class BookingCriteria implements Serializable, Criteria {
             Objects.equals(id, that.id) &&
                 Objects.equals(startDate, that.startDate) &&
                 Objects.equals(endDate, that.endDate) &&
-                Objects.equals(customerId, that.customerId) &&
                 Objects.equals(event, that.event) &&
                 Objects.equals(state, that.state);
     }
@@ -118,7 +105,6 @@ public class BookingCriteria implements Serializable, Criteria {
             id,
             startDate,
             endDate,
-            customerId,
             event,
             state
         );
@@ -130,7 +116,6 @@ public class BookingCriteria implements Serializable, Criteria {
             "id=" + id +
             ", startDate=" + startDate +
             ", endDate=" + endDate +
-            ", customerId=" + customerId +
             ", event=" + event +
             ", state=" + state +
             '}';

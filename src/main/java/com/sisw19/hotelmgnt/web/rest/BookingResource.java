@@ -93,9 +93,11 @@ public class BookingResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of bookings in body.
      */
     @GetMapping("/bookings")
-    public ResponseEntity<List<BookingDTO>> getAllBookings(BookingCriteria criteria, Pageable pageable) {
+    public ResponseEntity<List<BookingDTO>> getAllBookings(BookingCriteria criteria,
+                                                           @RequestParam(required = false) Long customerId,
+                                                           Pageable pageable) {
         log.debug("REST request to get a page of Bookings");
-        Page<BookingDTO> page = bookingQueryService.findByCriteria(criteria, pageable);
+        Page<BookingDTO> page = bookingQueryService.findByCriteria(criteria, customerId, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }

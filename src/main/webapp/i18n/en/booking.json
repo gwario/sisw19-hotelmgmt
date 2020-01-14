@@ -41,9 +41,12 @@
       "invoices": "Invoices",
       "customer": "Customer",
       "customerWidget": {
-        "placeholder": "Search customer...",
+        "placeholder": "Find customer...",
         "typeToSearchText": "Type to search...",
         "notFoundText": "No customer found"
+      },
+      "filter": {
+        "showCancelled": "Show cancelled"
       },
       "rooms": "Room Occupancy"
     }

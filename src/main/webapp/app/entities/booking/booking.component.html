@@ -53,14 +53,35 @@
                 </th>
                 <th scope="col"><span jhiTranslate="hotelManagementApp.booking.durationNights">Nights</span></th>
                 <th scope="col">
-                    <div jhiSortBy="customer">
+                    <ng-select id="filterCustomer" style="width: 300px; font-weight: normal;"
+                               [items]="selectableCustomers$ | async"
+                               [(ngModel)]="filterCustomer"
+                               (change)="loadAll()"
+                               [loading]="loadingCustomers"
+                               [typeahead]="customerFilter$"
+                               bindLabel="name"
+                               labelForId="id"
+                               placeholder="{{'hotelManagementApp.booking.customerWidget.placeholder' | translate}}"
+                               typeToSearchText="{{'hotelManagementApp.booking.customerWidget.typeToSearchText' | translate}}"
+                               notFoundText="{{'hotelManagementApp.booking.customerWidget.notFoundText' | translate}}">
+                        <ng-template ng-label-tmp let-item="item">
+                            <span>{{item.id}}</span> - <span>{{item.name}}</span>
+                        </ng-template>
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                            <div>
+                                <span [ngOptionHighlight]="search">{{item.id}}</span> - <span [ngOptionHighlight]="search">{{item.name}}</span>
+                                <small class="ml-2" *ngIf="item.companyName" [ngOptionHighlight]="search">{{item.companyName}}</small>
+                            </div>
+                        </ng-template>
+                    </ng-select>
+                    <div jhiSortBy="customer" class="mt-2">
                         <span jhiTranslate="hotelManagementApp.booking.customer">Customer</span>
                         <fa-icon [icon]="'sort'"></fa-icon>
                     </div>
                 </th>
                 <th scope="col">
-                    <input type="text" style="width: 6em;" id="filterEvent" [(ngModel)]="filterEvent"
-                           (ngModelChange)="loadAll()"/>
+                    <input type="text" style="width: 6em;" id="filterEvent"
+                           [(ngModel)]="filterEvent" (ngModelChange)="loadAll()"/>
                     <div jhiSortBy="event" class="mt-2">
                         <span jhiTranslate="hotelManagementApp.booking.event">Event</span>
                         <fa-icon [icon]="'sort'"></fa-icon>
@@ -78,7 +99,16 @@
                         <fa-icon [icon]="'sort'"></fa-icon>
                     </div>
                 </th>
-                <th scope="col"></th>
+                <th scope="col">
+                    <div class="custom-control custom-switch mb-5 pull-right">
+                        <input type="checkbox" class="custom-control-input" id="filterShowCancelled"
+                               [(ngModel)]="filterShowCancelled" (ngModelChange)="loadAll()">
+                        <label class="custom-control-label" for="filterShowCancelled"
+                               jhiTranslate="hotelManagementApp.booking.filter.showCancelled">
+                            Show cancelled
+                        </label>
+                    </div>
+                </th>
             </tr>
             </thead>
             <tbody>
@@ -97,15 +127,17 @@
                 </td>
                 <td>
                     <span *ngIf="booking.customer">
-                        <a [routerLink]="['/customer', booking.customer.id , 'view' ]" >{{booking.customer.id}} - {{booking.customer.name}} <span *ngIf="!!booking.customer.companyName">({{booking.customer.companyName}})</span></a>
+                        <a [routerLink]="['/customer', booking.customer.id , 'view' ]" >{{booking.customer.id}} - {{booking.customer.name}}
+                            <small class="ml-2" *ngIf="!!booking.customer.companyName">{{booking.customer.companyName}}</small></a>
                     </span>
                 </td>
                 <td>
                     {{booking.event}}
                 </td>
                 <td>
-                    <span *ngFor="let room of booking.rooms;">
-                        {{room.room.number}}
+                    <span *ngFor="let room of booking.rooms; let i = index">
+                        <span *ngIf="i === booking.rooms.length-1">{{room.room.number}}</span>
+                        <span *ngIf="i < booking.rooms.length-1">{{room.room.number}},</span>
                     </span>
                 </td>
                 <td>

@@ -2,15 +2,13 @@ package com.sisw19.hotelmgnt.service;
 
 import com.sisw19.hotelmgnt.domain.Booking;
 import com.sisw19.hotelmgnt.domain.Booking_;
+import com.sisw19.hotelmgnt.domain.Customer;
 import com.sisw19.hotelmgnt.repository.BookingRepository;
 import com.sisw19.hotelmgnt.service.dto.BookingCriteria;
 import com.sisw19.hotelmgnt.service.dto.BookingDTO;
-import com.sisw19.hotelmgnt.service.dto.RoomDTO;
 import com.sisw19.hotelmgnt.service.mapper.BookingMapper;
 import io.github.jhipster.service.QueryService;
-
-import java.util.List;
-
+import io.github.jhipster.service.filter.Filter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -35,43 +33,15 @@ public class BookingQueryService extends QueryService<Booking> {
         this.bookingMapper = bookingMapper;
     }
 
-
     @Transactional(readOnly = true)
-    public List<BookingDTO> findByCriteria(BookingCriteria criteria) {
-        log.debug("find by criteria : {}", criteria);
-        final Specification<Booking> specification = createSpecification(criteria);
-        return bookingMapper.toDto(bookingRepository.findAll(specification));
-    }
-
-    /**
-     * Return a {@link Page} of {@link RoomDTO} which matches the criteria from the database.
-     *
-     * @param criteria The object which holds all the filters, which the entities should match.
-     * @param page     The page, which should be returned.
-     * @return the matching entities.
-     */
-    @Transactional(readOnly = true)
-    public Page<BookingDTO> findByCriteria(BookingCriteria criteria, Pageable page) {
+    public Page<BookingDTO> findByCriteria(BookingCriteria criteria, Long customerId, Pageable page) {
         log.debug("find by criteria : {}, page: {}", criteria, page);
-        final Specification<Booking> specification = createSpecification(criteria);
+        final Specification<Booking> specification = createSpecification(criteria, customerId);
         return bookingRepository.findAll(specification, page)
             .map(bookingMapper::toDto);
     }
 
-    /**
-     * Return the number of matching entities in the database.
-     *
-     * @param criteria The object which holds all the filters, which the entities should match.
-     * @return the number of matching entities.
-     */
-    @Transactional(readOnly = true)
-    public long countByCriteria(BookingCriteria criteria) {
-        log.debug("count by criteria : {}", criteria);
-        final Specification<Booking> specification = createSpecification(criteria);
-        return bookingRepository.count(specification);
-    }
-
-    protected Specification<Booking> createSpecification(BookingCriteria criteria) {
+    protected Specification<Booking> createSpecification(BookingCriteria criteria, Long customerId) {
         Specification<Booking> specification = Specification.where(null);
         if (criteria != null) {
             if (criteria.getId() != null) {
@@ -88,6 +58,13 @@ public class BookingQueryService extends QueryService<Booking> {
             }
             if (criteria.getState() != null) {
                 specification = specification.and(buildSpecification(criteria.getState(), Booking_.bookingState));
+            }
+
+            if (customerId != null) {
+                Filter<Customer> customerFilter = new Filter<>();
+                customerFilter.setEquals(new Customer().id(customerId));
+                customerFilter.setSpecified(true);
+                specification = specification.and(buildSpecification(customerFilter, Booking_.customer));
             }
         }
         return specification;
