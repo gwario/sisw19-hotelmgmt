@@ -20,8 +20,8 @@
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.workload.employee">Employee</span></dt>
                 <dd>
-                    <div *ngIf="workload.employeeId">
-                        <a [routerLink]="['/employee', workload.employeeId, 'view']">{{workload.employeeId}}</a>
+                    <div *ngIf="workload.employee.id">
+                        <a [routerLink]="['/employee', workload.employee.id, 'view']">{{workload.employee.name}}</a>
                     </div>
                 </dd>
             </dl>

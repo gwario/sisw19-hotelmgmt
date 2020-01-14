@@ -104,7 +104,7 @@ public class WorkloadService {
         log.debug("Employee Workload Request: {}", workloadDTO);
         Workload workload = workloadMapper.toEntity(workloadDTO);
 
-        Employee employee = employeeRepository.getOne(workloadDTO.getEmployeeId());
+        Employee employee = employeeRepository.getOne(workloadDTO.getEmployee().getId());
         workload.setEmployee(employee);
 
         User user = this.getCurrentUser();

@@ -59,7 +59,7 @@ export class WorkloadUpdateComponent implements OnInit {
       startDate: workload.startDate != null ? workload.startDate.format(DATE_TIME_FORMAT) : null,
       endDate: workload.endDate != null ? workload.endDate.format(DATE_TIME_FORMAT) : null,
       breakIncluded: workload.breakIncluded,
-      employeeId: workload.employeeId
+      employeeId: workload.employee.id
     });
   }
 
@@ -85,7 +85,7 @@ export class WorkloadUpdateComponent implements OnInit {
         this.editForm.get(['startDate']).value != null ? moment(this.editForm.get(['startDate']).value, DATE_TIME_FORMAT) : undefined,
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       breakIncluded: this.editForm.get(['breakIncluded']).value,
-      employeeId: this.editForm.get(['employeeId']).value
+      employee: { id: this.editForm.get(['employeeId']).value }
     };
   }
 
@@ -101,6 +101,7 @@ export class WorkloadUpdateComponent implements OnInit {
   protected onSaveError() {
     this.isSaving = false;
   }
+
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
   }
