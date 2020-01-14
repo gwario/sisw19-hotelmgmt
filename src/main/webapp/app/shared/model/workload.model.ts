@@ -1,11 +1,12 @@
 import { Moment } from 'moment';
+import { IEmployee } from 'app/shared/model/employee.model';
 
 export interface IWorkload {
   id?: number;
   startDate?: Moment;
   endDate?: Moment;
   breakIncluded: boolean;
-  employeeId?: number;
+  employee?: IEmployee;
 }
 
 export class Workload implements IWorkload {
@@ -14,6 +15,6 @@ export class Workload implements IWorkload {
     public startDate?: Moment,
     public endDate?: Moment,
     public breakIncluded: boolean = true,
-    public employeeId?: number
+    public employee?: IEmployee
   ) {}
 }

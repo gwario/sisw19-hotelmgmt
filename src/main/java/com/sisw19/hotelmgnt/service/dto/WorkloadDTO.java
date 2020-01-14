@@ -21,8 +21,7 @@ public class WorkloadDTO implements Serializable {
     @NotNull
     private Boolean breakIncluded;
 
-
-    private Long employeeId;
+    private EmployeeDTO employee;
 
     public Long getId() {
         return id;
@@ -56,14 +55,6 @@ public class WorkloadDTO implements Serializable {
         this.breakIncluded = breakIncluded;
     }
 
-    public Long getEmployeeId() {
-        return employeeId;
-    }
-
-    public void setEmployeeId(Long employeeId) {
-        this.employeeId = employeeId;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -92,7 +83,15 @@ public class WorkloadDTO implements Serializable {
             ", startDate='" + getStartDate() + "'" +
             ", endDate='" + getEndDate() + "'" +
             ", breakIncluded='" + getBreakIncluded() + "'" +
-            ", employee=" + getEmployeeId() +
+            ", employee=" + getEmployee().getName() +
             "}";
+    }
+
+    public EmployeeDTO getEmployee() {
+        return employee;
+    }
+
+    public void setEmployee(EmployeeDTO employee) {
+        this.employee = employee;
     }
 }

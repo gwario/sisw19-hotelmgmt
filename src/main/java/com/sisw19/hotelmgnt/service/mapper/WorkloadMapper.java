@@ -11,10 +11,8 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring", uses = {EmployeeMapper.class})
 public interface WorkloadMapper extends EntityMapper<WorkloadDTO, Workload> {
 
-    @Mapping(source = "employee.id", target = "employeeId")
     WorkloadDTO toDto(Workload workload);
 
-    @Mapping(source = "employeeId", target = "employee")
     Workload toEntity(WorkloadDTO workloadDTO);
 
     default Workload fromId(Long id) {
