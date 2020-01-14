@@ -1,8 +1,10 @@
 package com.sisw19.hotelmgnt.service.dto;
+
 import java.time.ZonedDateTime;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.util.Objects;
+
 import com.sisw19.hotelmgnt.domain.enumeration.VacationStatus;
 
 /**
@@ -22,7 +24,7 @@ public class VacationDTO implements Serializable {
     private VacationStatus status;
 
 
-    private Long employeeId;
+    private EmployeeDTO employee;
 
     private Long absenceReasonId;
 
@@ -58,14 +60,6 @@ public class VacationDTO implements Serializable {
 
     public void setStatus(VacationStatus status) {
         this.status = status;
-    }
-
-    public Long getEmployeeId() {
-        return employeeId;
-    }
-
-    public void setEmployeeId(Long employeeId) {
-        this.employeeId = employeeId;
     }
 
     public Long getAbsenceReasonId() {
@@ -112,9 +106,17 @@ public class VacationDTO implements Serializable {
             ", startDate='" + getStartDate() + "'" +
             ", endDate='" + getEndDate() + "'" +
             ", status='" + getStatus() + "'" +
-            ", employee=" + getEmployeeId() +
+            ", employee=" + (getEmployee() != null ? employee.getName() : null) +
             ", absenceReason=" + getAbsenceReasonId() +
             ", absenceReason='" + getAbsenceReasonReason() + "'" +
             "}";
+    }
+
+    public EmployeeDTO getEmployee() {
+        return employee;
+    }
+
+    public void setEmployee(EmployeeDTO employee) {
+        this.employee = employee;
     }
 }

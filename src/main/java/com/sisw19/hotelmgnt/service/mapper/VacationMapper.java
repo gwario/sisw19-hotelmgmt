@@ -11,12 +11,10 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring", uses = {EmployeeMapper.class, AbsenceReasonMapper.class})
 public interface VacationMapper extends EntityMapper<VacationDTO, Vacation> {
 
-    @Mapping(source = "employee.id", target = "employeeId")
     @Mapping(source = "absenceReason.id", target = "absenceReasonId")
     @Mapping(source = "absenceReason.reason", target = "absenceReasonReason")
     VacationDTO toDto(Vacation vacation);
 
-    @Mapping(source = "employeeId", target = "employee")
     @Mapping(source = "absenceReasonId", target = "absenceReason")
     Vacation toEntity(VacationDTO vacationDTO);
 

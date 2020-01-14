@@ -19,8 +19,8 @@
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.vacation.employee">Employee</span></dt>
                 <dd>
-                    <div *ngIf="vacation.employeeId">
-                        <a [routerLink]="['/employee', vacation.employeeId, 'view']">{{vacation.employeeId}}</a>
+                    <div *ngIf="vacation.employee.id">
+                        <a [routerLink]="['/employee', vacation.employee.id, 'view']">{{vacation.employee.name}}</a>
                     </div>
                 </dd>
                 <dt><span jhiTranslate="hotelManagementApp.vacation.absenceReason">Absence Reason</span></dt>

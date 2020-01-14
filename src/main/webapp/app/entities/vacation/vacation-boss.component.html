@@ -34,8 +34,8 @@
                 <td>{{vacation.endDate | date:'medium'}}</td>
                 <td jhiTranslate="{{'hotelManagementApp.VacationStatus.' + vacation.status}}">{{vacation.status}}</td>
                 <td>
-                    <div *ngIf="vacation.employeeId">
-                        <a [routerLink]="['/employee', vacation.employeeId , 'view' ]" >{{vacation.employeeId}}</a>
+                    <div *ngIf="vacation.employee.id">
+                        <a [routerLink]="['/employee', vacation.employee.id , 'view' ]" >{{vacation.employee.name}}</a>
                     </div>
                 </td>
                 <td class="text-right">

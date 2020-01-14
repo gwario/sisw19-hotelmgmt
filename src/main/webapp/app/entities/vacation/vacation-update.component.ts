@@ -72,7 +72,7 @@ export class VacationUpdateComponent implements OnInit {
       startDate: vacation.startDate != null ? vacation.startDate.format(DATE_TIME_FORMAT) : null,
       endDate: vacation.endDate != null ? vacation.endDate.format(DATE_TIME_FORMAT) : null,
       status: vacation.status,
-      employeeId: vacation.employeeId,
+      employeeId: vacation.employee != null ? vacation.employee.id : null,
       absenceReasonId: vacation.absenceReasonId
     });
   }
@@ -99,7 +99,7 @@ export class VacationUpdateComponent implements OnInit {
         this.editForm.get(['startDate']).value != null ? moment(this.editForm.get(['startDate']).value, DATE_TIME_FORMAT) : undefined,
       endDate: this.editForm.get(['endDate']).value != null ? moment(this.editForm.get(['endDate']).value, DATE_TIME_FORMAT) : undefined,
       status: this.editForm.get(['status']).value,
-      employeeId: this.editForm.get(['employeeId']).value,
+      employee: this.editForm.get(['employeeId']).value ? { id: this.editForm.get(['employeeId']).value } : undefined,
       absenceReasonId: this.editForm.get(['absenceReasonId']).value
     };
   }
@@ -116,6 +116,7 @@ export class VacationUpdateComponent implements OnInit {
   protected onSaveError() {
     this.isSaving = false;
   }
+
   protected onError(errorMessage: string) {
     this.jhiAlertService.error(errorMessage, null, null);
   }
