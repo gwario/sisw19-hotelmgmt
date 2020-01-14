@@ -4,7 +4,7 @@ export interface IWorkload {
   id?: number;
   startDate?: Moment;
   endDate?: Moment;
-  breakIncluded?: boolean;
+  breakIncluded: boolean;
   employeeId?: number;
 }
 
@@ -13,7 +13,7 @@ export class Workload implements IWorkload {
     public id?: number,
     public startDate?: Moment,
     public endDate?: Moment,
-    public breakIncluded?: boolean,
+    public breakIncluded: boolean = true,
     public employeeId?: number
   ) {}
 }
