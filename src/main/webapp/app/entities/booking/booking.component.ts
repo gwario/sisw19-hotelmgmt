@@ -42,7 +42,7 @@ export class BookingComponent implements OnInit, OnDestroy {
   filterEndDateFrom: Date = null;
   filterEndDateTo: Date = null;
   filterCustomer: ICustomer = null;
-  filterEvent = '';
+  filterEvent = null;
   filterShowCancelled = false;
 
   selectableCustomers$: Observable<ICustomer[]>;
@@ -98,7 +98,7 @@ export class BookingComponent implements OnInit, OnDestroy {
     if (this.filterCustomer !== null) {
       query['customerId'] = this.filterCustomer.id;
     }
-    if (this.filterEvent !== null) {
+    if (this.filterEvent !== null && this.filterEvent !== '') {
       query['event.contains'] = this.filterEvent;
     }
     if (this.filterShowCancelled) {
