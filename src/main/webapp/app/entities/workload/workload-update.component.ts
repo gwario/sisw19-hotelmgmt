@@ -59,7 +59,7 @@ export class WorkloadUpdateComponent implements OnInit {
       startDate: workload.startDate != null ? workload.startDate.format(DATE_TIME_FORMAT) : null,
       endDate: workload.endDate != null ? workload.endDate.format(DATE_TIME_FORMAT) : null,
       breakIncluded: workload.breakIncluded,
-      employeeId: workload.employee.id
+      employeeId: workload.employee != null ? workload.employee.id : null
     });
   }
 
